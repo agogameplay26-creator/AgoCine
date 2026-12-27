@@ -98,15 +98,6 @@ main>.promo{width:calc(100% - 24px);margin:12px}
 #pontos{display:flex;justify-content:center;gap:6px;padding:6px}
 #pontos i{width:7px;height:7px;border-radius:9px;background:#555;transition:width .3s}
 #pontos i.on{width:22px;background:#e50914}
-#midia{position:relative}
-#midia>#dica{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:auto;height:auto;background:#000c;padding:8px 16px;border-radius:20px;pointer-events:none;font-weight:800;white-space:nowrap}
-#midia:fullscreen{margin:0;width:100vw;height:100vh;aspect-ratio:auto}
-#midia:fullscreen video{touch-action:none}
-html{background:#141414}body{background:transparent}
-.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.28}
-#login>.fundo{z-index:0;opacity:.35}#login>:not(.fundo){position:relative;z-index:1}
-.fundo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2s,transform 8s linear}
-.fundo>.ativo{opacity:1;transform:scale(1.12)}
 </style>
 </head>
 <body>
@@ -142,7 +133,7 @@ html{background:#141414}body{background:transparent}
 <div class="chips" id="tipos"></div><div class="chips" id="generos"></div>
 <main><button type="button" data-planos id="renovar" class="promo" hidden></button><section id="hero"></section><div id="filas"></div><p id="vazio" hidden></p></main>
 <nav><button class="on" data-a="inicio">Início</button><button data-a="lista">Minha lista</button></nav>
-<div id="tela" hidden><button id="voltar">‹ Voltar</button><div id="midia"></div><button id="girar" type="button" class="bt" style="margin:10px 16px 0">⤢ Girar / tela cheia</button><div id="info"></div></div>
+<div id="tela" hidden><button id="voltar">‹ Voltar</button><div id="midia"></div><div id="info"></div></div>
 <script>
 // Para adicionar um filme, copie um bloco { } e troque os dados.
 const A="https://archive.org/";
@@ -159,7 +150,6 @@ function botaoLista(f){
   try{localStorage.setItem("agocine",JSON.stringify(lista))}catch(x){}
   e.target.textContent=txtLista(f);desenhar()}});
 }
-const episodios=f=>filmes.filter(x=>x.tipo==="Séries"&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
 function card(f){
  return el("button",{className:"card",onclick:()=>abrir(f)},el("img",{src:f.capa,alt:"",loading:"lazy"}),f.nome,el("small",{textContent:f.info}));
 }
@@ -168,23 +158,16 @@ function abrir(f){
  if(f.video){
   m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
- }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,allowFullscreen:true,title:f.nome});
+ }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"fullscreen",allowFullscreen:true,title:f.nome});
  $("#midia").replaceChildren(m);
  const abas=el("div",{className:"bts"});
  if(f.trecho){
   const trocar=(novo,b)=>{$("#midia").replaceChildren(novo);[...abas.children].forEach(x=>x.classList.toggle("p",x===b))};
   const um=el("button",{className:"bt p",textContent:"Filme",onclick:()=>trocar(m,um)});
-  const dois=el("button",{className:"bt",textContent:"Trecho",onclick:()=>{m.pause?.();trocar(f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:"Trecho"}),dois)}});
+  const dois=el("button",{className:"bt",textContent:"Trecho",onclick:()=>{m.pause?.();trocar(f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"fullscreen",title:"Trecho"}),dois)}});
   abas.append(um,dois);
  }
  $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f));
- if(f.tipo==="Séries"){
-  const lista=episodios(f);let t=0;
-  for(const x of lista){
-   if((x.temp||1)!==t){t=x.temp||1;$("#info").append(el("h3",{textContent:"Temporada "+t}))}
-   $("#info").append(el("button",{className:"bt"+(x.id===f.id?" p":""),textContent:x.ep?"Episódio "+x.ep:x.nome,onclick:()=>{history.back();setTimeout(()=>abrir(x),100)}}));
-  }
- }
  $("#tela").hidden=false;
  history.pushState({p:1},"");
 }
@@ -201,9 +184,8 @@ function desenhar(){
  const q=$("#busca").value.trim().toLowerCase();
  const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen.includes(gen)));
  $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
- const unicos=vis.filter((f,i)=>f.tipo!=="Séries"||vis.findIndex(x=>x.tipo==="Séries"&&x.nome===f.nome)===i).map(f=>f.tipo==="Séries"?episodios(f)[0]:f);
- const cats=[...new Set(unicos.map(f=>f.cat))];
- $("#filas").replaceChildren(...cats.flatMap(c=>[el("h3",{textContent:c}),el("div",{className:"fila"},...unicos.filter(f=>f.cat===c).map(card))]));
+ const cats=[...new Set(vis.map(f=>f.cat))];
+ $("#filas").replaceChildren(...cats.flatMap(c=>[el("h3",{textContent:c}),el("div",{className:"fila"},...vis.filter(f=>f.cat===c).map(card))]));
  $("#vazio").hidden=vis.length>0;
  $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia. Abra um filme e toque em + Minha lista.";
 }
@@ -318,59 +300,6 @@ onAuthStateChanged(auth,carregar);
 document.querySelectorAll("[data-planos]").forEach(b=>b.onclick=()=>{document.getElementById("planos").hidden=false});
 document.getElementById("fecharPlanos").onclick=()=>{document.getElementById("planos").hidden=true};
 document.getElementById("copiar").onclick=e=>navigator.clipboard.writeText(document.getElementById("chave").textContent).then(()=>e.target.textContent="Chave copiada ✓").catch(()=>e.target.textContent="Segure na chave para copiar");
-</script>
-<script>
-(()=>{
-const caixa=document.getElementById("midia");
-let inicio=null,ultimo=0,brilho=1,some;
-const dica=t=>{let d=document.getElementById("dica");if(!d){d=document.createElement("div");d.id="dica";caixa.append(d)}d.textContent=t;clearTimeout(some);some=setTimeout(()=>d.remove(),900)};
-document.getElementById("girar").onclick=async()=>{
- try{await caixa.requestFullscreen();await screen.orientation.lock("landscape")}catch(e){if(!document.fullscreenElement)dica("Use o botão de tela cheia do player")}
-};
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)try{screen.orientation.unlock()}catch(e){}});
-caixa.addEventListener("pointerdown",e=>{
- const v=e.target;if(v.tagName!=="VIDEO")return;
- v.controlsList?.add("nofullscreen");
- const r=v.getBoundingClientRect();
- if(e.clientY>r.bottom-60)return;
- inicio={x:e.clientX,y:e.clientY,dir:e.clientX>r.left+r.width/2,vol:v.volume,bri:brilho,alt:r.height,mexeu:false};
-});
-caixa.addEventListener("pointermove",e=>{
- if(!inicio||!document.fullscreenElement)return;
- const v=e.target,d=(inicio.y-e.clientY)/inicio.alt;
- if(!inicio.mexeu&&Math.abs(inicio.y-e.clientY)<15)return;
- inicio.mexeu=true;
- if(inicio.dir){v.volume=Math.min(1,Math.max(0,inicio.vol+d));v.muted=false;dica("Volume "+Math.round(v.volume*100)+"%")}
- else{brilho=Math.min(1.5,Math.max(.3,inicio.bri+d));v.style.filter="brightness("+brilho+")";dica("Brilho "+Math.round(brilho*100)+"%")}
-});
-caixa.addEventListener("pointerup",e=>{
- if(!inicio)return;const i=inicio;inicio=null;
- if(i.mexeu)return;
- const agora=Date.now();
- if(agora-ultimo<300){const v=e.target;v.currentTime+=i.dir?10:-10;dica(i.dir?"+10 s ⏩":"⏪ -10 s");ultimo=0}else ultimo=agora;
-});
-caixa.addEventListener("pointercancel",()=>inicio=null);
-caixa.addEventListener("dblclick",e=>e.preventDefault(),true);
-})();
-</script>
-<script>
-(()=>{
-// Envie ao GitHub: fundo1.jpg até fundo5.jpg e, se quiser, fundo.mp4
-const camadas=[document.body,document.getElementById("login")].map(p=>{const d=document.createElement("div");d.className="fundo";d.setAttribute("aria-hidden","true");p.prepend(d);return d});
-let total=0;
-const incluir=criar=>{for(const c of camadas){const m=criar();c.append(m);if(c.children.length===1)m.classList.add("ativo")}total++};
-for(let n=1;n<=5;n++){const t=new Image();t.onload=()=>incluir(()=>Object.assign(new Image(),{src:t.src,alt:""}));t.src="fundo"+n+".jpg"}
-const video=(nomes)=>{
- if(!nomes.length)return;
- const v=document.createElement("video");
- v.onloadeddata=()=>{v.onloadeddata=null;incluir(()=>{const x=Object.assign(document.createElement("video"),{muted:true,loop:true,autoplay:true,playsInline:true,src:nomes[0]});x.play().catch(()=>{});return x})};
- v.onerror=()=>video(nomes.slice(1));
- v.muted=true;v.preload="auto";v.src=nomes[0];v.load();
-};
-video(["fundo.mp4","Fundo.mp4"]);
-let k=0;
-setInterval(()=>{if(total<2)return;k++;for(const c of camadas)[...c.children].forEach((m,j)=>m.classList.toggle("ativo",j===k%c.children.length))},6000);
-})();
 </script>
 </body>
 </html>
