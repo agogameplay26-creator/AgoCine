@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#0b0c10">
 <title>AgoCine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -141,6 +141,130 @@ body.nomural #generos{display:none}
 nav button{padding:4px;font-size:11.5px}
 nav button i{font-size:16px}
 body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+
+/* AGOCINE: ACABAMENTO PREMIUM (CONSOLIDADO) */
+:root {
+  --bg: #0b0c10;
+  --surface: #14171f;
+  --surface-2: #1c202b;
+  --accent: #e50914;
+  --gold: #e3b566;
+  --text: #f5f6f8;
+  --muted: #9aa2b2;
+  --line: rgba(255, 255, 255, 0.09);
+}
+html, body {
+  background: var(--bg) !important;
+  color: var(--text);
+}
+header {
+  background: linear-gradient(180deg, rgba(11, 12, 16, 0.96), rgba(11, 12, 16, 0.78)) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line) !important;
+}
+#busca {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  padding: 10px 16px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+#busca:focus {
+  border-color: rgba(229, 9, 20, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.16);
+}
+.slide {
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  position: relative;
+}
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(11, 12, 16, 0.92) 100%);
+  pointer-events: none;
+}
+.slide > * {
+  position: relative;
+  z-index: 1;
+}
+.slide.meio {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(229, 9, 20, 0.28);
+}
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+h3::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  flex: none;
+}
+.card {
+  position: relative;
+  border-radius: 12px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.card img {
+  filter: brightness(0.88) saturate(0.95) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.card:hover, .card:focus-visible {
+  transform: translateY(-3px);
+}
+.card:hover img, .card:focus-visible img {
+  filter: brightness(1) saturate(1.05) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+#tela {
+  background: linear-gradient(180deg, #0b0c10 0%, #10131b 100%) !important;
+}
+#midia {
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+#info {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 16px 36px !important;
+  gap: 12px !important;
+}
+#info h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+#info p {
+  color: var(--muted) !important;
+  max-width: 68ch;
+}
+#ideias > div {
+  background: var(--surface) !important;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+nav {
+  background: rgba(16, 19, 27, 0.94) !important;
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line) !important;
+}
+#patro-faixa{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:1;display:none;align-items:center;justify-content:space-between;gap:10px;background:#16161cEE;backdrop-filter:blur(8px);border:1px solid #ffffff1a;border-radius:10px;padding:6px 10px;font-size:12px}
+#patro-faixa b{font-weight:700;color:#fff}#patro-faixa span{color:#a3a3a3;margin-left:6px}
+#patro-faixa a{background:#e50914;color:#fff;text-decoration:none;padding:5px 10px;border-radius:7px;font-weight:700;white-space:nowrap}
+body.nomural #patro-faixa{display:none!important}
 </style>
 </head>
 <body>
@@ -183,6 +307,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 <p id="msgMural" role="status" style="padding:8px 0"></p>
 <div id="ideias"></div>
 </section>
+<div id="patro-faixa" role="complementary" aria-label="Patrocinador local"></div>
 <nav><button class="on" data-a="inicio"><i>🏠</i>Início</button><button data-a="lista"><i>🔖</i>Minha lista</button><button data-a="mural"><i>💬</i>Mural</button></nav>
 <div id="tela" hidden><button id="voltar">‹ Voltar</button><div id="midia"></div><button id="girar" type="button" class="bt" style="margin:10px 16px 0">⤢ Girar / tela cheia</button><div id="info"></div></div>
 <script>
@@ -203,14 +328,18 @@ function botaoLista(f){
 }
 const episodios=f=>filmes.filter(x=>x.tipo==="Séries"&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
 function card(f){
- return el("button",{className:"card",onclick:()=>abrir(f)},el("img",{src:f.capa,alt:"",loading:"lazy"}),f.nome,el("small",{textContent:f.info}));
+ const badge = el("span",{
+  textContent: f.tipo==="Séries"?"SÉRIE":"FILME",
+  style:"position:absolute;top:8px;left:8px;background:rgba(11,12,16,.82);border:1px solid rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.05em;pointer-events:none"
+ });
+ return el("button",{className:"card",onclick:()=>abrir(f)},el("img",{src:f.capa,alt:"",loading:"lazy"}),badge,f.nome,el("small",{textContent:f.info}));
 }
 function abrir(f){
  let m;
  if(f.video){
   m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
- }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,allowFullscreen:true,title:f.nome});
+ }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
  $("#midia").replaceChildren(m);
  const abas=el("div",{className:"bts"});
  if(f.trecho){
@@ -280,6 +409,7 @@ $("#esqueci").onclick=()=>{
  sendPasswordResetEmail(auth,email).then(()=>msg("Se esse e-mail tiver cadastro, você vai receber um link. Veja também o spam.")).catch(e=>msg(explicar(e),true));
 };
 let relogio;
+let acabouDeCadastrar = false;
 async function carregar(u,vez=1){
  clearInterval(relogio);
  if(!u){$("#login").style.display="flex";return}
@@ -287,7 +417,14 @@ async function carregar(u,vez=1){
   const ac=await getDoc(doc(db,"acessos",u.uid));
   if(!ac.exists())await setDoc(doc(db,"acessos",u.uid),{email:u.email,validade:Timestamp.fromMillis(0),pendente:true});
   const fim=ac.exists()?ac.data().validade.toDate():null;
-  if(!fim||fim<new Date()){msg("Sua conta ainda não tem acesso ou venceu. Escolha um plano e envie o comprovante com o seu e-mail.",true);$("#planos").hidden=false;await signOut(auth);return}
+  if(!fim||fim<new Date()){
+   if(!acabouDeCadastrar){
+    msg("Sua conta ainda não tem acesso ou venceu. Escolha um plano e envie o comprovante.",true);
+    $("#planos").hidden=false;
+   }
+   await signOut(auth);
+   return;
+  }
   const q=await getDocs(collection(db,"filmes"));
   const dias=Math.ceil((fim-new Date())/864e5);
   $("#perfil").textContent=u.email[0].toUpperCase();$("#conta").textContent=u.email;
@@ -358,9 +495,21 @@ $("#salvarPerfil").onclick=()=>{
 };
 $("#cadastrar").onclick=()=>{
  const email=$("#email").value.trim(),senha=$("#senha").value;
- if(!email||senha.length<6)return msg("Para criar a conta, digite seu e-mail e uma senha com 6 ou mais e toque em Criar conta.",true);
+ if(!email||senha.length<6)return msg("Digite seu e-mail e uma senha com 6 ou mais caracteres.",true);
+ acabouDeCadastrar=true;
  msg("Criando sua conta…");
- createUserWithEmailAndPassword(auth,email,senha).catch(e=>msg(e.code==="auth/email-already-in-use"?"Esse e-mail já tem conta. Toque em Entrar.":explicar(e),true));
+ createUserWithEmailAndPassword(auth,email,senha)
+  .then(async cred=>{
+   await setDoc(doc(db,"acessos",cred.user.uid),{email:cred.user.email,validade:Timestamp.fromMillis(0),pendente:true},{merge:true});
+   msg("Conta criada! Envie o comprovante para o administrador liberar seu acesso.");
+   $("#planos").hidden=false;
+   await signOut(auth);
+   acabouDeCadastrar=false;
+  })
+  .catch(e=>{
+   acabouDeCadastrar=false;
+   msg(e.code==="auth/email-already-in-use"?"Esse e-mail já tem conta. Toque em Entrar.":explicar(e),true);
+  });
 };
 const aviso=t=>$("#msgMural").textContent=t;
 async function verMural(){
@@ -432,16 +581,31 @@ const camadas=[document.body,document.getElementById("login")].map(p=>{const d=d
 let total=0;
 const incluir=criar=>{for(const c of camadas){const m=criar();c.append(m);if(c.children.length===1)m.classList.add("ativo")}total++};
 for(let n=1;n<=5;n++){const t=new Image();t.onload=()=>incluir(()=>Object.assign(new Image(),{src:t.src,alt:""}));t.src="fundo"+n+".jpg"}
-const video=(nomes)=>{
- if(!nomes.length)return;
- const v=document.createElement("video");
- v.onloadeddata=()=>{v.onloadeddata=null;incluir(()=>{const x=Object.assign(document.createElement("video"),{muted:true,loop:true,autoplay:true,playsInline:true,src:nomes[0]});x.play().catch(()=>{});return x})};
- v.onerror=()=>video(nomes.slice(1));
- v.muted=true;v.preload="auto";v.src=nomes[0];v.load();
-};
-video(["fundo.mp4","Fundo.mp4"]);
 let k=0;
 setInterval(()=>{if(total<2)return;k++;for(const c of camadas)[...c.children].forEach((m,j)=>m.classList.toggle("ativo",j===k%c.children.length))},6000);
+})();
+</script>
+<script>
+(()=>{
+const PATROS=[
+  // Para ativar um parceiro local, descomente a linha abaixo e troque os dados:
+  // {nome:"Padaria Central",oferta:"10% off no Pix",link:"https://wa.me/5522999999999",ate:"2027-12-31"}
+];
+const hoje=new Date().toISOString().slice(0,10);
+const ativos=PATROS.filter(p=>p&&p.nome&&(!p.ate||p.ate>=hoje));
+const box=document.getElementById("patro-faixa");
+const login=document.getElementById("login");
+if(!box||!ativos.length)return;
+let i=0;
+const pintar=()=>{
+  if(login&&getComputedStyle(login).display!=="none"){box.style.display="none";return;}
+  const p=ativos[i%ativos.length];
+  box.innerHTML=`<div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><small style="color:#e3b566;font-weight:700;margin-right:6px">PARCEIRO</small><b>${p.nome}</b><span>${p.oferta||""}</span></div><a href="${p.link||"#"}" target="_blank" rel="noopener noreferrer">Ver</a>`;
+  box.style.display="flex";
+};
+pintar();
+setInterval(()=>{i++;pintar()},12000);
+if(login)new MutationObserver(pintar).observe(login,{attributes:true,attributeFilter:["style"]});
 })();
 </script>
 </body>
