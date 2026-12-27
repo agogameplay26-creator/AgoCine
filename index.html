@@ -1,315 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgoCine — Filmes e Séries</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Bebas Neue -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- HLS.js para suporte a streams .m3u8 -->
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e13">
+<title>AgoCine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--r:#ff3347;--f:#0a0a0f;--c:#181820;--t:#a9a9b6}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--f);color:#fff;font:15px/1.45 system-ui,sans-serif;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:2;background:var(--f);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;gap:16px;align-items:center}
+h1{font-size:24px;font-weight:900;letter-spacing:-1px;color:var(--r)}
+#busca{flex:1;min-width:0;background:var(--c);border-radius:22px;padding:9px 16px}
+#hero{margin:0 12px;aspect-ratio:4/5;max-height:65vh;width:calc(100% - 24px);border-radius:16px;background:var(--c) center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:20px;gap:8px}
+#hero h2{font-size:28px;line-height:1.15;text-shadow:0 2px 10px #000}
+#hero p{color:#ddd}
+.bts{display:flex;gap:10px;margin-top:6px}
+.bt{padding:11px 22px;border-radius:8px;font-weight:700;background:#ffffff30}
+.bt.p{background:#fff;color:#000}
+h3{margin:26px 16px 10px;font-size:18px}
+.fila{display:flex;gap:10px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.card{flex:0 0 44%;max-width:220px;text-align:left}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:var(--c);display:block;margin-bottom:6px}
+.card small{display:block;color:var(--t)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.chips button{flex:none;padding:7px 16px;border-radius:20px;border:1px solid #444}
+.chips button.on{background:#fff;color:#000;font-weight:700}
+#vazio{padding:40px 16px;text-align:center;color:var(--t)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#121218;padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav button{flex:1;padding:14px;color:var(--t)}
+nav button.on{color:#fff;font-weight:700;box-shadow:inset 0 3px var(--r)}
+#tela{position:fixed;inset:0;z-index:5;background:var(--f);overflow:auto;padding:env(safe-area-inset-top) 0 30px}
+#midia{aspect-ratio:16/9;width:100%;background:#000;margin-top:56px}
+#midia>*{width:100%;height:100%;border:0}
+#info{padding:16px;display:grid;gap:10px;justify-items:start}
+#info p{color:var(--t)}
+#voltar{position:absolute;top:calc(8px + env(safe-area-inset-top));left:12px;padding:8px 14px;background:var(--c);border-radius:8px}
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            agoRed: '#E50914',
-            agoRedHover: '#f40612',
-            agoDark: '#141414',
-            agoCard: '#1f1f1f',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            logo: ['Bebas Neue', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
-
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      background-color: #141414;
-      color: #ffffff;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-    }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #141414; }
-    ::-webkit-scrollbar-thumb { background: #333; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #555; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    .movie-card {
-      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
-    }
-    .movie-card:hover {
-      transform: scale(1.06);
-      z-index: 20;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
-    }
-    .nav-scrolled {
-      background-color: rgba(20, 20, 20, 0.96) !important;
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(36px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    .toast-enter { animation: slideInRight 0.24s ease-out forwards; }
-    @keyframes fadeZoom {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    .modal-enter { animation: fadeZoom 0.2s ease-out forwards; }
-  </style>
+:root{--r:#e3b566;--f:#0c0e13;--c:#171a22;--t:#9aa0ae}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--f)}
+header{background:#0c0e13ee;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff0f}
+h1{font-size:21px;font-weight:800;letter-spacing:.02em;color:#f4f1ea}
+#busca{border:1px solid #ffffff14;font-size:14px}
+#hero{margin-top:14px;border:1px solid #ffffff14;border-radius:20px;box-shadow:0 18px 40px #0009;align-items:flex-start;text-align:left;padding:24px}
+#hero h2{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.bt{border-radius:999px;font-size:14px}
+.bt.p,#entrar{background:var(--r)!important;color:#171106!important;border-radius:999px!important}
+h3{font-size:16px;font-weight:600;margin-top:30px}
+.card{font-size:14px;font-weight:600}
+.card img{border-radius:12px;border:1px solid #ffffff14}
+.card small{font-weight:400;font-size:12px}
+.chips button{border-color:#ffffff1f;font-size:13px;color:var(--t)}
+.chips button.on{background:#f4f1ea;color:#0c0e13;border-color:#f4f1ea}
+nav{background:#11141bf2;border-top:1px solid #ffffff0f;font-size:13px}
+nav button.on{color:var(--r)}
+#login{background:radial-gradient(circle at 50% 0,#262b39,#0c0e13 65%)!important;align-items:stretch;text-align:center}
+#login h1{font-size:34px;margin-bottom:20px}
+#login input{border:1px solid #ffffff1f!important;background:#11141b!important}
+#msg{color:var(--t);font-size:14px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--r);outline-offset:2px}
+</style>
 </head>
-<body class="min-h-screen bg-agoDark text-white selection:bg-agoRed selection:text-white">
-
-  <!-- TOASTS -->
-  <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
-
-  <!-- =========================================================
-       TELA DE LOGIN DE MEMBROS
-  ========================================================== -->
-  <section id="view-login" class="min-h-screen relative flex flex-col justify-between">
-    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1920&q=80');"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-[#141414]"></div>
-
-    <header class="relative z-10 flex items-center justify-between px-6 sm:px-12 py-5">
-      <span class="font-logo text-4xl sm:text-5xl tracking-wider text-agoRed drop-shadow">AGOCINE</span>
-      <span class="text-xs text-neutral-300 bg-white/10 border border-white/15 px-3 py-1.5 rounded-full backdrop-blur">
-        Streaming HD
-      </span>
-    </header>
-
-    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-10">
-      <div class="w-full max-w-md bg-black/75 backdrop-blur-md border border-white/10 rounded-2xl p-7 sm:p-10 shadow-2xl">
-        <h1 class="text-3xl font-bold mb-1.5">Entrar</h1>
-        <p class="text-sm text-neutral-400 mb-6">Acesse sua conta AgoCine para assistir filmes e séries.</p>
-
-        <!-- Alerta de status / bloqueio -->
-        <div id="login-alert" class="hidden mb-5 p-4 rounded-xl border text-sm flex items-start gap-3">
-          <i id="login-alert-icon" class="fa-solid fa-circle-exclamation mt-0.5 text-lg"></i>
-          <div>
-            <p id="login-alert-title" class="font-semibold"></p>
-            <p id="login-alert-msg" class="text-xs mt-1 opacity-90"></p>
-          </div>
-        </div>
-
-        <form id="login-form" class="space-y-4">
-          <div>
-            <label for="login-email" class="block text-xs font-medium text-neutral-300 mb-1.5">E-mail ou Usuário</label>
-            <input type="text" id="login-email" required placeholder="seu@email.com"
-              class="w-full px-4 py-3.5 rounded-xl bg-neutral-800/90 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-agoRed focus:ring-1 focus:ring-agoRed transition" />
-          </div>
-          <div>
-            <label for="login-password" class="block text-xs font-medium text-neutral-300 mb-1.5">Senha</label>
-            <div class="relative">
-              <input type="password" id="login-password" required placeholder="••••••••"
-                class="w-full px-4 py-3.5 pr-11 rounded-xl bg-neutral-800/90 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-agoRed focus:ring-1 focus:ring-agoRed transition" />
-              <button type="button" onclick="togglePassword('login-password', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white" aria-label="Mostrar senha">
-                <i class="fa-regular fa-eye"></i>
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="w-full py-3.5 mt-2 rounded-xl bg-agoRed hover:bg-agoRedHover font-semibold text-white transition shadow-lg shadow-agoRed/25 flex items-center justify-center gap-2">
-            <span>Entrar no AgoCine</span>
-            <i class="fa-solid fa-arrow-right text-sm"></i>
-          </button>
-        </form>
-
-        <!-- Contas de demonstração -->
-        <div class="mt-6 pt-5 border-t border-white/10">
-          <p class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-3">Contas de demonstração (clique para preencher):</p>
-          <div class="space-y-2 text-xs">
-            <button type="button" onclick="fillDemo('ativo@agocine.com', '123456')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-left transition">
-              <div>
-                <span class="font-semibold text-emerald-400">Conta Ativa</span>
-                <p class="text-neutral-300">ativo@agocine.com • Senha: 123456</p>
-              </div>
-              <i class="fa-solid fa-circle-check text-emerald-400"></i>
-            </button>
-            <button type="button" onclick="fillDemo('vencendo@agocine.com', '123456')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-left transition">
-              <div>
-                <span class="font-semibold text-amber-400">Vence em 3 dias</span>
-                <p class="text-neutral-300">vencendo@agocine.com • Senha: 123456</p>
-              </div>
-              <i class="fa-solid fa-clock text-amber-400"></i>
-            </button>
-            <button type="button" onclick="fillDemo('expirado@agocine.com', '123456')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-left transition">
-              <div>
-                <span class="font-semibold text-red-400">Conta Expirada (Bloqueada)</span>
-                <p class="text-neutral-300">expirado@agocine.com • Senha: 123456</p>
-              </div>
-              <i class="fa-solid fa-lock text-red-400"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <footer class="relative z-10 text-center py-4 text-xs text-neutral-500">
-      AgoCine &copy; 2026 — Todos os direitos reservados.
-    </footer>
-  </section>
-
-  <!-- =========================================================
-       CATÁLOGO DO CLIENTE
-  ========================================================== -->
-  <section id="view-catalog" class="min-h-screen hidden pb-16">
-    <nav id="client-navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-gradient-to-b from-black/90 via-black/50 to-transparent">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-6 lg:gap-10">
-          <button onclick="resetFilters()" class="font-logo text-3xl sm:text-4xl tracking-wider text-agoRed hover:opacity-90 transition shrink-0">
-            AGOCINE
-          </button>
-          <ul class="hidden md:flex items-center gap-5 text-sm font-medium text-neutral-300">
-            <li><button onclick="setTypeFilter('todos')" class="type-btn text-white font-semibold transition" data-type="todos">Início</button></li>
-            <li><button onclick="setTypeFilter('Filme')" class="type-btn hover:text-white transition" data-type="Filme">Filmes</button></li>
-            <li><button onclick="setTypeFilter('Série')" class="type-btn hover:text-white transition" data-type="Série">Séries</button></li>
-            <li><button onclick="setTypeFilter('minha-lista')" class="type-btn hover:text-white transition" data-type="minha-lista">Minha Lista</button></li>
-          </ul>
-        </div>
-
-        <div class="flex items-center gap-3 sm:gap-4">
-          <div class="relative flex items-center">
-            <i class="fa-solid fa-magnifying-glass text-neutral-400 text-sm absolute left-3 pointer-events-none"></i>
-            <input type="text" id="client-search" oninput="renderCatalog()" placeholder="Buscar título..."
-              class="w-36 sm:w-52 md:w-60 pl-9 pr-3 py-1.5 sm:py-2 rounded-full bg-black/60 border border-white/20 text-xs sm:text-sm text-white placeholder-neutral-400 focus:outline-none focus:border-white focus:w-48 sm:focus:w-64 transition-all" />
-          </div>
-
-          <div class="relative" id="profile-menu-wrapper">
-            <button onclick="toggleProfileMenu()" class="flex items-center gap-2 p-1 pr-2 rounded-lg hover:bg-white/10 transition">
-              <div class="w-8 h-8 rounded-md bg-gradient-to-br from-agoRed to-rose-800 flex items-center justify-center font-bold text-sm shadow">
-                <span id="profile-initial">U</span>
-              </div>
-              <div class="hidden sm:flex flex-col items-start leading-tight">
-                <span id="profile-name" class="text-xs font-semibold max-w-[110px] truncate">Membro</span>
-                <span id="profile-days-badge" class="text-[10px] text-emerald-400 font-medium">-- dias</span>
-              </div>
-              <i class="fa-solid fa-chevron-down text-[10px] text-neutral-400 hidden sm:block"></i>
-            </button>
-
-            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-xl bg-[#1a1a1a] border border-white/10 shadow-2xl p-2 z-50">
-              <div class="px-3 py-2.5 border-b border-white/10 mb-1">
-                <p id="dropdown-user-name" class="text-sm font-semibold truncate">Membro</p>
-                <p id="dropdown-user-email" class="text-xs text-neutral-400 truncate">email@agocine.com</p>
-                <div class="mt-2 flex items-center gap-1.5 text-xs">
-                  <i class="fa-regular fa-calendar-check text-emerald-400"></i>
-                  <span id="dropdown-validity" class="text-emerald-400 font-medium">Válido até --/--/----</span>
-                </div>
-              </div>
-              <button onclick="setTypeFilter('minha-lista'); toggleProfileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm text-neutral-200 hover:bg-white/10 flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-bookmark text-neutral-400 w-4"></i> Minha Lista
-              </button>
-              <button onclick="logout()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-red-400 hover:bg-red-500/15 flex items-center gap-2.5 transition mt-1">
-                <i class="fa-solid fa-right-from-bracket w-4"></i> Sair da conta
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mobile Pills -->
-      <div class="flex md:hidden items-center gap-2 px-4 pb-2.5 overflow-x-auto no-scrollbar">
-        <button onclick="setTypeFilter('todos')" class="type-btn px-3 py-1 rounded-full text-xs font-medium bg-agoRed text-white whitespace-nowrap" data-type="todos">Início</button>
-        <button onclick="setTypeFilter('Filme')" class="type-btn px-3 py-1 rounded-full text-xs font-medium bg-black/40 border border-white/15 text-neutral-300 whitespace-nowrap" data-type="Filme">Filmes</button>
-        <button onclick="setTypeFilter('Série')" class="type-btn px-3 py-1 rounded-full text-xs font-medium bg-black/40 border border-white/15 text-neutral-300 whitespace-nowrap" data-type="Série">Séries</button>
-        <button onclick="setTypeFilter('minha-lista')" class="type-btn px-3 py-1 rounded-full text-xs font-medium bg-black/40 border border-white/15 text-neutral-300 whitespace-nowrap" data-type="minha-lista">Minha Lista</button>
-      </div>
-    </nav>
-
-    <!-- HERO BANNER -->
-    <section id="hero-section" class="relative w-full h-[72vh] sm:h-[82vh] max-h-[820px] flex items-end overflow-hidden">
-      <img id="hero-bg" src="" alt="Destaque" class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700"
-        onerror="this.src='https://placehold.co/1920x1080/141414/E50914?text=AgoCine'" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/45 to-black/35"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/65 to-transparent sm:w-3/4"></div>
-
-      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 pb-14 sm:pb-24">
-        <div class="max-w-2xl">
-          <div class="flex flex-wrap items-center gap-2.5 mb-3 text-xs sm:text-sm font-medium">
-            <span class="px-2 py-0.5 rounded bg-agoRed text-white font-bold tracking-wide uppercase text-[10px] sm:text-xs">Destaque</span>
-            <span id="hero-type" class="text-neutral-200">Filme</span>
-            <span class="text-neutral-500">•</span>
-            <span id="hero-year" class="text-neutral-200">2026</span>
-            <span class="text-neutral-500">•</span>
-            <span id="hero-rating" class="px-1.5 py-0.5 rounded border border-neutral-400/60 text-[11px] font-bold">16</span>
-            <span id="hero-duration" class="text-neutral-300">2h 10m</span>
-          </div>
-
-          <h1 id="hero-title" class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-lg mb-4">
-            Carregando...
-          </h1>
-
-          <p id="hero-synopsis" class="text-sm sm:text-base text-neutral-200 leading-relaxed line-clamp-3 mb-6 drop-shadow">
-            Sinopse do título em destaque...
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <button id="hero-watch-btn" class="px-6 sm:px-8 py-3 rounded-lg bg-white hover:bg-neutral-200 text-black font-bold text-sm sm:text-base flex items-center gap-2.5 transition shadow-lg">
-              <i class="fa-solid fa-play"></i>
-              <span>Assistir</span>
-            </button>
-            <button id="hero-info-btn" class="px-5 sm:px-7 py-3 rounded-lg bg-neutral-600/70 hover:bg-neutral-600/90 backdrop-blur text-white font-semibold text-sm sm:text-base flex items-center gap-2.5 transition">
-              <i class="fa-solid fa-circle-info"></i>
-              <span>Mais Informações</span>
-            </button>
-            <button id="hero-list-btn" class="p-3 rounded-full bg-black/50 hover:bg-white/20 border border-white/40 text-white transition" title="Minha Lista">
-              <i class="fa-solid fa-plus text-base"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FILTRO DE GÊNERO + CATÁLOGO -->
-    <main class="relative z-20 -mt-8 sm:-mt-14 max-w-[1440px] mx-auto px-4 sm:px-8 space-y-8">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2">
-        <button onclick="setGenreFilter('todos')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black whitespace-nowrap transition" data-genre="todos">Todos os gêneros</button>
-        <button onclick="setGenreFilter('Em Alta')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Em Alta">Em Alta</button>
-        <button onclick="setGenreFilter('Ação')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Ação">Ação</button>
-        <button onclick="setGenreFilter('Ficção Científica')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Ficção Científica">Ficção Científica</button>
-        <button onclick="setGenreFilter('Terror')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Terror">Terror</button>
-        <button onclick="setGenreFilter('Comédia')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Comédia">Comédia</button>
-        <button onclick="setGenreFilter('Séries')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Séries">Séries</button>
-        <button onclick="setGenreFilter('Drama')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Drama">Drama</button>
-      </div>
-
-      <div id="client-catalog" class="space-y-10"></div>
-    </main>
-
-    <footer class="max-w-[1440px] mx-auto px-4 sm:px-8 mt-20 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
-      <div class="flex items-center gap-3">
-        <span class="font-logo text-2xl text-agoRed/80 tracking-wider">AGOCINE</span>
-        <span>&copy; 2026 AgoCine Streaming. Todos os direitos reservados.</span>
-      </div>
-      <span id="validity-footer-note">Assinatura ativa</span>
-    </footer>
-  </section>
-
-  <!-- =========================================================
-       MODAL: DETALHES
-  ========================================================== -->
-  <div id="movie-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="relative w-full max-w-3xl bg-[#181818] border border-white/10 rounded-2xl overflow-hidden shadow-2xl modal-enter my-auto">
-      <button onclick="closeMovieModal()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition" aria-label="Fechar detalhes">
-        <i class="fa-solid fa-xmark text-lg"></i>
-      </button>
-
-      <div class="relative h-64 sm:h-80 w-full bg-black">
-        <img id="modal-banner" src="" alt="" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1280x720/181818/E50914?text=AgoCine'" />
-        <div class="abso
+<body>
+<div id="login" style="position:fixed;inset:0;z-index:9;background:#0a0a0f;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px">
+<h1>AgoCine</h1>
+<input id="email" type="email" placeholder="E-mail" aria-label="E-mail" style="background:#181820;padding:13px;border-radius:8px">
+<input id="senha" type="password" placeholder="Senha" aria-label="Senha" style="background:#181820;padding:13px;border-radius:8px">
+<button id="entrar" style="background:#ff3347;padding:13px;border-radius:8px;font-weight:700">Entrar</button>
+<p id="msg" role="status"></p>
+<button id="esqueci" type="button" style="text-decoration:underline;padding:8px">Esqueci minha senha</button>
+</div>
+<header><h1>AgoCine</h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"></header>
+<div class="chips" id="tipos"></div><div class="chips" id="generos"></div>
+<main><section id="hero"></section><div id="filas"></div><p id="vazio" hidden></p></main>
+<nav><button class="on" data-a="inicio">Início</button><button data-a="lista">Minha lista</button></nav>
+<div id="tela" hidden><button id="voltar">‹ Voltar</button><div id="midia"></div><div id="info"></div></div>
+<script>
+// Para adicionar um filme, copie um bloco { } e troque os dados.
+const A="https://archive.org/";
+let filmes=[];
+const $=s=>document.querySelector(s);
+const el=(tag,props={},...filhos)=>{const e=Object.assign(document.createElement(tag),props);e.append(...filhos);return e};
+let lista=[],aba="inicio";
+try{lista=JSON.parse(localStorage.getItem("agocine"))||[]}catch(e){}
+const salvo=f=>lista.includes(f.id);
+const txtLista=f=>salvo(f)?"✓ Na minha lista":"+ Minha lista";
+function botaoLista(f){
+ return el("button",{className:"bt",textContent:txtLista(f),onclick:e=>{
+  lista=salvo(f)?lista.filter(i=>i!==f.id):[...lista,f.id];
+  try{localStorage.setItem("agocine",JSON.stringify(lista))}catch(x){}
+  e.target.textContent=txtLista(f);desenhar()}});
+}
+function card(f){
+ return el("button",{className:"card",onclick:()=>abrir(f)},el("img",{src:f.capa,alt:"",loading:"lazy"}),f.nome,el("small",{textContent:f.info}));
+}
+function abrir(f){
+ let m;
+ if(f.video){
+  m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
+  m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
+ }else m=el("iframe",{src:A+"embed/"+f.id,allow:"fullscreen",allowFullscreen:true,title:f.nome});
+ $("#midia").replaceChildren(m);
+ $("#info").replaceChildren(el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f));
+ $("#tela").hidden=false;
+ history.pushState({p:1},"");
+}
+function fechar(){$("#tela").hidden=true;$("#midia").replaceChildren()}
+$("#voltar").onclick=()=>history.back();
+onpopstate=fechar;
+let tipo="Tudo",gen="Todos";
+function chips(alvo,nomes,atual,escolher){
+ $(alvo).replaceChildren(...nomes.map(n=>el("button",{textContent:n,className:n===atual?"on":"",onclick:()=>{escolher(n);desenhar()}})));
+}
+function desenhar(){
+ chips("#tipos",["Tudo","Filmes","Séries"],tipo,n=>tipo=n);
+ chips("#generos",["Todos","Ação","Aventura","Comédia","Terror","Drama","Romance","Animação"],gen,n=>gen=n);
+ const q=$("#busca").value.trim().toLowerCase();
+ const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen.includes(gen)));
+ $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
+ const cats=[...new Set(vis.map(f=>f.cat))];
+ $("#filas").replaceChildren(...cats.flatMap(c=>[el("h3",{textContent:c}),el("div",{className:"fila"},...vis.filter(f=>f.cat===c).map(card))]));
+ $("#vazio").hidden=vis.length>0;
+ $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia. Abra um filme e toque em + Minha lista.";
+}
+$("#busca").oninput=desenhar;
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ aba=b.dataset.a;
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+ desenhar();scrollTo(0,0)});
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyCdQVb7Yk59PPx1k38OOsHXvt_mJIpFHf4",authDomain:"agocine.firebaseapp.com",projectId:"agocine",storageBucket:"agocine.firebasestorage.app",messagingSenderId:"904504528393",appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const msg=(t,erro)=>{$("#msg").textContent=t;$("#msg").style.color=erro?"#ff7b7b":""};
+auth.languageCode="pt-BR";
+const explicar=e=>({"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"E-mail ou senha incorretos.","auth/user-not-found":"E-mail ou senha incorretos.","auth/invalid-email":"Esse e-mail não está escrito corretamente.","auth/too-many-requests":"Muitas tentativas. Espere alguns minutos.","auth/network-request-failed":"Sem conexão. Confira sua internet."})[e.code]||"Não foi possível concluir. Tente de novo.";
+$("#entrar").onclick=()=>{
+ if(auth.currentUser){msg("Entrando…");carregar(auth.currentUser);return}
+ const email=$("#email").value.trim(),senha=$("#senha").value;
+ if(!email||!senha)return msg("Preencha o e-mail e a senha.",true);
+ msg("Entrando…");signInWithEmailAndPassword(auth,email,senha).catch(e=>msg(explicar(e),true));
+};
+$("#esqueci").onclick=()=>{
+ const email=$("#email").value.trim();
+ if(!email)return msg("Escreva seu e-mail no campo acima e toque de novo.",true);
+ sendPasswordResetEmail(auth,email).then(()=>msg("Se esse e-mail tiver cadastro, você vai receber um link. Veja também o spam.")).catch(e=>msg(explicar(e),true));
+};
+let relogio;
+async function carregar(u,vez=1){
+ clearInterval(relogio);
+ if(!u){$("#login").style.display="flex";return}
+ try{
+  const ac=await getDoc(doc(db,"acessos",u.uid));
+  const fim=ac.exists()?ac.data().validade.toDate():null;
+  if(!fim||fim<new Date()){msg("Seu acesso venceu ou não foi liberado. Fale com o administrador.",true);await signOut(auth);return}
+  const q=await getDocs(collection(db,"filmes"));
+  filmes=q.docs.map(d=>d.data()).sort((a,b)=>a.ordem-b.ordem);
+  filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
+  const d=filmes[0];
+  if(d){$("#hero").style.backgroundImage=`linear-gradient(transparent 45%,#000e),url("${d.capa}")`;
+   $("#hero").replaceChildren(el("h2",{textContent:d.nome}),el("p",{textContent:d.info}),el("div",{className:"bts"},el("button",{className:"bt p",textContent:"▶ Assistir",onclick:()=>abrir(d)})));}
+  desenhar();msg("");$("#login").style.display="none";
+  relogio=setInterval(()=>{if(fim<new Date())location.reload()},60000);
+ }catch(e){
+  console.error(e);
+  if(vez<4){msg("Carregando, aguarde…");setTimeout(()=>{if(auth.currentUser===u)carregar(u,vez+1)},2000*vez);return}
+  msg("Não consegui carregar ("+(e.code||e.message)+"). Toque em Entrar para tentar de novo.");
+ }
+}
+onAuthStateChanged(auth,carregar);
+</script>
+</body>
+</html>
