@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171c2b">
-<title>AgoCine v16</title>
+<title>AgoCine v17</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--r:#ff3347;--f:#0a0a0f;--c:#181820;--t:#a9a9b6}
@@ -825,20 +825,30 @@ function resolverBunnyHls(f){
  return (pz && vid) ? `https://${pz}.b-cdn.net/${vid}/playlist.m3u8` : "";
 }
 function criarIframeFallback(f){
- let emb = f.embed || (A+"embed/"+f.id);
- if(emb.includes("mediadelivery.net")){
-  emb += (emb.includes("?")?"&":"?") + "autoplay=true&preload=true";
+ let emb = (f.embed || "").trim();
+ if(!emb){
+  const parsed = extrairBunnyId((f.video || f.url || "") + "");
+  const lib = (f.libraryId || f.lib || parsed?.lib || "").trim();
+  const vid = (f.videoId || parsed?.vid || "").trim();
+  if(lib && vid) emb = `https://iframe.mediadelivery.net/embed/${lib}/${vid}`;
+  else emb = A + "embed/" + (f.id || "");
+ }
+ if(emb.includes("mediadelivery.net") && !emb.includes("autoplay=")){
+  emb += (emb.includes("?")?"&":"?") + "autoplay=false&preload=true";
  }
  return el("iframe",{src:emb,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
 }
+let ultimoFallbackTimer = null;
 function abrir(f){
+ clearTimeout(ultimoFallbackTimer);
  let m;
  const hudRef=document.getElementById("mp4-hud");
  const srcMp4 = resolverBunnyMp4(f);
- const srcHls = resolverBunnyHls(f);
- let fallbackTimer = null;
+ let fallbackFeito = false;
  const irParaIframe = ()=>{
-  clearTimeout(fallbackTimer);
+  if(fallbackFeito) return;
+  fallbackFeito = true;
+  clearTimeout(ultimoFallbackTimer);
   const hudAtual = document.getElementById("mp4-hud");
   const iframeFallback = criarIframeFallback(f);
   $("#midia").replaceChildren(iframeFallback);
@@ -848,36 +858,31 @@ function abrir(f){
   }
   window.__agocineBindVideo?.(null);
  };
- if(srcMp4){
-  m=el("video",{src:srcMp4,poster:normalizarCapa(f.capa),controls:false,playsInline:true,autoplay:true,preload:"metadata"});
+ if(srcMp4 && !f.forcarEmbed){
+  m=el("video",{src:srcMp4,poster:normalizarCapa(f.capa),controls:true,playsInline:true,preload:"metadata"});
   m.setAttribute("controlsList","nodownload nofullscreen");
-  fallbackTimer = setTimeout(()=>{
-   if(m.readyState===0 && !m.dataset.fallbackTentado){
-    m.dataset.fallbackTentado = "1";
+  ultimoFallbackTimer = setTimeout(()=>{
+   if(!fallbackFeito && m.readyState < 2){
     irParaIframe();
    }
-  }, 6500);
-  m.addEventListener("loadeddata",()=>clearTimeout(fallbackTimer),{once:true});
-  m.addEventListener("playing",()=>clearTimeout(fallbackTimer),{once:true});
-  m.onerror=()=>{
-   clearTimeout(fallbackTimer);
-   if(m.dataset.fallbackTentado) return;
-   m.dataset.fallbackTentado = "1";
-   if(srcHls && m.canPlayType && m.canPlayType("application/vnd.apple.mpegurl")){
-    m.src = srcHls;
-    m.play?.().catch(()=>{});
-    m.onerror = irParaIframe;
-    return;
-   }
-   irParaIframe();
-  };
+  }, 4500);
+  m.addEventListener("loadeddata",()=>{
+   clearTimeout(ultimoFallbackTimer);
+   m.controls = false;
+   window.__agocineBindVideo?.(m);
+  },{once:true});
+  m.onerror = irParaIframe;
+  m.play?.().catch(()=>{});
  }else{
   m=criarIframeFallback(f);
  }
  $("#midia").dataset.titulo = f.nome || "";
  $("#midia").replaceChildren(m);
- if(hudRef) $("#midia").append(hudRef);
- window.__agocineBindVideo?.(m.tagName==="VIDEO" ? m : null);
+ if(hudRef){
+  hudRef.classList.remove("visivel");
+  $("#midia").append(hudRef);
+ }
+ window.__agocineBindVideo?.(null);
  const abas=el("div",{className:"bts"});
  if(f.trecho){
   const trocar=(novo,b)=>{
@@ -906,9 +911,11 @@ function abrir(f){
  history.pushState({p:1},"");
 }
 function fechar(){
+ clearTimeout(ultimoFallbackTimer);
  $("#tela").hidden=true;
  window.__agocineBindVideo?.(null);
  const hudRef=document.getElementById("mp4-hud");
+ if(hudRef) hudRef.classList.remove("visivel");
  $("#midia").replaceChildren(...(hudRef?[hudRef]:[]));
 }
 $("#voltar").onclick=()=>history.back();
