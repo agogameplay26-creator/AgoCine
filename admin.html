@@ -29,7 +29,7 @@ button{background:#e50914;color:#fff}body,#aviso{background:#141414}
 </style>
 </head>
 <body>
-<h1>AgoCine Admin</h1>
+<h1>AgoCine Admin <small>v3</small></h1>
 <p id="aviso" role="status"></p>
 <section id="login"><input id="email" type="email" placeholder="Seu e-mail"><input id="senha" type="password" placeholder="Sua senha"><button id="entrar">Entrar</button></section>
 <main id="painel" hidden>
@@ -92,13 +92,20 @@ onAuthStateChanged(auth,async u=>{
  catch(e){aviso("Essa conta não é a de administrador ou as regras não foram publicadas.");signOut(auth)}
 });
 $("#criar").onclick=async()=>{
- const email=$("#aemail").value.trim(),senha=$("#asenha").value,v=validade();
+ const email=$("#aemail").value.trim().toLowerCase(),senha=$("#asenha").value,v=validade();
  if(!email||senha.length<6||!v)return aviso("Preencha e-mail, senha com 6 ou mais e a data.");
+ aviso("Liberando…");
  try{
-  const c=await createUserWithEmailAndPassword(segundo,email,senha);
-  try{await setDoc(doc(db,"acessos",c.user.uid),{email,validade:v})}catch(e){await c.user.delete();throw e}
-  await signOut(segundo);await listar();aviso("Acesso liberado.");
- }catch(e){e.code==="auth/email-already-in-use"?aviso("Esse e-mail já tem conta. Use o botão Usar nova data na lista."):falha(e)}
+  let c;
+  try{c=await createUserWithEmailAndPassword(segundo,email,senha)}
+  catch(e){
+   if(e.code!=="auth/email-already-in-use")throw e;
+   try{c=await signInWithEmailAndPassword(segundo,email,senha)}
+   catch(x){return aviso("Esse e-mail já tem conta com outra senha. Digite a senha antiga ou apague a conta no Firebase, em Authentication.")}
+  }
+  await setDoc(doc(db,"acessos",c.user.uid),{email,validade:v});
+  await signOut(segundo);await listar();aviso("Acesso liberado para "+email+".");
+ }catch(e){falha(e)}
 };
 function ler(u){
  let m;
