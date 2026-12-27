@@ -102,6 +102,11 @@ main>.promo{width:calc(100% - 24px);margin:12px}
 #midia>#dica{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:auto;height:auto;background:#000c;padding:8px 16px;border-radius:20px;pointer-events:none;font-weight:800;white-space:nowrap}
 #midia:fullscreen{margin:0;width:100vw;height:100vh;aspect-ratio:auto}
 #midia:fullscreen video{touch-action:none}
+html{background:#141414}body{background:transparent}
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.18}
+#login>.fundo{z-index:0;opacity:.25}#login>:not(.fundo){position:relative;z-index:1}
+.fundo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2s,transform 8s linear}
+.fundo>.ativo{opacity:1;transform:scale(1.12)}
 </style>
 </head>
 <body>
@@ -346,6 +351,20 @@ caixa.addEventListener("pointerup",e=>{
 });
 caixa.addEventListener("pointercancel",()=>inicio=null);
 caixa.addEventListener("dblclick",e=>e.preventDefault(),true);
+})();
+</script>
+<script>
+(()=>{
+// Envie ao GitHub: fundo1.jpg até fundo5.jpg e, se quiser, fundo.mp4
+const camadas=[document.body,document.getElementById("login")].map(p=>{const d=document.createElement("div");d.className="fundo";d.setAttribute("aria-hidden","true");p.prepend(d);return d});
+let total=0;
+const incluir=criar=>{for(const c of camadas){const m=criar();c.append(m);if(c.children.length===1)m.classList.add("ativo")}total++};
+for(let n=1;n<=5;n++){const t=new Image();t.onload=()=>incluir(()=>Object.assign(new Image(),{src:t.src,alt:""}));t.src="fundo"+n+".jpg"}
+const v=document.createElement("video");
+v.onloadedmetadata=()=>incluir(()=>{const x=Object.assign(document.createElement("video"),{src:"fundo.mp4",muted:true,loop:true,autoplay:true,playsInline:true});x.play().catch(()=>{});return x});
+v.preload="metadata";v.src="fundo.mp4";
+let k=0;
+setInterval(()=>{if(total<2)return;k++;for(const c of camadas)[...c.children].forEach((m,j)=>m.classList.toggle("ativo",j===k%c.children.length))},6000);
 })();
 </script>
 </body>
