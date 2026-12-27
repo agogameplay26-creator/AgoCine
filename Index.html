@@ -1,1 +1,315 @@
-https://share.gemini.google/AnuO6V6Gh02m
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgoCine — Filmes e Séries</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Bebas Neue -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- HLS.js para suporte a streams .m3u8 -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            agoRed: '#E50914',
+            agoRedHover: '#f40612',
+            agoDark: '#141414',
+            agoCard: '#1f1f1f',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            logo: ['Bebas Neue', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #141414; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #555; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .movie-card {
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
+    }
+    .movie-card:hover {
+      transform: scale(1.06);
+      z-index: 20;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+    }
+    .nav-scrolled {
+      background-color: rgba(20, 20, 20, 0.96) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .toast-enter { animation: slideInRight 0.24s ease-out forwards; }
+    @keyframes fadeZoom {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-enter { animation: fadeZoom 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen bg-agoDark text-white selection:bg-agoRed selection:text-white">
+
+  <!-- TOASTS -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- =========================================================
+       TELA DE LOGIN DE MEMBROS
+  ========================================================== -->
+  <section id="view-login" class="min-h-screen relative flex flex-col justify-between">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-[#141414]"></div>
+
+    <header class="relative z-10 flex items-center justify-between px-6 sm:px-12 py-5">
+      <span class="font-logo text-4xl sm:text-5xl tracking-wider text-agoRed drop-shadow">AGOCINE</span>
+      <span class="text-xs text-neutral-300 bg-white/10 border border-white/15 px-3 py-1.5 rounded-full backdrop-blur">
+        Streaming HD
+      </span>
+    </header>
+
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-10">
+      <div class="w-full max-w-md bg-black/75 backdrop-blur-md border border-white/10 rounded-2xl p-7 sm:p-10 shadow-2xl">
+        <h1 class="text-3xl font-bold mb-1.5">Entrar</h1>
+        <p class="text-sm text-neutral-400 mb-6">Acesse sua conta AgoCine para assistir filmes e séries.</p>
+
+        <!-- Alerta de status / bloqueio -->
+        <div id="login-alert" class="hidden mb-5 p-4 rounded-xl border text-sm flex items-start gap-3">
+          <i id="login-alert-icon" class="fa-solid fa-circle-exclamation mt-0.5 text-lg"></i>
+          <div>
+            <p id="login-alert-title" class="font-semibold"></p>
+            <p id="login-alert-msg" class="text-xs mt-1 opacity-90"></p>
+          </div>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-medium text-neutral-300 mb-1.5">E-mail ou Usuário</label>
+            <input type="text" id="login-email" required placeholder="seu@email.com"
+              class="w-full px-4 py-3.5 rounded-xl bg-neutral-800/90 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-agoRed focus:ring-1 focus:ring-agoRed transition" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-xs font-medium text-neutral-300 mb-1.5">Senha</label>
+            <div class="relative">
+              <input type="password" id="login-password" required placeholder="••••••••"
+                class="w-full px-4 py-3.5 pr-11 rounded-xl bg-neutral-800/90 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-agoRed focus:ring-1 focus:ring-agoRed transition" />
+              <button type="button" onclick="togglePassword('login-password', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white" aria-label="Mostrar senha">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 mt-2 rounded-xl bg-agoRed hover:bg-agoRedHover font-semibold text-white transition shadow-lg shadow-agoRed/25 flex items-center justify-center gap-2">
+            <span>Entrar no AgoCine</span>
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </button>
+        </form>
+
+        <!-- Contas de demonstração -->
+        <div class="mt-6 pt-5 border-t border-white/10">
+          <p class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-3">Contas de demonstração (clique para preencher):</p>
+          <div class="space-y-2 text-xs">
+            <button type="button" onclick="fillDemo('ativo@agocine.com', '123456')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-left transition">
+              <div>
+                <span class="font-semibold text-emerald-400">Conta Ativa</span>
+                <p class="text-neutral-300">ativo@agocine.com • Senha: 123456</p>
+              </div>
+              <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            </button>
+            <button type="button" onclick="fillDemo('vencendo@agocine.com', '123456')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-left transition">
+              <div>
+                <span class="font-semibold text-amber-400">Vence em 3 dias</span>
+                <p class="text-neutral-300">vencendo@agocine.com • Senha: 123456</p>
+              </div>
+              <i class="fa-solid fa-clock text-amber-400"></i>
+            </button>
+            <button type="button" onclick="fillDemo('expirado@agocine.com', '123456')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-left transition">
+              <div>
+                <span class="font-semibold text-red-400">Conta Expirada (Bloqueada)</span>
+                <p class="text-neutral-300">expirado@agocine.com • Senha: 123456</p>
+              </div>
+              <i class="fa-solid fa-lock text-red-400"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="relative z-10 text-center py-4 text-xs text-neutral-500">
+      AgoCine &copy; 2026 — Todos os direitos reservados.
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       CATÁLOGO DO CLIENTE
+  ========================================================== -->
+  <section id="view-catalog" class="min-h-screen hidden pb-16">
+    <nav id="client-navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-gradient-to-b from-black/90 via-black/50 to-transparent">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6 lg:gap-10">
+          <button onclick="resetFilters()" class="font-logo text-3xl sm:text-4xl tracking-wider text-agoRed hover:opacity-90 transition shrink-0">
+            AGOCINE
+          </button>
+          <ul class="hidden md:flex items-center gap-5 text-sm font-medium text-neutral-300">
+            <li><button onclick="setTypeFilter('todos')" class="type-btn text-white font-semibold transition" data-type="todos">Início</button></li>
+            <li><button onclick="setTypeFilter('Filme')" class="type-btn hover:text-white transition" data-type="Filme">Filmes</button></li>
+            <li><button onclick="setTypeFilter('Série')" class="type-btn hover:text-white transition" data-type="Série">Séries</button></li>
+            <li><button onclick="setTypeFilter('minha-lista')" class="type-btn hover:text-white transition" data-type="minha-lista">Minha Lista</button></li>
+          </ul>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="relative flex items-center">
+            <i class="fa-solid fa-magnifying-glass text-neutral-400 text-sm absolute left-3 pointer-events-none"></i>
+            <input type="text" id="client-search" oninput="renderCatalog()" placeholder="Buscar título..."
+              class="w-36 sm:w-52 md:w-60 pl-9 pr-3 py-1.5 sm:py-2 rounded-full bg-black/60 border border-white/20 text-xs sm:text-sm text-white placeholder-neutral-400 focus:outline-none focus:border-white focus:w-48 sm:focus:w-64 transition-all" />
+          </div>
+
+          <div class="relative" id="profile-menu-wrapper">
+            <button onclick="toggleProfileMenu()" class="flex items-center gap-2 p-1 pr-2 rounded-lg hover:bg-white/10 transition">
+              <div class="w-8 h-8 rounded-md bg-gradient-to-br from-agoRed to-rose-800 flex items-center justify-center font-bold text-sm shadow">
+                <span id="profile-initial">U</span>
+              </div>
+              <div class="hidden sm:flex flex-col items-start leading-tight">
+                <span id="profile-name" class="text-xs font-semibold max-w-[110px] truncate">Membro</span>
+                <span id="profile-days-badge" class="text-[10px] text-emerald-400 font-medium">-- dias</span>
+              </div>
+              <i class="fa-solid fa-chevron-down text-[10px] text-neutral-400 hidden sm:block"></i>
+            </button>
+
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-xl bg-[#1a1a1a] border border-white/10 shadow-2xl p-2 z-50">
+              <div class="px-3 py-2.5 border-b border-white/10 mb-1">
+                <p id="dropdown-user-name" class="text-sm font-semibold truncate">Membro</p>
+                <p id="dropdown-user-email" class="text-xs text-neutral-400 truncate">email@agocine.com</p>
+                <div class="mt-2 flex items-center gap-1.5 text-xs">
+                  <i class="fa-regular fa-calendar-check text-emerald-400"></i>
+                  <span id="dropdown-validity" class="text-emerald-400 font-medium">Válido até --/--/----</span>
+                </div>
+              </div>
+              <button onclick="setTypeFilter('minha-lista'); toggleProfileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm text-neutral-200 hover:bg-white/10 flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-bookmark text-neutral-400 w-4"></i> Minha Lista
+              </button>
+              <button onclick="logout()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-red-400 hover:bg-red-500/15 flex items-center gap-2.5 transition mt-1">
+                <i class="fa-solid fa-right-from-bracket w-4"></i> Sair da conta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Pills -->
+      <div class="flex md:hidden items-center gap-2 px-4 pb-2.5 overflow-x-auto no-scrollbar">
+        <button onclick="setTypeFilter('todos')" class="type-btn px-3 py-1 rounded-full text-xs font-medium bg-agoRed text-white whitespace-nowrap" data-type="todos">Início</button>
+        <button onclick="setTypeFilter('Filme')" class="type-btn px-3 py-1 rounded-full text-xs font-medium bg-black/40 border border-white/15 text-neutral-300 whitespace-nowrap" data-type="Filme">Filmes</button>
+        <button onclick="setTypeFilter('Série')" class="type-btn px-3 py-1 rounded-full text-xs font-medium bg-black/40 border border-white/15 text-neutral-300 whitespace-nowrap" data-type="Série">Séries</button>
+        <button onclick="setTypeFilter('minha-lista')" class="type-btn px-3 py-1 rounded-full text-xs font-medium bg-black/40 border border-white/15 text-neutral-300 whitespace-nowrap" data-type="minha-lista">Minha Lista</button>
+      </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section id="hero-section" class="relative w-full h-[72vh] sm:h-[82vh] max-h-[820px] flex items-end overflow-hidden">
+      <img id="hero-bg" src="" alt="Destaque" class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700"
+        onerror="this.src='https://placehold.co/1920x1080/141414/E50914?text=AgoCine'" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/45 to-black/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/65 to-transparent sm:w-3/4"></div>
+
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 pb-14 sm:pb-24">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2.5 mb-3 text-xs sm:text-sm font-medium">
+            <span class="px-2 py-0.5 rounded bg-agoRed text-white font-bold tracking-wide uppercase text-[10px] sm:text-xs">Destaque</span>
+            <span id="hero-type" class="text-neutral-200">Filme</span>
+            <span class="text-neutral-500">•</span>
+            <span id="hero-year" class="text-neutral-200">2026</span>
+            <span class="text-neutral-500">•</span>
+            <span id="hero-rating" class="px-1.5 py-0.5 rounded border border-neutral-400/60 text-[11px] font-bold">16</span>
+            <span id="hero-duration" class="text-neutral-300">2h 10m</span>
+          </div>
+
+          <h1 id="hero-title" class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-lg mb-4">
+            Carregando...
+          </h1>
+
+          <p id="hero-synopsis" class="text-sm sm:text-base text-neutral-200 leading-relaxed line-clamp-3 mb-6 drop-shadow">
+            Sinopse do título em destaque...
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="hero-watch-btn" class="px-6 sm:px-8 py-3 rounded-lg bg-white hover:bg-neutral-200 text-black font-bold text-sm sm:text-base flex items-center gap-2.5 transition shadow-lg">
+              <i class="fa-solid fa-play"></i>
+              <span>Assistir</span>
+            </button>
+            <button id="hero-info-btn" class="px-5 sm:px-7 py-3 rounded-lg bg-neutral-600/70 hover:bg-neutral-600/90 backdrop-blur text-white font-semibold text-sm sm:text-base flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Mais Informações</span>
+            </button>
+            <button id="hero-list-btn" class="p-3 rounded-full bg-black/50 hover:bg-white/20 border border-white/40 text-white transition" title="Minha Lista">
+              <i class="fa-solid fa-plus text-base"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTRO DE GÊNERO + CATÁLOGO -->
+    <main class="relative z-20 -mt-8 sm:-mt-14 max-w-[1440px] mx-auto px-4 sm:px-8 space-y-8">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2">
+        <button onclick="setGenreFilter('todos')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black whitespace-nowrap transition" data-genre="todos">Todos os gêneros</button>
+        <button onclick="setGenreFilter('Em Alta')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Em Alta">Em Alta</button>
+        <button onclick="setGenreFilter('Ação')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Ação">Ação</button>
+        <button onclick="setGenreFilter('Ficção Científica')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Ficção Científica">Ficção Científica</button>
+        <button onclick="setGenreFilter('Terror')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Terror">Terror</button>
+        <button onclick="setGenreFilter('Comédia')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Comédia">Comédia</button>
+        <button onclick="setGenreFilter('Séries')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Séries">Séries</button>
+        <button onclick="setGenreFilter('Drama')" class="genre-btn px-4 py-1.5 rounded-full text-xs font-medium bg-[#1f1f1f] hover:bg-[#2c2c2c] text-neutral-200 whitespace-nowrap transition" data-genre="Drama">Drama</button>
+      </div>
+
+      <div id="client-catalog" class="space-y-10"></div>
+    </main>
+
+    <footer class="max-w-[1440px] mx-auto px-4 sm:px-8 mt-20 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+      <div class="flex items-center gap-3">
+        <span class="font-logo text-2xl text-agoRed/80 tracking-wider">AGOCINE</span>
+        <span>&copy; 2026 AgoCine Streaming. Todos os direitos reservados.</span>
+      </div>
+      <span id="validity-footer-note">Assinatura ativa</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       MODAL: DETALHES
+  ========================================================== -->
+  <div id="movie-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="relative w-full max-w-3xl bg-[#181818] border border-white/10 rounded-2xl overflow-hidden shadow-2xl modal-enter my-auto">
+      <button onclick="closeMovieModal()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition" aria-label="Fechar detalhes">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="relative h-64 sm:h-80 w-full bg-black">
+        <img id="modal-banner" src="" alt="" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1280x720/181818/E50914?text=AgoCine'" />
+        <div class="abso
