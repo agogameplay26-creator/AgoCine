@@ -91,6 +91,14 @@ nav button.on{color:#fff;font-weight:700;box-shadow:inset 0 3px var(--r)}
 .bt-ctrl{padding:9px 14px;border-radius:8px;background:#1e1e28;border:1px solid #ffffff1a;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .bt-ctrl.ativo{background:var(--r);border-color:var(--r)}
 
+
+.serie-barra{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-bottom:4px}
+.sel-serie{background:#1e1e28;border:1px solid #ffffff24;border-radius:8px;padding:8px 12px;color:#fff;font:600 13px/1.2 'Inter',sans-serif}
+.episodios{display:grid;gap:8px;width:100%}
+.ep-btn{width:100%;text-align:left;background:#181822;border:1px solid #ffffff16;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ep-btn.on{border-color:var(--r);background:#2a1216}
+.ep-btn small{color:var(--t);font-size:12px}
+
 /* Gestos de brilho, volume e avanço */
 .gesto-hud{
   position:absolute;
@@ -338,15 +346,67 @@ function ativarGestosVideo(video,container){
  container.addEventListener("touchend",()=>{modo=null},{passive:true});
 }
 
-function abrir(f){
- ativarRotacaoForcada(false);
+function normalizarTemporadas(f){
+ if(Array.isArray(f.temporadas)&&f.temporadas.length){
+  return f.temporadas.map((t,ti)=>({
+   numero:t.numero||t.temporada||(ti+1),
+   titulo:t.titulo||("Temporada "+(t.numero||t.temporada||(ti+1))),
+   episodios:(t.episodios||[]).map((ep,ei)=>({
+    numero:ep.numero||(ei+1),
+    nome:ep.nome||("Episódio "+(ep.numero||(ei+1))),
+    info:ep.info||"",
+    desc:ep.desc||"",
+    video:ep.video||"",
+    embed:ep.embed||"",
+    id:ep.id||""
+   }))
+  }));
+ }
+ if(Array.isArray(f.episodios)&&f.episodios.length){
+  const mapa=new Map();
+  f.episodios.forEach((ep,i)=>{
+   const temp=ep.temporada||1;
+   if(!mapa.has(temp))mapa.set(temp,[]);
+   mapa.get(temp).push({
+    numero:ep.numero||(i+1),
+    nome:ep.nome||("Episódio "+(ep.numero||(i+1))),
+    info:ep.info||"",
+    desc:ep.desc||"",
+    video:ep.video||"",
+    embed:ep.embed||"",
+    id:ep.id||""
+   });
+  });
+  return [...mapa.entries()].sort((a,b)=>a[0]-b[0]).map(([numero,episodios])=>({
+   numero,
+   titulo:"Temporada "+numero,
+   episodios
+  }));
+ }
+ return [];
+}
+
+function montarMidia(fonte,capa,titulo){
  let m;
- if(f.video){
-  m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
+ if(fonte.video){
+  m=el("video",{src:fonte.video,poster:capa||"",controls:true,playsInline:true,autoplay:true});
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
- }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"fullscreen; autoplay; screen-wake-lock",allowFullscreen:true,title:f.nome});
+ }else{
+  m=el("iframe",{src:fonte.embed||(A+"embed/"+fonte.id),allow:"fullscreen; autoplay; screen-wake-lock",allowFullscreen:true,title:titulo});
+ }
  $("#midia").replaceChildren(m);
  if(m.tagName==="VIDEO")ativarGestosVideo(m,$("#midia"));
+ return m;
+}
+
+function abrir(f){
+ ativarRotacaoForcada(false);
+ const temporadas=normalizarTemporadas(f);
+ const ehSerie=f.tipo==="Séries"||temporadas.length>0;
+
+ let tempAtual=0;
+ let epAtual=0;
+ let playerAtual=montarMidia({video:f.video,embed:f.embed,id:f.id},f.capa,f.nome);
 
  const abas=el("div",{className:"bts"});
  if(f.trecho){
@@ -355,9 +415,9 @@ function abrir(f){
    if(novo.tagName==="VIDEO")ativarGestosVideo(novo,$("#midia"));
    [...abas.children].forEach(x=>x.classList.toggle("p",x===b));
   };
-  const um=el("button",{className:"bt p",textContent:"Filme",onclick:()=>trocar(m,um)});
+  const um=el("button",{className:"bt p",textContent:ehSerie?"Episódio":"Filme",onclick:()=>trocar(playerAtual,um)});
   const dois=el("button",{className:"bt",textContent:"Trecho",onclick:()=>{
-   m.pause?.();
+   playerAtual.pause?.();
    const t=f.trecho.video
     ?el("video",{src:f.trecho.video,controls:true,playsInline:true})
     :el("iframe",{src:f.trecho.embed,allow:"fullscreen",title:"Trecho"});
@@ -365,7 +425,64 @@ function abrir(f){
   }});
   abas.append(um,dois);
  }
- $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f));
+
+ const infoBox=$("#info");
+ const cabecalho=[abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f)];
+
+ if(ehSerie&&temporadas.length){
+  const selectTemp=el("select",{className:"sel-serie","aria-label":"Selecionar temporada"});
+  temporadas.forEach((t,idx)=>selectTemp.append(el("option",{value:String(idx),textContent:t.titulo})));
+
+  const listaEps=el("div",{className:"episodios"});
+
+  const carregarEpisodio=(tIdx,eIdx,tocar=true)=>{
+   tempAtual=tIdx;
+   epAtual=eIdx;
+   selectTemp.value=String(tIdx);
+   const temp=temporadas[tIdx];
+   const ep=temp.episodios[eIdx];
+   if(ep&&(ep.video||ep.embed||ep.id)){
+    playerAtual=montarMidia(ep,f.capa,f.nome+" - "+ep.nome);
+    if(!tocar&&playerAtual.pause)playerAtual.pause();
+   }
+   [...listaEps.children].forEach((btn,i)=>btn.classList.toggle("on",i===eIdx));
+  };
+
+  const renderEpisodios=()=>{
+   const temp=temporadas[tempAtual];
+   listaEps.replaceChildren(...temp.episodios.map((ep,idx)=>el("button",{
+    type:"button",
+    className:"ep-btn"+(idx===epAtual?" on":""),
+    onclick:()=>carregarEpisodio(tempAtual,idx,true)
+   },
+    el("strong",{textContent:`${ep.numero}. ${ep.nome}`}),
+    el("small",{textContent:ep.info||ep.desc||temp.titulo})
+   )));
+  };
+
+  selectTemp.onchange=()=>{
+   tempAtual=Number(selectTemp.value)||0;
+   epAtual=0;
+   renderEpisodios();
+   const ep0=temporadas[tempAtual]?.episodios?.[0];
+   if(ep0)carregarEpisodio(tempAtual,0,true);
+  };
+
+  renderEpisodios();
+  const primeiroEp=temporadas[0]?.episodios?.[0];
+  if(primeiroEp&&(primeiroEp.video||primeiroEp.embed||primeiroEp.id)){
+   playerAtual=montarMidia(primeiroEp,f.capa,f.nome+" - "+primeiroEp.nome);
+  }
+
+  infoBox.replaceChildren(
+   ...cabecalho,
+   el("div",{className:"serie-barra"},selectTemp),
+   listaEps
+  );
+ }else{
+  infoBox.replaceChildren(...cabecalho);
+ }
+
  $("#tela").hidden=false;
  history.pushState({p:1},"");
 }

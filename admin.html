@@ -4,109 +4,339 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AgoCine Admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:dark;--r:#e50914;--bg:#0d0d10;--card:#17171f;--line:#ffffff1a;--muted:#a3a3b0}
+*{box-sizing:border-box}
 [hidden]{display:none!important}
-body{font:16px/1.4 system-ui,sans-serif;background:#0a0a0f;color:#fff;max-width:520px;margin:auto;padding:16px}
-input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #444;background:#181820;color:#fff}
-button{cursor:pointer;background:#ff3347;border:0;font-weight:700}
-ul{padding:0}li{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
-li span{flex:1 1 100%}li button{width:auto;background:#333}
-#aviso{position:sticky;top:0;background:#0a0a0f;color:#ffd166;padding:6px 0}
-
-body{font-family:Manrope,system-ui,sans-serif;background:#0c0e13;color:#f4f1ea;font-size:15px}
-h1{font-size:22px}h2{font-size:17px;margin-top:28px}
-input,select{background:#171a22;border-color:#ffffff1f;border-radius:12px}
-button{background:#e3b566;color:#171106;border-radius:999px}
-#aviso{background:#0c0e13;color:#e3b566}
-.prazos{display:flex;gap:8px}
-.prazos button{background:#171a22;color:#f4f1ea;border:1px solid #ffffff1f}
-li{list-style:none;background:#171a22;border:1px solid #ffffff14;border-radius:14px;padding:12px}
-li button{background:#262b39;color:#f4f1ea;padding:8px 14px;font-size:13px}
-button{background:#e50914;color:#fff}body,#aviso{background:#141414}
-.prazos button,li button{background:#262626}
+body{font:15px/1.45 Manrope,system-ui,sans-serif;background:var(--bg);color:#f4f1ea;max-width:640px;margin:auto;padding:16px 16px 64px}
+h1{font-family:'Bebas Neue',Impact,sans-serif;font-size:34px;letter-spacing:.08em;display:flex;align-items:center;gap:10px;margin:0 0 8px}
+h1 small{font-family:Manrope,sans-serif;font-size:12px;background:#262634;padding:3px 8px;border-radius:999px;color:#e5e5ef;letter-spacing:0}
+h2{font-size:17px;margin:20px 0 10px}
+input,select,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:11px 13px;margin:5px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff}
+textarea{resize:vertical}
+button{cursor:pointer;background:var(--r);border:0;font-weight:700;transition:opacity .15s}
+button:hover{opacity:.92}
+button.sec{background:#262634;color:#f4f1ea}
+button.perigo{background:#5a161b;color:#ffd6d9}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 120px;margin:4px 0}
+.abas button.on{background:#fff;color:#0d0d10}
+#aviso{position:sticky;top:0;z-index:10;background:#1b1610;border:1px solid #e3b56655;color:#ffd166;padding:10px 12px;border-radius:12px;margin:8px 0}
+#aviso:empty{display:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+ul{padding:0;margin:8px 0}
+li{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center;background:#121218;border:1px solid var(--line);border-radius:14px;padding:12px}
+li .meta{flex:1 1 100%}
+li .meta small{display:block;color:var(--muted);font-size:12px}
+li button{width:auto;margin:0;padding:8px 13px;font-size:13px;border-radius:999px;background:#262634;color:#f4f1ea}
+.ep-card{background:#121218;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.ep-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;font-weight:700}
+.ep-head button{width:auto;margin:0;padding:4px 10px;font-size:12px}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#262634;color:#d6d6e2;margin-left:6px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.topo button{width:auto;margin:0;padding:8px 14px;font-size:13px}
 </style>
 </head>
 <body>
-<h1>AgoCine Admin <small>v6</small></h1>
+<div class="topo">
+  <h1>AgoCine Admin <small>v7</small></h1>
+  <button id="sair" class="sec" type="button" hidden>Sair</button>
+</div>
 <p id="aviso" role="status"></p>
-<section id="login"><input id="email" type="email" placeholder="Seu e-mail"><input id="senha" type="password" placeholder="Sua senha"><button id="entrar">Entrar</button></section>
+
+<section id="login" class="box">
+  <input id="email" type="email" placeholder="Seu e-mail" autocomplete="username">
+  <input id="senha" type="password" placeholder="Sua senha" autocomplete="current-password">
+  <button id="entrar" type="button">Entrar</button>
+</section>
+
 <main id="painel" hidden>
-<p id="quem"></p>
-<div class="prazos abas"><button data-aba="novo">Novo</button><button data-aba="clientes">Clientes</button><button data-aba="filmes">Filmes</button></div>
-<section id="aba-novo">
-<h2>Novo cliente</h2>
-<input id="aemail" type="email" placeholder="E-mail do amigo">
-<input id="asenha" type="text" placeholder="Senha inicial (6 ou mais)">
-<label>Vale até <input id="data" type="date"></label>
-<div class="prazos"><button type="button" data-d="30">30 dias</button><button type="button" data-d="90">90 dias</button></div>
-<button id="criar">Liberar acesso</button>
-</section>
-<section id="aba-clientes" hidden><h2>Clientes</h2><p id="total"></p><ul id="amigos"></ul></section>
-<section id="aba-filmes" hidden>
-<h2>Filmes</h2>
-<input id="link" type="url" placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4">
-<input id="capa" type="url" placeholder="Link da capa (opcional)">
-<input id="nome" placeholder="Nome">
-<select id="tipo"><option>Filmes</option><option>Séries</option></select>
-<select id="gen"><option>Em Alta</option><option>Ficção Científica</option><option>Ação</option><option>Aventura</option><option>Comédia</option><option>Terror</option><option>Drama</option><option>Romance</option><option>Animação</option></select>
-<textarea id="sinopse" rows="4" placeholder="Sinopse (opcional)" style="width:100%;box-sizing:border-box;font:inherit;padding:11px;border-radius:12px;background:#171a22;color:#fff;border:1px solid #444"></textarea>
-<input id="trecho" type="url" placeholder="Link do trecho (opcional)">
-<button id="add">Adicionar filme</button>
-<button id="importar">Importar filmes.json</button>
-<ul id="itens"></ul>
-</section>
+  <p id="quem" style="color:var(--muted);font-size:13px"></p>
+  <div class="row abas">
+    <button type="button" class="on" data-aba="novo">Novo cliente</button>
+    <button type="button" class="sec" data-aba="clientes">Clientes</button>
+    <button type="button" class="sec" data-aba="filmes">Filmes / Séries</button>
+  </div>
+
+  <section id="aba-novo" class="box">
+    <h2>Novo cliente</h2>
+    <input id="aemail" type="email" placeholder="E-mail do amigo">
+    <input id="asenha" type="text" placeholder="Senha inicial (6 ou mais)">
+    <label>Vale até <input id="data" type="date"></label>
+    <div class="row">
+      <button type="button" class="sec" data-d="30">+30 dias</button>
+      <button type="button" class="sec" data-d="90">+90 dias</button>
+    </div>
+    <button id="criar" type="button">Liberar acesso</button>
+  </section>
+
+  <section id="aba-clientes" class="box" hidden>
+    <h2>Clientes</h2>
+    <p id="total" style="color:var(--muted);font-size:13px"></p>
+    <ul id="amigos"></ul>
+  </section>
+
+  <section id="aba-filmes" class="box" hidden>
+    <h2 id="titulo-form">Adicionar Filme ou Série</h2>
+    <input id="link" type="url" placeholder="Link (Filme): Bunny, archive.org, YouTube, Drive ou .mp4">
+    <input id="capa" type="url" placeholder="Link da capa (opcional)">
+    <input id="nome" placeholder="Nome do filme ou série">
+    <div class="row">
+      <select id="tipo">
+        <option value="Filmes">Filmes</option>
+        <option value="Séries">Séries</option>
+      </select>
+      <select id="gen">
+        <option>Em Alta</option>
+        <option>Ficção Científica</option>
+        <option>Ação</option>
+        <option>Aventura</option>
+        <option>Comédia</option>
+        <option>Terror</option>
+        <option>Drama</option>
+        <option>Romance</option>
+        <option>Animação</option>
+      </select>
+    </div>
+    <textarea id="sinopse" rows="3" placeholder="Sinopse (opcional)"></textarea>
+    <input id="trecho" type="url" placeholder="Link do trecho/trailer (opcional)">
+
+    <div id="bloco-serie" class="box" hidden>
+      <div class="topo">
+        <h2 style="margin:0">Temporadas e episódios</h2>
+        <button type="button" class="sec" id="add-temp">+ Temporada</button>
+      </div>
+      <div id="temps-container"></div>
+    </div>
+
+    <div class="row">
+      <button id="add" type="button">Adicionar ao catálogo</button>
+      <button id="cancelar-ed" type="button" class="sec" hidden>Cancelar edição</button>
+    </div>
+    <div class="row">
+      <button id="importar" type="button" class="sec">Importar filmes.json</button>
+      <button id="exportar" type="button" class="sec">Baixar backup JSON</button>
+    </div>
+
+    <h2>Catálogo salvo</h2>
+    <ul id="itens"></ul>
+  </section>
 </main>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 const cfg={apiKey:"AIzaSyCdQVb7Yk59PPx1k38OOsHXvt_mJIpFHf4",authDomain:"agocine.firebaseapp.com",projectId:"agocine",storageBucket:"agocine.firebasestorage.app",messagingSenderId:"904504528393",appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"};
 const app=initializeApp(cfg,"painel"),auth=getAuth(app),db=getFirestore(app);
 const segundo=getAuth(initializeApp(cfg,"criar"));
+const ADMIN="VJzH1YLiN1XAk74AcDABQoiVdoJ3";
+
 const $=s=>document.querySelector(s);
-const aviso=t=>$("#aviso").textContent=t;
+const aviso=t=>$("#aviso").textContent=t||"";
 const falha=e=>aviso("Não deu certo: "+(e.code||e.message));
 const validade=()=>$("#data").value?Timestamp.fromDate(new Date($("#data").value+"T23:59:59")):null;
 const dia=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function somar(base,n){const d=new Date(base);d.setDate(d.getDate()+n);d.setHours(23,59,59,0);return d}
-document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=somar(new Date(),+b.dataset.d);$("#data").value=dia(d);aviso("Vale até "+d.toLocaleDateString("pt-BR")+". Agora toque em Liberar acesso.")});
+
+const semCapa="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="#2a1013"/><path d="M80 115l55 35-55 35z" fill="#e50914"/></svg>');
+
+function ler(u){
+ if(!u)return null;
+ let m;
+ if(m=u.match(/archive\.org\/(?:details|embed)\/([^\/?#\s]+)/))return {id:m[1],embed:"https://archive.org/embed/"+m[1]};
+ if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/))return {id:"yt_"+m[1],embed:"https://www.youtube.com/embed/"+m[1],capa:"https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"};
+ if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return {id:"dr_"+m[1],embed:"https://drive.google.com/file/d/"+m[1]+"/preview"};
+ if(m=u.match(/(iframe|player)\.mediadelivery\.net\/(?:embed|play)\/(\d+)\/([\w-]+)/))return {id:"bn_"+m[3],embed:"https://"+m[1]+".mediadelivery.net/embed/"+m[2]+"/"+m[3]};
+ if(/^https:\/\/\S+\.(mp4|webm|m3u8)(\?\S*)?$/i.test(u))return {id:"v_"+Date.now(),video:u};
+ return null;
+}
+
+function slugId(nome){
+ const base=(nome||"item").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"item";
+ return base+"-"+Date.now().toString(36);
+}
+
+/* Abas */
+function abrirAba(n){
+ for(const x of ["novo","clientes","filmes"])$("#aba-"+x).hidden=x!==n;
+ document.querySelectorAll("[data-aba]").forEach(b=>{
+  const ativa=b.dataset.aba===n;
+  b.classList.toggle("on",ativa);
+  b.classList.toggle("sec",!ativa);
+ });
+}
+document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>abrirAba(b.dataset.aba));
+
+/* Temporadas no formulário */
+let estadoTemps=[];
+function renderTemps(){
+ const cont=$("#temps-container");
+ cont.innerHTML="";
+ estadoTemps.forEach((t,ti)=>{
+  const box=document.createElement("div");
+  box.className="ep-card";
+  const head=document.createElement("div");
+  head.className="ep-head";
+  head.innerHTML=`<span>Temporada ${ti+1}</span>`;
+  const rowHead=document.createElement("div");
+  rowHead.style.display="flex";
+  rowHead.style.gap="6px";
+
+  const btnAddEp=document.createElement("button");
+  btnAddEp.type="button";
+  btnAddEp.textContent="+ Ep";
+  btnAddEp.onclick=()=>{t.episodios.push({numero:t.episodios.length+1,nome:"",link:""});renderTemps()};
+
+  const btnRemT=document.createElement("button");
+  btnRemT.type="button";
+  btnRemT.textContent="Remover temp";
+  btnRemT.onclick=()=>{estadoTemps.splice(ti,1);renderTemps()};
+
+  rowHead.append(btnAddEp,btnRemT);
+  head.append(rowHead);
+  box.append(head);
+
+  const inTitulo=document.createElement("input");
+  inTitulo.placeholder="Título (ex.: Temporada 1)";
+  inTitulo.value=t.titulo||("Temporada "+(ti+1));
+  inTitulo.oninput=e=>t.titulo=e.target.value;
+  box.append(inTitulo);
+
+  t.episodios.forEach((ep,ei)=>{
+   const epRow=document.createElement("div");
+   epRow.className="row";
+   const inNome=document.createElement("input");
+   inNome.placeholder=`Ep ${ei+1} - Nome`;
+   inNome.value=ep.nome||"";
+   inNome.oninput=e=>ep.nome=e.target.value;
+
+   const inLink=document.createElement("input");
+   inLink.type="url";
+   inLink.placeholder="Link (.mp4, Bunny embed, archive.org)";
+   inLink.value=ep.link||"";
+   inLink.oninput=e=>ep.link=e.target.value;
+
+   const btnDel=document.createElement("button");
+   btnDel.type="button";
+   btnDel.textContent="✕";
+   btnDel.style.flex="0 0 auto";
+   btnDel.style.width="auto";
+   btnDel.onclick=()=>{t.episodios.splice(ei,1);renderTemps()};
+
+   epRow.append(inNome,inLink,btnDel);
+   box.append(epRow);
+  });
+  cont.append(box);
+ });
+}
+
+function toggleSerieUI(){
+ const ehSerie=$("#tipo").value==="Séries";
+ $("#bloco-serie").hidden=!ehSerie;
+ $("#link").placeholder=ehSerie?"Link opcional (ou use os episódios abaixo)":"Link (Filme): Bunny, archive.org, YouTube, Drive ou .mp4";
+ if(ehSerie&&!estadoTemps.length){
+  estadoTemps=[{numero:1,titulo:"Temporada 1",episodios:[{numero:1,nome:"",link:""}]}];
+  renderTemps();
+ }
+}
+$("#tipo").onchange=toggleSerieUI;
+$("#add-temp").onclick=()=>{
+ estadoTemps.push({numero:estadoTemps.length+1,titulo:"Temporada "+(estadoTemps.length+1),episodios:[{numero:1,nome:"",link:""}]});
+ renderTemps();
+};
+
+/* Prazos e clientes */
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{
+ const d=somar(new Date(),+b.dataset.d);
+ $("#data").value=dia(d);
+ aviso("Vale até "+d.toLocaleDateString("pt-BR")+". Agora toque em Liberar acesso.");
+});
+
 async function renovar(ref,email,fim,n){
  const d=somar(fim>new Date()?fim:new Date(),n);
- await setDoc(ref,{email,validade:Timestamp.fromDate(d)});await listar();
+ await setDoc(ref,{email,validade:Timestamp.fromDate(d)});
+ await listar();
  aviso(email+" liberado até "+d.toLocaleDateString("pt-BR")+".");
 }
-function linha(texto,botoes){
- const li=document.createElement("li"),sp=document.createElement("span");sp.textContent=texto;li.append(sp);
- for(const [t,fn] of botoes){const b=document.createElement("button");b.textContent=t;b.onclick=()=>fn().catch(falha);li.append(b)}
+
+function linha(titulo,sub,botoes){
+ const li=document.createElement("li");
+ const meta=document.createElement("div");
+ meta.className="meta";
+ meta.textContent=titulo;
+ if(sub){const sm=document.createElement("small");sm.textContent=sub;meta.append(sm)}
+ li.append(meta);
+ for(const [t,fn] of botoes){
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent=t;
+  b.onclick=()=>fn().catch(falha);
+  li.append(b);
+ }
  return li;
 }
-const ADMIN="VJzH1YLiN1XAk74AcDABQoiVdoJ3";
-function abrirAba(n){for(const x of ["novo","clientes","filmes"])$("#aba-"+x).hidden=x!==n}
-document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>abrirAba(b.dataset.aba));
+
+let cacheFilmes=[];
 async function listar(){
  const am=await getDocs(collection(db,"acessos"));
  $("#total").textContent=am.size?am.size+" cadastrado(s)":"Nenhum cliente salvo ainda.";
- $("#amigos").replaceChildren(...am.docs.map(d=>{const x=d.data(),fim=x.validade.toDate();
-  return linha(x.email+", até "+fim.toLocaleDateString("pt-BR")+(fim<new Date()?" (vencido)":""),[
-   ["+30 dias",()=>renovar(d.ref,x.email,fim,30)],
-   ["+90 dias",()=>renovar(d.ref,x.email,fim,90)],
-   ["Usar nova data",async()=>{const v=validade();if(!v)return aviso("Escolha a data no campo Vale até.");await setDoc(d.ref,{email:x.email,validade:v});await listar()}],
-   ["Bloquear",async()=>{if(!confirm("Bloquear "+x.email+"?"))return;await deleteDoc(d.ref);await listar()}]])}));
+ $("#amigos").replaceChildren(...am.docs.map(d=>{
+  const x=d.data(),fim=x.validade?.toDate?x.validade.toDate():new Date(0);
+  const vencido=fim<new Date();
+  return linha(x.email,"Até "+fim.toLocaleDateString("pt-BR")+(vencido?" (vencido)":""),[
+   ["+30d",()=>renovar(d.ref,x.email,fim,30)],
+   ["+90d",()=>renovar(d.ref,x.email,fim,90)],
+   ["Data",async()=>{const v=validade();if(!v)return aviso("Escolha a data em Vale até.");await setDoc(d.ref,{email:x.email,validade:v});await listar()}],
+   ["Bloquear",async()=>{if(!confirm("Bloquear "+x.email+"?"))return;await deleteDoc(d.ref);await listar()}]
+  ]);
+ }));
+
  const fs=await getDocs(collection(db,"filmes"));
- $("#itens").replaceChildren(...fs.docs.map(d=>linha(d.data().nome,[["Editar",async()=>editar(d)],["Trocar capa",async()=>{const u=(prompt("Cole o link da nova capa (https://…)")||"").trim();if(!u)return;if(!u.startsWith("https://"))return aviso("O link precisa começar com https://");await setDoc(d.ref,{...d.data(),capa:u});aviso("Capa trocada. Os clientes veem ao recarregar o app.")}],["Remover",async()=>{if(!confirm("Remover?"))return;await deleteDoc(d.ref);await listar()}]])));
+ cacheFilmes=fs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+ $("#itens").replaceChildren(...fs.docs.map(d=>{
+  const f=d.data();
+  const nTemps=Array.isArray(f.temporadas)?f.temporadas.length:0;
+  const sub=(f.tipo||"Filmes")+" • "+(f.gen?.[0]||"")+(nTemps?` • ${nTemps} temp(s)`:"");
+  return linha(f.nome||d.id,sub,[
+   ["Editar",async()=>editar(d)],
+   ["Capa",async()=>{
+    const u=(prompt("Cole o link da nova capa (https://…)")||"").trim();
+    if(!u)return;
+    if(!u.startsWith("https://"))return aviso("O link precisa começar com https://");
+    await setDoc(d.ref,{...f,capa:u},{merge:true});
+    await listar();
+    aviso("Capa trocada.");
+   }],
+   ["Remover",async()=>{if(!confirm("Remover "+(f.nome||d.id)+"?"))return;await deleteDoc(d.ref);await listar()}]
+  ]);
+ }));
 }
+
 $("#entrar").onclick=()=>signInWithEmailAndPassword(auth,$("#email").value.trim(),$("#senha").value).catch(falha);
+$("#sair").onclick=()=>signOut(auth).then(()=>location.reload());
+
 onAuthStateChanged(auth,async u=>{
- if(!u)return;
+ if(!u){$("#sair").hidden=true;return}
  $("#quem").textContent="Conectado: "+u.email+(u.uid===ADMIN?" (administrador)":" (NÃO é o administrador)");
- try{await listar();$("#login").hidden=true;$("#painel").hidden=false;aviso("")}
- catch(e){aviso("Essa conta não é a de administrador ou as regras não foram publicadas.");signOut(auth)}
+ try{
+  await listar();
+  $("#login").hidden=true;
+  $("#painel").hidden=false;
+  $("#sair").hidden=false;
+  aviso("");
+ }catch(e){
+  aviso("Essa conta não é a de administrador ou as regras do Firestore bloquearam.");
+  await signOut(auth);
+ }
 });
+
 $("#criar").onclick=async()=>{
  const email=$("#aemail").value.trim().toLowerCase(),senha=$("#asenha").value,v=validade();
- if(!email||senha.length<6||!v)return aviso("Preencha e-mail, senha com 6 ou mais e a data.");
+ if(!email||senha.length<6||!v)return aviso("Preencha e-mail, senha com 6+ caracteres e a data.");
  aviso("Liberando…");
  try{
   let c;
@@ -114,65 +344,141 @@ $("#criar").onclick=async()=>{
   catch(e){
    if(e.code!=="auth/email-already-in-use")throw e;
    try{c=await signInWithEmailAndPassword(segundo,email,senha)}
-   catch(x){return aviso("Esse e-mail já tem conta com outra senha. Digite a senha antiga ou apague a conta no Firebase, em Authentication.")}
+   catch(x){return aviso("Esse e-mail já tem conta com outra senha.")}
   }
   await setDoc(doc(db,"acessos",c.user.uid),{email,validade:v});
-  await signOut(segundo);await listar();aviso("Acesso liberado para "+email+".");abrirAba("clientes");
+  await signOut(segundo);
+  await listar();
+  aviso("Acesso liberado para "+email+".");
+  abrirAba("clientes");
  }catch(e){falha(e)}
 };
-function ler(u){
- let m;
- if(m=u.match(/archive\.org\/(?:details|embed)\/([^\/?#\s]+)/))return {id:m[1]};
- if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/))return {id:"yt_"+m[1],embed:"https://www.youtube.com/embed/"+m[1],capa:"https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"};
- if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return {id:"dr_"+m[1],embed:"https://drive.google.com/file/d/"+m[1]+"/preview"};
- if(m=u.match(/(iframe|player)\.mediadelivery\.net\/(?:embed|play)\/(\d+)\/([\w-]+)/))return {id:"bn_"+m[3],embed:"https://"+m[1]+".mediadelivery.net/embed/"+m[2]+"/"+m[3]};
- if(/^https:\/\/\S+\.(mp4|webm)(\?\S*)?$/i.test(u))return {id:"v_"+Date.now(),video:u};
- return null;
+
+let editandoDoc=null;
+function limparForm(){
+ editandoDoc=null;
+ $("#link").value="";$("#capa").value="";$("#nome").value="";$("#sinopse").value="";$("#trecho").value="";
+ $("#tipo").value="Filmes";$("#gen").value="Em Alta";
+ estadoTemps=[];$("#temps-container").innerHTML="";
+ $("#titulo-form").textContent="Adicionar Filme ou Série";
+ $("#add").textContent="Adicionar ao catálogo";
+ $("#cancelar-ed").hidden=true;
+ toggleSerieUI();
 }
-const semCapa="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="#2a1013"/><path d="M80 115l55 35-55 35z" fill="#e50914"/></svg>');
-$("#add").onclick=async()=>{
- const f=ler($("#link").value.trim()),nome=$("#nome").value.trim();
- if(!nome||!f)return aviso("Preencha o nome e um link de archive.org, YouTube, Drive ou arquivo .mp4/.webm (com https).");
- const tipo=$("#tipo").value,g=$("#gen").value,capa=$("#capa").value.trim()||f.capa||(f.embed||f.video?semCapa:"");
- try{await setDoc(doc(db,"filmes",f.id),{...f,capa,nome,tipo,gen:[g],cat:g,info:g,desc:"",ordem:Date.now()});await listar();aviso("Filme adicionado.");
-  $("#link").value=$("#nome").value=$("#capa").value=""}catch(e){falha(e)}
-};
-let editando=null;
-const CAMPOS=["link","capa","nome","sinopse","trecho"];
+$("#cancelar-ed").onclick=limparForm;
+
 function editar(d){
- const f=d.data();editando=d;
- $("#link").value="";$("#link").disabled=true;$("#link").placeholder="O vídeo continua o mesmo";
- $("#capa").value=(f.capa||"").startsWith("https")?f.capa:"";$("#nome").value=f.nome;$("#sinopse").value=f.desc||"";$("#trecho").value=f.trechoLink||"";
- $("#tipo").value=f.tipo;$("#gen").value=f.gen[0];$("#add").textContent="Salvar edição";
- aviso("Editando: "+f.nome);scrollTo(0,0);
+ const f=d.data();
+ editandoDoc=d;
+ $("#nome").value=f.nome||"";
+ $("#tipo").value=f.tipo||"Filmes";
+ $("#gen").value=f.gen?.[0]||"Em Alta";
+ $("#sinopse").value=f.desc||"";
+ $("#capa").value=(f.capa||"").startsWith("https")?f.capa:"";
+ $("#trecho").value=f.trechoLink||"";
+ $("#link").value=f.video||f.embed||"";
+ estadoTemps=Array.isArray(f.temporadas)?f.temporadas.map((t,ti)=>({
+  numero:t.numero||(ti+1),
+  titulo:t.titulo||("Temporada "+(t.numero||(ti+1))),
+  episodios:(t.episodios||[]).map((ep,ei)=>({
+   numero:ep.numero||(ei+1),
+   nome:ep.nome||"",
+   link:ep.video||ep.embed||""
+  }))
+ })):[];
+ toggleSerieUI();
+ renderTemps();
+ $("#titulo-form").textContent="Editando: "+(f.nome||d.id);
+ $("#add").textContent="Salvar alterações";
+ $("#cancelar-ed").hidden=false;
+ scrollTo(0,0);
 }
-function extras(){
- const link=$("#trecho").value.trim(),t=link?ler(link):null;
- if(link&&!t)return null;
- return {desc:$("#sinopse").value.trim(),trechoLink:link,trecho:t?{video:t.video||"",embed:t.embed||(t.video?"":"https://archive.org/embed/"+t.id)}:null};
+
+function montarTemporadasPayload(){
+ return estadoTemps.map((t,ti)=>({
+  numero:ti+1,
+  titulo:(t.titulo||("Temporada "+(ti+1))).trim(),
+  episodios:(t.episodios||[]).map((ep,ei)=>{
+   const parsed=ler((ep.link||"").trim());
+   return {
+    numero:ei+1,
+    nome:(ep.nome||("Episódio "+(ei+1))).trim(),
+    video:parsed?.video||"",
+    embed:parsed?.embed||"",
+    id:parsed?.id||""
+   };
+  }).filter(ep=>ep.video||ep.embed||ep.id)
+ }));
 }
-const adicionar=$("#add").onclick;
+
 $("#add").onclick=async()=>{
- const x=extras();
- if(!x)return aviso("O link do trecho não é aceito.");
+ const nome=$("#nome").value.trim();
+ if(!nome)return aviso("Preencha o nome.");
+ const tipo=$("#tipo").value;
+ const g=$("#gen").value;
+ const linkTxt=$("#link").value.trim();
+ const parsed=ler(linkTxt);
+ if(linkTxt&&!parsed)return aviso("Link do vídeo inválido (use https:// em Bunny, archive.org, YouTube, Drive ou .mp4).");
+
+ const trechoTxt=$("#trecho").value.trim();
+ const tParsed=trechoTxt?ler(trechoTxt):null;
+ if(trechoTxt&&!tParsed)return aviso("Link do trecho inválido.");
+
+ const temporadas=tipo==="Séries"?montarTemporadasPayload():[];
+ if(tipo==="Séries"&&!temporadas.length&&!parsed){
+  return aviso("Adicione pelo menos 1 episódio com link válido na série.");
+ }
+
+ const anterior=editandoDoc?.data()||{};
+ const capa=$("#capa").value.trim()||parsed?.capa||anterior.capa||semCapa;
+ const docId=editandoDoc?.id||parsed?.id||slugId(nome);
+
+ const payload={
+  ...anterior,
+  id:docId,
+  nome,
+  tipo,
+  gen:[g],
+  cat:g,
+  info:g,
+  desc:$("#sinopse").value.trim(),
+  capa,
+  video:parsed?.video??anterior.video??"",
+  embed:parsed?.embed??anterior.embed??"",
+  trechoLink:trechoTxt,
+  trecho:tParsed?{video:tParsed.video||"",embed:tParsed.embed||(tParsed.video?"":"https://archive.org/embed/"+tParsed.id)}:null,
+  temporadas,
+  ordem:anterior.ordem??Date.now()
+ };
+
  try{
-  if(editando){
-   const f=editando.data(),g=$("#gen").value,nome=$("#nome").value.trim();
-   if(!nome)return aviso("Preencha o nome.");
-   await setDoc(editando.ref,{...f,...x,nome,tipo:$("#tipo").value,gen:[g],cat:g,info:g,capa:$("#capa").value.trim()||f.capa||""});
-   editando=null;$("#link").disabled=false;$("#link").placeholder="Link do vídeo";$("#add").textContent="Adicionar filme";
-   CAMPOS.forEach(i=>$("#"+i).value="");await listar();return aviso("Alterações salvas.");
-  }
-  const m=ler($("#link").value.trim());
-  if(!m||!$("#nome").value.trim())return adicionar();
-  await adicionar();
-  if(m&&!$("#nome").value){await setDoc(doc(db,"filmes",m.id),x,{merge:true});$("#sinopse").value=$("#trecho").value="";await listar()}
+  await setDoc(doc(db,"filmes",docId),payload,{merge:true});
+  await listar();
+  aviso(editandoDoc?"Alterações salvas.":"Adicionado ao catálogo.");
+  limparForm();
  }catch(e){falha(e)}
 };
+
 $("#importar").onclick=async()=>{
- try{const j=await (await fetch("filmes.json",{cache:"no-store"})).json();
-  for(const [i,f] of j.entries())await setDoc(doc(db,"filmes",f.id),{...f,ordem:i});
-  await listar();aviso("Filmes importados.")}catch(e){falha(e)}
+ try{
+  const j=await (await fetch("filmes.json",{cache:"no-store"})).json();
+  for(const [i,f] of j.entries()){
+   const id=f.id||slugId(f.nome);
+   await setDoc(doc(db,"filmes",id),{...f,id,ordem:f.ordem??i},{merge:true});
+  }
+  await listar();
+  aviso("Filmes importados.");
+ }catch(e){falha(e)}
+};
+
+$("#exportar").onclick=()=>{
+ const blob=new Blob([JSON.stringify(cacheFilmes,null,2)],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="filmes-backup.json";
+ a.click();
+ URL.revokeObjectURL(a.href);
+ aviso("Backup JSON baixado.");
 };
 </script>
 </body>
