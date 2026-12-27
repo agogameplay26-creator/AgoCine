@@ -1,1 +1,343 @@
-https://share.gemini.google/71rohsiqJqGa
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgoCine Admin — Controle Restrito</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            agoRed: '#E50914',
+            agoRedHover: '#f40612',
+            agoDark: '#141414',
+            agoCard: '#1b1b1b',
+            agoSidebar: '#0d0d0d',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            logo: ['Bebas Neue', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #141414; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #555; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(32px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .toast-in { animation: toastIn 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen bg-agoDark text-white selection:bg-agoRed selection:text-white">
+
+  <!-- TOASTS -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- =========================================================
+       TELA DE BLOQUEIO / LOGIN MESTRE (SHA-256)
+  ========================================================== -->
+  <section id="lock-screen" class="min-h-screen flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,#2a0b0d_0%,#141414_60%)] p-4 sm:p-6">
+    <header class="max-w-5xl w-full mx-auto flex items-center justify-between py-2">
+      <div class="flex items-center gap-2.5">
+        <span class="font-logo text-4xl tracking-wider text-agoRed">AGOCINE</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-white/10 text-neutral-300 border border-white/10">Admin Vault</span>
+      </div>
+      <span id="lock-status-pill" class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+        Protegido por SHA-256
+      </span>
+    </header>
+
+    <main class="max-w-md w-full mx-auto my-auto">
+      <div class="bg-[#181818]/95 border border-white/10 rounded-2xl p-7 sm:p-9 shadow-2xl">
+        <div class="w-12 h-12 rounded-xl bg-agoRed/15 border border-agoRed/30 text-agoRed flex items-center justify-center text-xl mb-5">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <h1 id="lock-title" class="text-2xl sm:text-3xl font-bold">Acesso Restrito</h1>
+        <p id="lock-subtitle" class="text-sm text-neutral-400 mt-1.5 mb-6">
+          Digite seu PIN ou senha mestra para desbloquear o AgoCine Admin.
+        </p>
+
+        <div id="lock-alert" class="hidden mb-4 p-3.5 rounded-xl bg-red-500/15 border border-red-500/35 text-red-200 text-xs flex items-start gap-2.5">
+          <i class="fa-solid fa-triangle-exclamation text-red-400 mt-0.5"></i>
+          <span id="lock-alert-text"></span>
+        </div>
+
+        <form id="lock-form" class="space-y-4">
+          <div>
+            <label for="master-pin-input" id="pin-label" class="block text-xs font-medium text-neutral-300 mb-1.5">PIN / Senha Mestra</label>
+            <div class="relative">
+              <input type="password" id="master-pin-input" required minlength="4" autocomplete="current-password"
+                placeholder="Digite o PIN ou senha mestra"
+                class="w-full px-4 py-3 pr-11 rounded-xl bg-[#222] border border-white/10 text-white placeholder-neutral-500 focus:outline-none focus:border-agoRed transition" />
+              <button type="button" onclick="toggleInputVisibility('master-pin-input', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white" aria-label="Mostrar PIN">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="confirm-pin-group" class="hidden">
+            <label for="master-pin-confirm" class="block text-xs font-medium text-neutral-300 mb-1.5">Confirmar PIN / Senha Mestra</label>
+            <input type="password" id="master-pin-confirm" minlength="4" autocomplete="new-password"
+              placeholder="Repita o PIN ou senha mestra"
+              class="w-full px-4 py-3 rounded-xl bg-[#222] border border-white/10 text-white placeholder-neutral-500 focus:outline-none focus:border-agoRed transition" />
+          </div>
+
+          <button type="submit" id="lock-submit-btn" class="w-full py-3 rounded-xl bg-agoRed hover:bg-agoRedHover font-semibold text-white transition shadow-lg shadow-agoRed/20 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-unlock-keyhole"></i>
+            <span id="lock-submit-label">Desbloquear Painel</span>
+          </button>
+        </form>
+
+        <p class="text-[11px] text-neutral-500 mt-5 leading-relaxed">
+          O hash SHA-256 é calculado localmente via Web Crypto API. Após 5 tentativas inválidas, o acesso é bloqueado temporariamente.
+        </p>
+      </div>
+    </main>
+
+    <footer class="text-center text-xs text-neutral-600 py-2">
+      AgoCine Admin &bull; Ambiente Isolado
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       APLICAÇÃO ADMINISTRATIVA (APÓS DESBLOQUEIO)
+  ========================================================== -->
+  <section id="admin-app" class="min-h-screen hidden">
+    <div class="flex flex-col lg:flex-row min-h-screen">
+      <!-- Sidebar -->
+      <aside class="lg:w-64 bg-agoSidebar border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col shrink-0">
+        <div class="p-5 flex items-center justify-between border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span class="font-logo text-3xl tracking-wider text-agoRed">AGOCINE</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-white/10 text-neutral-300">Admin</span>
+          </div>
+          <button onclick="lockAdminSession()" class="lg:hidden px-3 py-1.5 rounded-lg bg-red-500/15 text-red-400 text-xs font-medium">
+            Bloquear
+          </button>
+        </div>
+
+        <nav class="p-3 flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="setTab('dashboard')" data-tab="dashboard" class="admin-nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition bg-agoRed text-white">
+            <i class="fa-solid fa-chart-pie w-4"></i> Dashboard
+          </button>
+          <button onclick="setTab('membros')" data-tab="membros" class="admin-nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition text-neutral-400 hover:text-white hover:bg-white/5">
+            <i class="fa-solid fa-users w-4"></i> Membros
+          </button>
+          <button onclick="setTab('filmes')" data-tab="filmes" class="admin-nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition text-neutral-400 hover:text-white hover:bg-white/5">
+            <i class="fa-solid fa-film w-4"></i> Filmes & Séries
+          </button>
+          <button onclick="setTab('database')" data-tab="database" class="admin-nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition text-neutral-400 hover:text-white hover:bg-white/5">
+            <i class="fa-solid fa-database w-4"></i> Banco de Dados
+          </button>
+          <button onclick="setTab('seguranca')" data-tab="seguranca" class="admin-nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition text-neutral-400 hover:text-white hover:bg-white/5">
+            <i class="fa-solid fa-key w-4"></i> Segurança
+          </button>
+        </nav>
+
+        <div class="hidden lg:flex flex-col gap-2.5 p-4 mt-auto border-t border-white/10">
+          <div class="flex items-center gap-2 text-[11px] text-neutral-400 px-1">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="sync-label">Local Isolado</span>
+          </div>
+          <button onclick="lockAdminSession()" class="w-full py-2.5 px-4 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-sm font-medium transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-lock"></i>
+            <span>Sair / Bloquear</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <main class="flex-1 p-5 sm:p-8 lg:p-10 max-w-7xl w-full mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 id="page-title" class="text-2xl sm:text-3xl font-bold">Dashboard</h1>
+            <p id="page-subtitle" class="text-sm text-neutral-400 mt-1">Resumo operacional de assinaturas e catálogo.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="syncWithSupabase(true)" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium transition flex items-center gap-2">
+              <i class="fa-solid fa-rotate text-emerald-400"></i>
+              <span>Sincronizar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: DASHBOARD -->
+        <div id="tab-dashboard" class="admin-tab space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-agoCard border border-white/10 rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-neutral-400 uppercase tracking-wider">Membros Ativos</p>
+                <p id="kpi-active" class="text-3xl font-bold text-emerald-400 mt-2">0</p>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+            </div>
+            <div class="bg-agoCard border border-white/10 rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-neutral-400 uppercase tracking-wider">Vencendo em 7 dias</p>
+                <p id="kpi-expiring" class="text-3xl font-bold text-amber-400 mt-2">0</p>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+            </div>
+            <div class="bg-agoCard border border-white/10 rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-neutral-400 uppercase tracking-wider">Expirados / Bloq.</p>
+                <p id="kpi-expired" class="text-3xl font-bold text-red-400 mt-2">0</p>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-user-xmark"></i>
+              </div>
+            </div>
+            <div class="bg-agoCard border border-white/10 rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-neutral-400 uppercase tracking-wider">Total de Filmes</p>
+                <p id="kpi-movies" class="text-3xl font-bold text-white mt-2">0</p>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-agoRed/15 text-agoRed flex items-center justify-center text-xl">
+                <i class="fa-solid fa-clapperboard"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-agoCard border border-white/10 rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-semibold text-base">Assinaturas em Atenção</h2>
+                <button onclick="setTab('membros')" class="text-xs text-agoRed hover:underline">Gerenciar</button>
+              </div>
+              <div id="dash-alerts" class="space-y-2.5"></div>
+            </div>
+            <div class="bg-agoCard border border-white/10 rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-semibold text-base">Últimos Títulos</h2>
+                <button onclick="setTab('filmes')" class="text-xs text-agoRed hover:underline">Ver catálogo</button>
+              </div>
+              <div id="dash-movies" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MEMBROS -->
+        <div id="tab-membros" class="admin-tab hidden space-y-6">
+          <div class="bg-agoCard border border-white/10 rounded-2xl p-6">
+            <h2 id="member-form-title" class="text-base font-semibold mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-user-plus text-agoRed"></i> Adicionar Membro
+            </h2>
+            <form id="member-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <input type="hidden" id="member-id" />
+              <div>
+                <label class="block text-xs text-neutral-400 mb-1">Nome</label>
+                <input type="text" id="member-name" required placeholder="Nome do membro"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#242424] border border-white/10 text-sm focus:outline-none focus:border-agoRed" />
+              </div>
+              <div>
+                <label class="block text-xs text-neutral-400 mb-1">E-mail / Login</label>
+                <input type="text" id="member-email" required placeholder="membro@email.com"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#242424] border border-white/10 text-sm focus:outline-none focus:border-agoRed" />
+              </div>
+              <div>
+                <label class="block text-xs text-neutral-400 mb-1">Senha</label>
+                <input type="text" id="member-password" required placeholder="Senha de acesso"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#242424] border border-white/10 text-sm focus:outline-none focus:border-agoRed" />
+              </div>
+              <div>
+                <label class="block text-xs text-neutral-400 mb-1">Data de Validade</label>
+                <input type="date" id="member-expiry" required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#242424] border border-white/10 text-sm focus:outline-none focus:border-agoRed" />
+              </div>
+              <div>
+                <label class="block text-xs text-neutral-400 mb-1">Status</label>
+                <select id="member-status" class="w-full px-3.5 py-2.5 rounded-xl bg-[#242424] border border-white/10 text-sm focus:outline-none focus:border-agoRed">
+                  <option value="ativo">Ativo</option>
+                  <option value="bloqueado">Bloqueado</option>
+                </select>
+              </div>
+              <div class="flex items-end gap-2">
+                <button type="submit" id="member-submit-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-agoRed hover:bg-agoRedHover font-semibold text-sm transition">
+                  Salvar Membro
+                </button>
+                <button type="button" id="member-cancel-btn" onclick="resetMemberForm()" class="hidden py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-sm transition">
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-agoCard border border-white/10 rounded-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 class="font-semibold">Lista de Membros</h3>
+              <div class="flex flex-wrap gap-2">
+                <select id="member-filter-status" onchange="renderMembers()" class="px-3 py-2 rounded-lg bg-[#242424] border border-white/10 text-xs focus:outline-none focus:border-agoRed">
+                  <option value="todos">Todos os status</option>
+                  <option value="ativo">Ativos</option>
+                  <option value="vencendo">Vencendo (7d)</option>
+                  <option value="expirado">Expirados</option>
+                  <option value="bloqueado">Bloqueados</option>
+                </select>
+                <div class="relative w-full sm:w-60">
+                  <i class="fa-solid fa-magnifying-glass text-neutral-500 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input type="text" id="member-search" oninput="renderMembers()" placeholder="Buscar nome ou e-mail..."
+                    class="w-full pl-8 pr-3 py-2 rounded-lg bg-[#242424] border border-white/10 text-xs focus:outline-none focus:border-agoRed" />
+                </div>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-white/5 text-xs uppercase tracking-wider text-neutral-400">
+                    <th class="px-5 py-3.5">Membro</th>
+                    <th class="px-5 py-3.5">Senha</th>
+                    <th class="px-5 py-3.5">Validade</th>
+                    <th class="px-5 py-3.5">Status</th>
+                    <th class="px-5 py-3.5 text-right">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="members-tbody" class="divide-y divide-white/5"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: FILMES & SÉRIES -->
+        <div id="tab-filmes" class="admin-tab hidden space-y-6">
+          <div class="bg-agoCard border border-white/10 rounded-2xl p-6">
+            <h2 id="movie-form-title" class="text-base font-semibold mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-plus-circle text-agoRed"></i> Adicionar Filme ou Série
+            </h2>
+            <form id="movie-form" class="space-y-4">
+              <input type="hidden" id="movie-id" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-neutral-400 mb-1">Título</label>
+                  <input type="text" id="movie-title" required placeholder="Título do filme ou série"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#242424] border border-white/10 text-sm focus:outline-none focus:border-agoRed" />
+                </div>
+                <div>
+                  <label class="block text-xs text-neutral-400 mb-1">Categoria</label>
+                  <select id="movie-category" class="w-full px-3.5 py-2.5 rounded-xl bg-[#242424] border border-white/10 text-sm focus:outline-none focus:border-agoRed">
+                    <option value="Em Alta"
