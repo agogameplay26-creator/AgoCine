@@ -41,7 +41,7 @@ button{background:#e50914;color:#fff}body,#aviso{background:#141414}
 <button id="criar">Liberar acesso</button>
 <ul id="amigos"></ul>
 <h2>Filmes</h2>
-<input id="link" type="url" placeholder="Link: archive.org, YouTube, Drive ou .mp4">
+<input id="link" type="url" placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4">
 <input id="capa" type="url" placeholder="Link da capa (opcional)">
 <input id="nome" placeholder="Nome">
 <select id="tipo"><option>Filmes</option><option>Séries</option></select>
@@ -105,6 +105,7 @@ function ler(u){
  if(m=u.match(/archive\.org\/(?:details|embed)\/([^\/?#\s]+)/))return {id:m[1]};
  if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/))return {id:"yt_"+m[1],embed:"https://www.youtube.com/embed/"+m[1],capa:"https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"};
  if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return {id:"dr_"+m[1],embed:"https://drive.google.com/file/d/"+m[1]+"/preview"};
+ if(m=u.match(/(iframe|player)\.mediadelivery\.net\/(?:embed|play)\/(\d+)\/([\w-]+)/))return {id:"bn_"+m[3],embed:"https://"+m[1]+".mediadelivery.net/embed/"+m[2]+"/"+m[3]};
  if(/^https:\/\/\S+\.(mp4|webm)(\?\S*)?$/i.test(u))return {id:"v_"+Date.now(),video:u};
  return null;
 }
