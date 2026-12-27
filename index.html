@@ -107,19 +107,14 @@ main>.promo{width:calc(100% - 24px);margin:12px}
 #midia>#dica{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#000c;padding:8px 16px;border-radius:20px;pointer-events:none;font-weight:800;white-space:nowrap;z-index:5}
 #midia:fullscreen{margin:0;width:100vw;height:100vh;aspect-ratio:auto}
 #midia:fullscreen video{touch-action:none}
-#midia .player-hud{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#0008 0%,#0000 32%,#0000 65%,#000c 100%);opacity:0;pointer-events:none;transition:opacity .2s}
-#midia.hud-on .player-hud{opacity:1}
-#midia .hud-centro{flex:1;display:flex;align-items:center;justify-content:center;gap:26px;padding:0 12px}
-#midia .hud-btn{pointer-events:auto;width:60px;height:60px;border-radius:999px;background:#000b;border:1px solid #ffffff2e;display:grid;place-items:center;font-size:14px;font-weight:800;box-shadow:0 8px 24px #0009}
-#midia .hud-btn.play{width:78px;height:78px;font-size:28px;background:#e50914;border-color:#ffffff40}
-#midia .hud-btn:active{transform:scale(.92)}
-#midia .hud-barra{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:10px 14px 12px;font-size:12px;font-weight:600}
-#midia .hud-tempo{white-space:nowrap;font-variant-numeric:tabular-nums}
-#midia .hud-trilha{position:relative;flex:1;height:24px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+#midia .player-hud{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 14px 12px;background:linear-gradient(#0000,#000d);opacity:0;pointer-events:none;transition:opacity .2s}
+#midia.hud-on .player-hud,#midia:hover .player-hud{opacity:1}
+#midia .hud-btn,#midia .hud-fs{pointer-events:auto;padding:6px 10px;border-radius:8px;background:#0009;border:1px solid #ffffff22;font-size:13px;font-weight:700}
+#midia .hud-tempo{white-space:nowrap;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+#midia .hud-trilha{pointer-events:auto;position:relative;flex:1;height:24px;display:flex;align-items:center;cursor:pointer;touch-action:none}
 #midia .hud-trilha::before{content:"";position:absolute;left:0;right:0;height:4px;border-radius:999px;background:#ffffff38}
 #midia .hud-fill{position:relative;height:4px;border-radius:999px;background:#e50914;width:0}
 #midia .hud-thumb{position:relative;width:14px;height:14px;border-radius:999px;background:#fff;margin-left:-7px;box-shadow:0 0 8px #000}
-#midia .hud-fs{padding:6px 10px;border-radius:8px;background:#ffffff24;font-size:13px;font-weight:700}
 html{background:#141414}body{background:transparent}
 .fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.34}
 #login>.fundo{z-index:0;opacity:.38}#login>:not(.fundo){position:relative;z-index:1}
@@ -508,13 +503,7 @@ function alternarPlay(){
 
 function construirHud(v){
  const hud=document.createElement("div");hud.className="player-hud";
- const centro=document.createElement("div");centro.className="hud-centro";
- const bVolta=document.createElement("button");bVolta.type="button";bVolta.className="hud-btn";bVolta.textContent="-10s";bVolta.ariaLabel="Voltar 10 segundos";
- const bPlay=document.createElement("button");bPlay.type="button";bPlay.className="hud-btn play";bPlay.ariaLabel="Play ou pausar";
- const bAvanca=document.createElement("button");bAvanca.type="button";bAvanca.className="hud-btn";bAvanca.textContent="+10s";bAvanca.ariaLabel="Adiantar 10 segundos";
- centro.append(bVolta,bPlay,bAvanca);
-
- const barra=document.createElement("div");barra.className="hud-barra";
+ const bPlay=document.createElement("button");bPlay.type="button";bPlay.className="hud-btn";bPlay.ariaLabel="Play ou pausar";
  const tAtual=document.createElement("span");tAtual.className="hud-tempo";tAtual.textContent="0:00";
  const trilha=document.createElement("div");trilha.className="hud-trilha";
  const fill=document.createElement("div");fill.className="hud-fill";
@@ -522,8 +511,7 @@ function construirHud(v){
  trilha.append(fill,thumb);
  const tTotal=document.createElement("span");tTotal.className="hud-tempo";tTotal.textContent="0:00";
  const bFs=document.createElement("button");bFs.type="button";bFs.className="hud-fs";bFs.textContent="⛶";bFs.ariaLabel="Tela cheia";
- barra.append(tAtual,trilha,tTotal,bFs);
- hud.append(centro,barra);
+ hud.append(bPlay,tAtual,trilha,tTotal,bFs);
 
  const atualizarBarra=()=>{
   const dur=Number.isFinite(v.duration)&&v.duration>0?v.duration:0;
@@ -547,8 +535,6 @@ function construirHud(v){
  trilha.onpointermove=e=>{if(!arrastandoBarra)return;e.stopPropagation();buscarPorEvento(e)};
  trilha.onpointerup=trilha.onpointercancel=e=>{if(!arrastandoBarra)return;e.stopPropagation();arrastandoBarra=false;mostrarHud()};
 
- bVolta.onclick=e=>{e.stopPropagation();pularTempo(-10)};
- bAvanca.onclick=e=>{e.stopPropagation();pularTempo(10)};
  bPlay.onclick=e=>{e.stopPropagation();alternarPlay()};
  bFs.onclick=e=>{e.stopPropagation();document.getElementById("girar").click()};
 
@@ -582,29 +568,41 @@ caixa.addEventListener("pointerdown",e=>{
  const v=caixa.querySelector("video");if(!v)return;
  if(e.target.closest(".player-hud"))return;
  const r=caixa.getBoundingClientRect();
- inicio={x:e.clientX,y:e.clientY,dir:e.clientX>r.left+r.width/2,vol:v.volume,bri:brilho,alt:r.height,mexeu:false};
+ inicio={x:e.clientX,y:e.clientY,dir:e.clientX>r.left+r.width/2,vol:v.volume,bri:brilho,tempo:v.currentTime,larg:r.width,alt:r.height,eixo:null};
 });
 caixa.addEventListener("pointermove",e=>{
- if(!inicio||!document.fullscreenElement)return;
+ if(!inicio)return;
  const v=caixa.querySelector("video");if(!v)return;
- const d=(inicio.y-e.clientY)/inicio.alt;
- if(!inicio.mexeu&&Math.abs(inicio.y-e.clientY)<15)return;
- inicio.mexeu=true;
- if(inicio.dir){v.volume=Math.min(1,Math.max(0,inicio.vol+d));v.muted=false;dica("Volume "+Math.round(v.volume*100)+"%")}
- else{brilho=Math.min(1.5,Math.max(.3,inicio.bri+d));v.style.filter="brightness("+brilho+")";dica("Brilho "+Math.round(brilho*100)+"%")}
+ const dx=e.clientX-inicio.x,dy=inicio.y-e.clientY;
+ if(!inicio.eixo){
+  if(Math.hypot(dx,dy)<16)return;
+  inicio.eixo=Math.abs(dx)>Math.abs(dy)*1.35?"h":"v";
+ }
+ if(inicio.eixo==="h"){
+  const dur=Number.isFinite(v.duration)&&v.duration>0?v.duration:0;
+  if(!dur)return;
+  const deltaSeg=(dx/inicio.larg)*90;
+  const alvo=Math.max(0,Math.min(dur,inicio.tempo+deltaSeg));
+  v.currentTime=alvo;
+  const diff=Math.round(alvo-inicio.tempo);
+  dica((diff>=0?"+":"")+diff+" s ("+fmt(alvo)+")");
+ }else{
+  const d=dy/inicio.alt;
+  if(inicio.dir){v.volume=Math.min(1,Math.max(0,inicio.vol+d));v.muted=false;dica("Volume "+Math.round(v.volume*100)+"%")}
+  else{brilho=Math.min(1.5,Math.max(.3,inicio.bri+d));v.style.filter="brightness("+brilho+")";dica("Brilho "+Math.round(brilho*100)+"%")}
+ }
 });
 caixa.addEventListener("pointerup",e=>{
  if(e.target.closest(".player-hud"))return;
  if(!inicio)return;const i=inicio;inicio=null;
- if(i.mexeu){mostrarHud();return}
+ if(i.eixo){mostrarHud();return}
  const agora=Date.now();
- if(agora-ultimoToque<330&&ultimoLado===i.dir){
+ if(agora-ultimoToque<320&&ultimoLado===i.dir){
   pularTempo(i.dir?10:-10);
   ultimoToque=0;ultimoLado=null;
  }else{
   ultimoToque=agora;ultimoLado=i.dir;
-  if(caixa.classList.contains("hud-on"))caixa.classList.remove("hud-on");
-  else mostrarHud(3200);
+  alternarPlay();
  }
 });
 caixa.addEventListener("pointercancel",()=>inicio=null);
