@@ -29,7 +29,7 @@ button{background:#e50914;color:#fff}body,#aviso{background:#141414}
 </style>
 </head>
 <body>
-<h1>AgoCine Admin <small>v4</small></h1>
+<h1>AgoCine Admin <small>v5</small></h1>
 <p id="aviso" role="status"></p>
 <section id="login"><input id="email" type="email" placeholder="Seu e-mail"><input id="senha" type="password" placeholder="Sua senha"><button id="entrar">Entrar</button></section>
 <main id="painel" hidden>
@@ -93,7 +93,7 @@ async function listar(){
    ["Usar nova data",async()=>{const v=validade();if(!v)return aviso("Escolha a data no campo Vale até.");await setDoc(d.ref,{email:x.email,validade:v});await listar()}],
    ["Bloquear",async()=>{if(!confirm("Bloquear "+x.email+"?"))return;await deleteDoc(d.ref);await listar()}]])}));
  const fs=await getDocs(collection(db,"filmes"));
- $("#itens").replaceChildren(...fs.docs.map(d=>linha(d.data().nome,[["Remover",async()=>{if(!confirm("Remover?"))return;await deleteDoc(d.ref);await listar()}]])));
+ $("#itens").replaceChildren(...fs.docs.map(d=>linha(d.data().nome,[["Trocar capa",async()=>{const u=(prompt("Cole o link da nova capa (https://…)")||"").trim();if(!u)return;if(!u.startsWith("https://"))return aviso("O link precisa começar com https://");await setDoc(d.ref,{...d.data(),capa:u});aviso("Capa trocada. Os clientes veem ao recarregar o app.")}],["Remover",async()=>{if(!confirm("Remover?"))return;await deleteDoc(d.ref);await listar()}]])));
 }
 $("#entrar").onclick=()=>signInWithEmailAndPassword(auth,$("#email").value.trim(),$("#senha").value).catch(falha);
 onAuthStateChanged(auth,async u=>{
