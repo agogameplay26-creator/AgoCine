@@ -111,6 +111,13 @@ main>.promo{width:calc(100% - 24px);margin:12px}
 <button id="copiar" type="button" style="background:#e50914;padding:13px;border-radius:8px;font-weight:800">Copiar chave Pix</button>
 <p style="color:#a3a3a3">Depois de pagar, envie o comprovante e o seu e-mail para o administrador. A liberação é feita manualmente.</p>
 </div>
+<div id="edperfil" hidden style="position:fixed;inset:0;z-index:25;background:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px">
+<h2>Seu perfil</h2>
+<label style="cursor:pointer;text-align:center"><span id="previa" style="display:grid;place-items:center;width:120px;height:120px;border-radius:16px;background:#e50914 center/cover;font-size:44px;font-weight:800"></span>Trocar foto<input id="foto" type="file" accept="image/*" hidden></label>
+<input id="apelido" maxlength="20" placeholder="Seu nome" aria-label="Seu nome" style="background:#1f1f1f;padding:13px;border-radius:8px;width:100%;max-width:320px;text-align:center">
+<button id="salvarPerfil" type="button" style="background:#e50914;padding:12px 40px;border-radius:8px;font-weight:800">Salvar</button>
+<button id="pular" type="button" style="color:#a3a3a3">Agora não</button>
+</div>
 <div id="login" style="position:fixed;inset:0;z-index:9;background:#0a0a0f;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px">
 <h1>AGOCINE</h1>
 <div id="caixa"><h2>Entrar</h2><p style="color:var(--t)">Acesse sua conta para assistir.</p>
@@ -122,7 +129,7 @@ main>.promo{width:calc(100% - 24px);margin:12px}
 <button id="esqueci" type="button" style="text-decoration:underline;padding:8px">Esqueci minha senha</button>
 <button type="button" data-planos class="promo">⭐ Assine ou renove<small>Planos a partir de R$ 10,00</small></button></div>
 </div>
-<header><h1>AGOCINE</h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button type="button" data-planos style="color:#fff">Planos</button><button id="sair">Sair da conta</button></div></header>
+<header><h1>AGOCINE</h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button type="button" data-planos style="color:#fff">Planos</button><button id="editar" type="button" style="color:#fff">Editar perfil</button><button id="sair">Sair da conta</button></div></header>
 <div class="chips" id="tipos"></div><div class="chips" id="generos"></div>
 <main><button type="button" data-planos id="renovar" class="promo" hidden></button><section id="hero"></section><div id="filas"></div><p id="vazio" hidden></p></main>
 <nav><button class="on" data-a="inicio">Início</button><button data-a="lista">Minha lista</button></nav>
@@ -229,6 +236,7 @@ async function carregar(u,vez=1){
   filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
   montarCarrossel();
   desenhar();msg("");$("#login").style.display="none";
+  chavePerfil="perfil-"+u.uid;mostrarPerfil(u);if(!perfil.nome)abrirPerfil();
   relogio=setInterval(()=>{if(fim<new Date())location.reload()},60000);
  }catch(e){
   console.error(e);
@@ -260,6 +268,32 @@ function montarCarrossel(){
  clearInterval(giro);
  giro=setInterval(()=>{if(lista.length>1&&!hero.hidden&&$("#tela").hidden&&Date.now()-toque>6000)ir((atual+1)%lista.length)},4500);
 }
+let chavePerfil="",perfil={};
+const lerPerfil=()=>{try{return JSON.parse(localStorage.getItem(chavePerfil))||{}}catch(e){return {}}};
+function pintar(alvo,p,letra){alvo.style.backgroundImage=p.foto?`url("${p.foto}")`:"";alvo.style.backgroundSize="cover";alvo.textContent=p.foto?"":(p.nome||letra||"?")[0].toUpperCase()}
+function mostrarPerfil(u){
+ perfil=lerPerfil();pintar($("#perfil"),perfil,u.email);
+ $("#conta").textContent=perfil.nome||u.email;
+}
+function abrirPerfil(){
+ perfil=lerPerfil();$("#apelido").value=perfil.nome||"";pintar($("#previa"),perfil,auth.currentUser.email);
+ $("#menu").hidden=true;$("#edperfil").hidden=false;
+}
+$("#editar").onclick=abrirPerfil;
+$("#pular").onclick=()=>$("#edperfil").hidden=true;
+$("#foto").onchange=e=>{
+ const arq=e.target.files[0];if(!arq)return;
+ const img=new Image();
+ img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=240;const l=Math.min(img.width,img.height);
+  c.getContext("2d").drawImage(img,(img.width-l)/2,(img.height-l)/2,l,l,0,0,240,240);
+  perfil.foto=c.toDataURL("image/jpeg",.8);pintar($("#previa"),perfil);URL.revokeObjectURL(img.src)};
+ img.src=URL.createObjectURL(arq);
+};
+$("#salvarPerfil").onclick=()=>{
+ perfil.nome=$("#apelido").value.trim();
+ try{localStorage.setItem(chavePerfil,JSON.stringify(perfil))}catch(e){}
+ mostrarPerfil(auth.currentUser);$("#edperfil").hidden=true;
+};
 onAuthStateChanged(auth,carregar);
 </script>
 <script>
