@@ -103,9 +103,9 @@ main>.promo{width:calc(100% - 24px);margin:12px}
 #midia:fullscreen{margin:0;width:100vw;height:100vh;aspect-ratio:auto}
 #midia:fullscreen video{touch-action:none}
 html{background:#141414}body{background:transparent}
-.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.12}
-#login>.fundo{z-index:0;opacity:.16}#login>:not(.fundo){position:relative;z-index:1}
-.fundo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2s,transform 8s linear}
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.34}
+#login>.fundo{z-index:0;opacity:.38}#login>:not(.fundo){position:relative;z-index:1}
+.fundo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:brightness(1.22) contrast(1.06) saturate(1.1);transition:opacity 2s,transform 8s linear}
 .fundo>.ativo{opacity:1;transform:scale(1.12)}
 .card img{filter:brightness(.72) saturate(.8)}
 </style>
@@ -169,7 +169,7 @@ function abrir(f){
  if(f.video){
   m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
- }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,allowFullscreen:true,title:f.nome});
+ }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
  $("#midia").replaceChildren(m);
  const abas=el("div",{className:"bts"});
  if(f.trecho){
