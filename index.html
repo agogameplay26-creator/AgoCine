@@ -154,6 +154,7 @@ function botaoLista(f){
   try{localStorage.setItem("agocine",JSON.stringify(lista))}catch(x){}
   e.target.textContent=txtLista(f);desenhar()}});
 }
+const episodios=f=>filmes.filter(x=>x.tipo==="Séries"&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
 function card(f){
  return el("button",{className:"card",onclick:()=>abrir(f)},el("img",{src:f.capa,alt:"",loading:"lazy"}),f.nome,el("small",{textContent:f.info}));
 }
@@ -172,6 +173,13 @@ function abrir(f){
   abas.append(um,dois);
  }
  $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f));
+ if(f.tipo==="Séries"){
+  const lista=episodios(f);let t=0;
+  for(const x of lista){
+   if((x.temp||1)!==t){t=x.temp||1;$("#info").append(el("h3",{textContent:"Temporada "+t}))}
+   $("#info").append(el("button",{className:"bt"+(x.id===f.id?" p":""),textContent:x.ep?"Episódio "+x.ep:x.nome,onclick:()=>{history.back();setTimeout(()=>abrir(x),100)}}));
+  }
+ }
  $("#tela").hidden=false;
  history.pushState({p:1},"");
 }
@@ -188,8 +196,9 @@ function desenhar(){
  const q=$("#busca").value.trim().toLowerCase();
  const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen.includes(gen)));
  $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
- const cats=[...new Set(vis.map(f=>f.cat))];
- $("#filas").replaceChildren(...cats.flatMap(c=>[el("h3",{textContent:c}),el("div",{className:"fila"},...vis.filter(f=>f.cat===c).map(card))]));
+ const unicos=vis.filter((f,i)=>f.tipo!=="Séries"||vis.findIndex(x=>x.tipo==="Séries"&&x.nome===f.nome)===i).map(f=>f.tipo==="Séries"?episodios(f)[0]:f);
+ const cats=[...new Set(unicos.map(f=>f.cat))];
+ $("#filas").replaceChildren(...cats.flatMap(c=>[el("h3",{textContent:c}),el("div",{className:"fila"},...unicos.filter(f=>f.cat===c).map(card))]));
  $("#vazio").hidden=vis.length>0;
  $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia. Abra um filme e toque em + Minha lista.";
 }

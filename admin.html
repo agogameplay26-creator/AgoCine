@@ -29,7 +29,7 @@ button{background:#e50914;color:#fff}body,#aviso{background:#141414}
 </style>
 </head>
 <body>
-<h1>AgoCine Admin <small>v7</small></h1>
+<h1>AgoCine Admin <small>v8</small></h1>
 <p id="aviso" role="status"></p>
 <section id="login"><input id="email" type="email" placeholder="Seu e-mail"><input id="senha" type="password" placeholder="Sua senha"><button id="entrar">Entrar</button></section>
 <main id="painel" hidden>
@@ -51,6 +51,8 @@ button{background:#e50914;color:#fff}body,#aviso{background:#141414}
 <input id="nome" placeholder="Nome">
 <select id="tipo"><option>Filmes</option><option>Séries</option></select>
 <select id="gen"><option>Em Alta</option><option>Ficção Científica</option><option>Ação</option><option>Aventura</option><option>Comédia</option><option>Terror</option><option>Drama</option><option>Romance</option><option>Animação</option></select>
+<div class="prazos"><input id="temp" type="number" min="1" placeholder="Temporada"><input id="ep" type="number" min="1" placeholder="Episódio"></div>
+<p>Temporada e episódio: só para séries. Use o mesmo Nome em todos os episódios.</p>
 <textarea id="sinopse" rows="4" placeholder="Sinopse (opcional)" style="width:100%;box-sizing:border-box;font:inherit;padding:11px;border-radius:12px;background:#171a22;color:#fff;border:1px solid #444"></textarea>
 <input id="trecho" type="url" placeholder="Link do trecho (opcional)">
 <button id="add">Adicionar filme</button>
@@ -95,7 +97,7 @@ async function listar(){
    ["Usar nova data",async()=>{const v=validade();if(!v)return aviso("Escolha a data no campo Vale até.");await setDoc(d.ref,{email:x.email,validade:v});await listar()}],
    ["Bloquear",async()=>{if(!confirm("Bloquear "+x.email+"?"))return;await deleteDoc(d.ref);await listar()}]])}));
  const fs=await getDocs(collection(db,"filmes"));
- $("#itens").replaceChildren(...fs.docs.map(d=>linha((d.data().destaque?"⭐ ":"")+d.data().nome,[[d.data().destaque?"Tirar destaque":"Destacar",async()=>{await setDoc(d.ref,{destaque:!d.data().destaque},{merge:true});await listar()}],["Editar",async()=>editar(d)],["Trocar capa",async()=>{const u=(prompt("Cole o link da nova capa (https://…)")||"").trim();if(!u)return;if(!u.startsWith("https://"))return aviso("O link precisa começar com https://");await setDoc(d.ref,{...d.data(),capa:u});aviso("Capa trocada. Os clientes veem ao recarregar o app.")}],["Remover",async()=>{if(!confirm("Remover?"))return;await deleteDoc(d.ref);await listar()}]])));
+ $("#itens").replaceChildren(...fs.docs.map(d=>linha((d.data().destaque?"⭐ ":"")+d.data().nome+(d.data().ep?" · T"+(d.data().temp||1)+" E"+d.data().ep:""),[[d.data().destaque?"Tirar destaque":"Destacar",async()=>{await setDoc(d.ref,{destaque:!d.data().destaque},{merge:true});await listar()}],["Editar",async()=>editar(d)],["Trocar capa",async()=>{const u=(prompt("Cole o link da nova capa (https://…)")||"").trim();if(!u)return;if(!u.startsWith("https://"))return aviso("O link precisa começar com https://");await setDoc(d.ref,{...d.data(),capa:u});aviso("Capa trocada. Os clientes veem ao recarregar o app.")}],["Remover",async()=>{if(!confirm("Remover?"))return;await deleteDoc(d.ref);await listar()}]])));
 }
 $("#entrar").onclick=()=>signInWithEmailAndPassword(auth,$("#email").value.trim(),$("#senha").value).catch(falha);
 onAuthStateChanged(auth,async u=>{
@@ -138,18 +140,18 @@ $("#add").onclick=async()=>{
   $("#link").value=$("#nome").value=$("#capa").value=""}catch(e){falha(e)}
 };
 let editando=null;
-const CAMPOS=["link","capa","nome","sinopse","trecho"];
+const CAMPOS=["temp","ep","link","capa","nome","sinopse","trecho"];
 function editar(d){
  const f=d.data();editando=d;
  $("#link").value="";$("#link").disabled=true;$("#link").placeholder="O vídeo continua o mesmo";
- $("#capa").value=(f.capa||"").startsWith("https")?f.capa:"";$("#nome").value=f.nome;$("#sinopse").value=f.desc||"";$("#trecho").value=f.trechoLink||"";
+ $("#capa").value=(f.capa||"").startsWith("https")?f.capa:"";$("#nome").value=f.nome;$("#sinopse").value=f.desc||"";$("#temp").value=f.temp||"";$("#ep").value=f.ep||"";$("#trecho").value=f.trechoLink||"";
  $("#tipo").value=f.tipo;$("#gen").value=f.gen[0];$("#add").textContent="Salvar edição";
  aviso("Editando: "+f.nome);scrollTo(0,0);
 }
 function extras(){
  const link=$("#trecho").value.trim(),t=link?ler(link):null;
  if(link&&!t)return null;
- return {desc:$("#sinopse").value.trim(),trechoLink:link,trecho:t?{video:t.video||"",embed:t.embed||(t.video?"":"https://archive.org/embed/"+t.id)}:null};
+ return {temp:+$("#temp").value||0,ep:+$("#ep").value||0,desc:$("#sinopse").value.trim(),trechoLink:link,trecho:t?{video:t.video||"",embed:t.embed||(t.video?"":"https://archive.org/embed/"+t.id)}:null};
 }
 const adicionar=$("#add").onclick;
 $("#add").onclick=async()=>{
@@ -166,7 +168,7 @@ $("#add").onclick=async()=>{
   const m=ler($("#link").value.trim());
   if(!m||!$("#nome").value.trim())return adicionar();
   await adicionar();
-  if(m&&!$("#nome").value){await setDoc(doc(db,"filmes",m.id),x,{merge:true});$("#sinopse").value=$("#trecho").value="";await listar()}
+  if(m&&!$("#nome").value){await setDoc(doc(db,"filmes",m.id),x,{merge:true});$("#sinopse").value=$("#trecho").value=$("#temp").value=$("#ep").value="";await listar()}
  }catch(e){falha(e)}
 };
 $("#importar").onclick=async()=>{
