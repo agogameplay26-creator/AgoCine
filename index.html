@@ -89,6 +89,15 @@ nav{background:#111}
 .promo small{display:block;font-weight:600;font-size:12px}
 main>.promo{width:calc(100% - 24px);margin:12px}
 #menu [data-planos]{background:#f0a020;color:#1c1200!important;border-radius:8px;padding:9px;font-weight:800;text-align:center}
+#hero{height:auto;padding:8px 0;display:block;background:none}
+#trilho{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 11%;scrollbar-width:none}
+#trilho::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:60vh;scroll-snap-align:center;border-radius:18px;background:#1f1f1f center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:18px;gap:8px;transform:scale(.9);opacity:.5;transition:transform .35s,opacity .35s}
+.slide.meio{transform:scale(1);opacity:1;box-shadow:0 10px 30px #e5091455}
+.slide .bts{justify-content:center}.slide .bt{padding:10px 14px}
+#pontos{display:flex;justify-content:center;gap:6px;padding:6px}
+#pontos i{width:7px;height:7px;border-radius:9px;background:#555;transition:width .3s}
+#pontos i.on{width:22px;background:#e50914}
 </style>
 </head>
 <body>
@@ -218,9 +227,7 @@ async function carregar(u,vez=1){
   $("#renovar").textContent=dias<=7?"⚠️ Seu acesso vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"⭐ Renove ou estenda seu plano";
   filmes=q.docs.map(d=>d.data()).sort((a,b)=>a.ordem-b.ordem);
   filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
-  const d=filmes[0];
-  if(d){$("#hero").style.backgroundImage=`linear-gradient(transparent 45%,#000e),url("${d.capa}")`;
-   $("#hero").replaceChildren(el("span",{className:"tag",textContent:"DESTAQUE"}),el("h2",{textContent:d.nome}),el("p",{textContent:d.info}),el("div",{className:"bts"},el("button",{className:"bt p",textContent:"▶ Assistir",onclick:()=>abrir(d)}),botaoLista(d)));}
+  montarCarrossel();
   desenhar();msg("");$("#login").style.display="none";
   relogio=setInterval(()=>{if(fim<new Date())location.reload()},60000);
  }catch(e){
@@ -228,6 +235,30 @@ async function carregar(u,vez=1){
   if(vez<4){msg("Carregando, aguarde…");setTimeout(()=>{if(auth.currentUser===u)carregar(u,vez+1)},2000*vez);return}
   msg("Não consegui carregar ("+(e.code||e.message)+"). Toque em Entrar para tentar de novo.");
  }
+}
+let giro;
+function montarCarrossel(){
+ let lista=filmes.filter(f=>f.destaque);
+ if(!lista.length)lista=filmes.slice(0,5);
+ const hero=$("#hero");
+ const trilho=el("div",{id:"trilho"},...lista.map(f=>{
+  const c=el("div",{className:"slide"},el("span",{className:"tag",textContent:"DESTAQUE"}),el("h2",{textContent:f.nome}),el("p",{textContent:f.info||""}),el("div",{className:"bts"},el("button",{className:"bt p",textContent:"▶ Assistir",onclick:()=>abrir(f)}),botaoLista(f)));
+  c.style.backgroundImage=`linear-gradient(transparent 40%,#000e),url("${f.capa}")`;return c}));
+ const pontos=el("div",{id:"pontos"},...lista.map(()=>el("i")));
+ hero.style.backgroundImage="none";hero.replaceChildren(trilho,pontos);
+ let atual=0;
+ const ir=n=>{const c=trilho.children[n];trilho.scrollTo({left:c.offsetLeft-(trilho.clientWidth-c.clientWidth)/2,behavior:"smooth"})};
+ const marcar=()=>{
+  const meio=trilho.scrollLeft+trilho.clientWidth/2;
+  const dist=[...trilho.children].map(c=>Math.abs(c.offsetLeft+c.clientWidth/2-meio));
+  atual=dist.indexOf(Math.min(...dist));
+  [...trilho.children].forEach((c,k)=>c.classList.toggle("meio",k===atual));
+  [...pontos.children].forEach((p,k)=>p.classList.toggle("on",k===atual));
+ };
+ trilho.onscroll=marcar;requestAnimationFrame(marcar);
+ let toque=0;trilho.onpointerdown=trilho.ontouchstart=trilho.ontouchmove=()=>toque=Date.now();
+ clearInterval(giro);
+ giro=setInterval(()=>{if(lista.length>1&&!hero.hidden&&$("#tela").hidden&&Date.now()-toque>6000)ir((atual+1)%lista.length)},4500);
 }
 onAuthStateChanged(auth,carregar);
 </script>
