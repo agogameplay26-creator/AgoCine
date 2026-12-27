@@ -11,7 +11,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{background:var(--f);color:#fff;font:15px/1.45 system-ui,sans-serif;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-button,input{font:inherit;color:inherit;border:0;background:none}
+button,input,select{font:inherit;color:inherit;border:0;background:none}
 button{cursor:pointer}
 header{position:sticky;top:0;z-index:2;background:var(--f);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;gap:16px;align-items:center}
 h1{font-size:24px;font-weight:900;letter-spacing:-1px;color:var(--r)}
@@ -24,12 +24,16 @@ h1{font-size:24px;font-weight:900;letter-spacing:-1px;color:var(--r)}
 .bt.p{background:#fff;color:#000}
 h3{margin:26px 16px 10px;font-size:18px}
 .fila{display:flex;gap:10px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
-.card{flex:0 0 44%;max-width:220px;text-align:left}
+.card{flex:0 0 44%;max-width:220px;text-align:left;position:relative}
 .card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:var(--c);display:block;margin-bottom:6px}
 .card small{display:block;color:var(--t)}
+.barra-progresso{height:4px;background:#ffffff24;border-radius:999px;overflow:hidden;margin-top:5px}
+.barra-progresso>i{display:block;height:100%;background:var(--r)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
 .chips button{flex:none;padding:7px 16px;border-radius:20px;border:1px solid #444}
 .chips button.on{background:#fff;color:#000;font-weight:700}
+.toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:0 16px 8px;flex-wrap:wrap}
+.toolbar select{background:#1f1f1f;border:1px solid #ffffff1f;border-radius:10px;padding:7px 12px;font-size:13px;color:#fff}
 #vazio{padding:40px 16px;text-align:center;color:var(--t)}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#121218;padding-bottom:env(safe-area-inset-bottom);z-index:2}
 nav button{flex:1;padding:14px;color:var(--t)}
@@ -40,6 +44,8 @@ nav button.on{color:#fff;font-weight:700;box-shadow:inset 0 3px var(--r)}
 #info{padding:16px;display:grid;gap:10px;justify-items:start}
 #info p{color:var(--t)}
 #voltar{position:absolute;top:calc(8px + env(safe-area-inset-top));left:12px;padding:8px 14px;background:var(--c);border-radius:8px}
+.prox-box{width:100%;background:#1f1f1f;border:1px solid #ffffff1f;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.visto-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#ffffff1a;color:#ddd;margin-left:6px}
 
 :root{--r:#e3b566;--f:#0c0e13;--c:#171a22;--t:#9aa0ae}
 body{font-family:Manrope,system-ui,sans-serif;background:var(--f)}
@@ -62,7 +68,7 @@ nav button.on{color:var(--r)}
 #login h1{font-size:34px;margin-bottom:20px}
 #login input{border:1px solid #ffffff1f!important;background:#11141b!important}
 #msg{color:var(--t);font-size:14px}
-button:focus-visible,input:focus-visible{outline:2px solid var(--r);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--r);outline-offset:2px}
 
 :root{--r:#e50914;--f:#141414;--c:#1f1f1f;--t:#a3a3a3}
 body{font-family:Inter,system-ui,sans-serif}
@@ -107,6 +113,7 @@ html{background:#141414}body{background:transparent}
 #login>.fundo{z-index:0;opacity:.38}#login>:not(.fundo){position:relative;z-index:1}
 .fundo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:brightness(1.22) contrast(1.06) saturate(1.1);transition:opacity 2s,transform 8s linear}
 .fundo>.ativo{opacity:1;transform:scale(1.12)}
+body.fundo-pausado .fundo video{animation-play-state:paused}
 .card img{filter:brightness(.72) saturate(.8)}
 </style>
 </head>
@@ -139,37 +146,97 @@ html{background:#141414}body{background:transparent}
 <button id="esqueci" type="button" style="text-decoration:underline;padding:8px">Esqueci minha senha</button>
 <button type="button" data-planos class="promo">⭐ Assine ou renove<small>Planos a partir de R$ 10,00</small></button></div>
 </div>
-<header><h1>AGOCINE</h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button type="button" data-planos style="color:#fff">Planos</button><button id="editar" type="button" style="color:#fff">Editar perfil</button><button id="sair">Sair da conta</button></div></header>
+<header><h1>AGOCINE</h1><input id="busca" type="search" placeholder="Buscar filmes, sinopse ou categoria" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button type="button" data-planos style="color:#fff">Planos</button><button id="editar" type="button" style="color:#fff">Editar perfil</button><button id="sair">Sair da conta</button></div></header>
 <div class="chips" id="tipos"></div><div class="chips" id="generos"></div>
+<div class="toolbar">
+  <span id="resumo-filtro" style="color:var(--t);font-size:13px"></span>
+  <select id="ordenar" aria-label="Ordenar catálogo">
+    <option value="ordem">Ordem do catálogo</option>
+    <option value="recentes">Adicionados recentemente</option>
+    <option value="destaques">Destaques primeiro</option>
+    <option value="az">A–Z</option>
+  </select>
+</div>
 <main><button type="button" data-planos id="renovar" class="promo" hidden></button><section id="hero"></section><div id="filas"></div><p id="vazio" hidden></p></main>
 <nav><button class="on" data-a="inicio">Início</button><button data-a="lista">Minha lista</button></nav>
 <div id="tela" hidden><button id="voltar">‹ Voltar</button><div id="midia"></div><button id="girar" type="button" class="bt" style="margin:10px 16px 0">⤢ Girar / tela cheia</button><div id="info"></div></div>
 <script>
-// Para adicionar um filme, copie um bloco { } e troque os dados.
 const A="https://archive.org/";
+const CAPA_PADRAO="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600"><rect width="400" height="600" fill="#181820"/><path d="M170 250l95 50-95 50z" fill="#e50914"/></svg>');
 let filmes=[];
 const $=s=>document.querySelector(s);
 const el=(tag,props={},...filhos)=>{const e=Object.assign(document.createElement(tag),props);e.append(...filhos);return e};
-let lista=[],aba="inicio";
+let lista=[],aba="inicio",ordenacao="ordem";
 try{lista=JSON.parse(localStorage.getItem("agocine"))||[]}catch(e){}
+let progresso={};
+try{progresso=JSON.parse(localStorage.getItem("agocine_progresso"))||{}}catch(e){}
+const salvarProgresso=()=>{try{localStorage.setItem("agocine_progresso",JSON.stringify(progresso))}catch(e){}};
 const salvo=f=>lista.includes(f.id);
 const txtLista=f=>salvo(f)?"✓ Na minha lista":"+ Minha lista";
+const visto=f=>!!progresso[f.id]?.visto;
+
+function setFundoPausado(pausar){
+ document.body.classList.toggle("fundo-pausado",pausar);
+ document.querySelectorAll(".fundo video").forEach(v=>{if(pausar)v.pause();else v.play().catch(()=>{})});
+}
+
 function botaoLista(f){
  return el("button",{className:"bt",textContent:txtLista(f),onclick:e=>{
   lista=salvo(f)?lista.filter(i=>i!==f.id):[...lista,f.id];
   try{localStorage.setItem("agocine",JSON.stringify(lista))}catch(x){}
   e.target.textContent=txtLista(f);desenhar()}});
 }
+
 const episodios=f=>filmes.filter(x=>x.tipo==="Séries"&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
+
 function card(f){
- return el("button",{className:"card",onclick:()=>abrir(f)},el("img",{src:f.capa,alt:"",loading:"lazy"}),f.nome,el("small",{textContent:f.info}));
+ const p=progresso[f.id];
+ const pct=p&&p.duracao>0?Math.min(100,Math.round((p.tempo/p.duracao)*100)):0;
+ const img=el("img",{src:f.capa||CAPA_PADRAO,alt:"",loading:"lazy"});
+ img.onerror=()=>{img.onerror=null;img.src=CAPA_PADRAO};
+ const filhos=[img,f.nome,el("small",{textContent:(f.info||"")+(p?.visto?" • Visto":"")})];
+ if(pct>2&&pct<98)filhos.push(el("div",{className:"barra-progresso"},el("i",{style:`width:${pct}%`})));
+ return el("button",{className:"card",onclick:()=>abrir(f)},...filhos);
 }
+
+function proximoEpisodio(f){
+ const eps=episodios(f);
+ if(!eps.length)return null;
+ const idx=eps.findIndex(x=>x.id===f.id);
+ return idx>=0&&idx+1<eps.length?eps[idx+1]:null;
+}
+
 function abrir(f){
- let m;
+ setFundoPausado(true);
+ let m,timerProx,intervaloProg;
+ const limparTimers=()=>{clearTimeout(timerProx);clearInterval(intervaloProg)};
+
+ const registrarFim=()=>{
+  progresso[f.id]={tempo:0,duracao:progresso[f.id]?.duracao||0,visto:true,atualizado:Date.now()};
+  salvarProgresso();
+ };
+
  if(f.video){
-  m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
+  m=el("video",{src:f.video,poster:f.capa||CAPA_PADRAO,controls:true,playsInline:true,autoplay:true});
+  const salvoProg=progresso[f.id];
+  if(salvoProg&&salvoProg.tempo>5&&!salvoProg.visto){
+   m.addEventListener("loadedmetadata",()=>{
+    if(Number.isFinite(m.duration)&&salvoProg.tempo<m.duration-5)m.currentTime=salvoProg.tempo;
+   },{once:true});
+  }
+  intervaloProg=setInterval(()=>{
+   if(!m.paused&&Number.isFinite(m.duration)&&m.duration>0){
+    progresso[f.id]={tempo:m.currentTime,duracao:m.duration,visto:m.currentTime/m.duration>=.92,atualizado:Date.now()};
+    salvarProgresso();
+   }
+  },4000);
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
- }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
+ }else{
+  m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
+  progresso[f.id]={tempo:progresso[f.id]?.tempo||0,duracao:progresso[f.id]?.duracao||0,visto:true,atualizado:Date.now()};
+  salvarProgresso();
+ }
+
  $("#midia").replaceChildren(m);
  const abas=el("div",{className:"bts"});
  if(f.trecho){
@@ -178,37 +245,110 @@ function abrir(f){
   const dois=el("button",{className:"bt",textContent:"Trecho",onclick:()=>{m.pause?.();trocar(f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:"Trecho"}),dois)}});
   abas.append(um,dois);
  }
- $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f));
+
+ const titulo=el("h2",{textContent:f.nome});
+ if(visto(f))titulo.append(el("span",{className:"visto-badge",textContent:"Visto"}));
+
+ const infoFilhos=[abas,titulo,el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f)];
+ const prox=f.tipo==="Séries"?proximoEpisodio(f):null;
+ const proxBox=el("div",{className:"prox-box",hidden:true});
+
+ if(prox){
+  const textoProx=el("span",{textContent:`Próximo: ${prox.ep?"Ep "+prox.ep:prox.nome}`});
+  const btnProx=el("button",{className:"bt p",textContent:"Assistir agora",onclick:()=>{limparTimers();history.back();setTimeout(()=>abrir(prox),100)}});
+  proxBox.append(textoProx,btnProx);
+  infoFilhos.push(proxBox);
+ }
+
+ $("#info").replaceChildren(...infoFilhos);
+
+ if(m.tagName==="VIDEO"){
+  m.onended=()=>{
+   registrarFim();
+   if(!prox)return;
+   let seg=5;
+   proxBox.hidden=false;
+   const lbl=proxBox.firstElementChild;
+   const atualizar=()=>{lbl.textContent=`Próximo episódio em ${seg}s: ${prox.ep?"Ep "+prox.ep:prox.nome}`};
+   atualizar();
+   timerProx=setInterval(()=>{
+    seg--;
+    if(seg<=0){clearInterval(timerProx);history.back();setTimeout(()=>abrir(prox),100)}
+    else atualizar();
+   },1000);
+  };
+ }
+
  if(f.tipo==="Séries"){
-  const lista=episodios(f);let t=0;
-  for(const x of lista){
+  const listaEps=episodios(f);let t=0;
+  for(const x of listaEps){
    if((x.temp||1)!==t){t=x.temp||1;$("#info").append(el("h3",{textContent:"Temporada "+t}))}
-   $("#info").append(el("button",{className:"bt"+(x.id===f.id?" p":""),textContent:x.ep?"Episódio "+x.ep:x.nome,onclick:()=>{history.back();setTimeout(()=>abrir(x),100)}}));
+   const marca=visto(x)?" ✓":"";
+   $("#info").append(el("button",{className:"bt"+(x.id===f.id?" p":""),textContent:(x.ep?"Episódio "+x.ep:x.nome)+marca,onclick:()=>{limparTimers();history.back();setTimeout(()=>abrir(x),100)}}));
   }
  }
+
+ $("#tela").dataset.limpar=String(Date.now());
+ $("#tela")._limpar=limparTimers;
  $("#tela").hidden=false;
  history.pushState({p:1},"");
 }
-function fechar(){$("#tela").hidden=true;$("#midia").replaceChildren()}
+
+function fechar(){
+ $("#tela")._limpar?.();
+ $("#tela").hidden=true;
+ $("#midia").replaceChildren();
+ setFundoPausado(false);
+ desenhar();
+}
 $("#voltar").onclick=()=>history.back();
 onpopstate=fechar;
+
 let tipo="Tudo",gen="Todos";
 function chips(alvo,nomes,atual,escolher){
  $(alvo).replaceChildren(...nomes.map(n=>el("button",{textContent:n,className:n===atual?"on":"",onclick:()=>{escolher(n);desenhar()}})));
 }
+
+function ordenarLista(arr){
+ const copia=[...arr];
+ if(ordenacao==="recentes")return copia.sort((a,b)=>(b.ordem||0)-(a.ordem||0));
+ if(ordenacao==="destaques")return copia.sort((a,b)=>Number(Boolean(b.destaque))-Number(Boolean(a.destaque))||(a.ordem||0)-(b.ordem||0));
+ if(ordenacao==="az")return copia.sort((a,b)=>String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR"));
+ return copia.sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+}
+
 function desenhar(){
  chips("#tipos",["Tudo","Filmes","Séries"],tipo,n=>tipo=n);
  chips("#generos",["Todos","Em Alta","Ficção Científica","Ação","Aventura","Comédia","Terror","Drama","Romance","Animação"],gen,n=>gen=n);
  const q=$("#busca").value.trim().toLowerCase();
- const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen.includes(gen)));
+ const vis=ordenarLista(filmes.filter(f=>{
+  if(aba!=="inicio"&&!salvo(f))return false;
+  const matchBusca=!q||[f.nome,f.desc,f.cat,f.info].some(v=>String(v||"").toLowerCase().includes(q));
+  return matchBusca&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||(Array.isArray(f.gen)&&f.gen.includes(gen)));
+ }));
  $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
- const unicos=vis.filter((f,i)=>f.tipo!=="Séries"||vis.findIndex(x=>x.tipo==="Séries"&&x.nome===f.nome)===i).map(f=>f.tipo==="Séries"?episodios(f)[0]:f);
- const cats=[...new Set(unicos.map(f=>f.cat))];
- $("#filas").replaceChildren(...cats.flatMap(c=>[el("h3",{textContent:c}),el("div",{className:"fila"},...unicos.filter(f=>f.cat===c).map(card))]));
+ const unicos=vis.filter((f,i)=>f.tipo!=="Séries"||vis.findIndex(x=>x.tipo==="Séries"&&x.nome===f.nome)===i).map(f=>f.tipo==="Séries"?episodios(f)[0]||f:f);
+
+ const blocos=[];
+ const emAndamento=filmes.filter(f=>{
+  const p=progresso[f.id];
+  return p&&!p.visto&&p.tempo>5&&p.duracao>0;
+ }).sort((a,b)=>(progresso[b.id]?.atualizado||0)-(progresso[a.id]?.atualizado||0));
+
+ if(aba==="inicio"&&!q&&tipo==="Tudo"&&gen==="Todos"&&emAndamento.length){
+  blocos.push(el("h3",{textContent:"Continuar assistindo"}),el("div",{className:"fila"},...emAndamento.map(card)));
+ }
+
+ const cats=[...new Set(unicos.map(f=>f.cat||"Outros"))];
+ blocos.push(...cats.flatMap(c=>[el("h3",{textContent:c}),el("div",{className:"fila"},...unicos.filter(f=>(f.cat||"Outros")===c).map(card))]));
+ $("#filas").replaceChildren(...blocos);
+ $("#resumo-filtro").textContent=unicos.length?`${unicos.length} título(s)`:"";
  $("#vazio").hidden=vis.length>0;
  $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia. Abra um filme e toque em + Minha lista.";
 }
+
 $("#busca").oninput=desenhar;
+$("#ordenar").onchange=e=>{ordenacao=e.target.value;desenhar()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  aba=b.dataset.a;
  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
@@ -216,8 +356,8 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signOut as sairDaConta,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signOut as sairDaConta,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,getDocs,collection} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyCdQVb7Yk59PPx1k38OOsHXvt_mJIpFHf4",authDomain:"agocine.firebaseapp.com",projectId:"agocine",storageBucket:"agocine.firebasestorage.app",messagingSenderId:"904504528393",appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const msg=(t,erro)=>{$("#msg").textContent=t;$("#msg").style.color=erro?"#ff7b7b":""};
@@ -240,7 +380,7 @@ $("#esqueci").onclick=()=>{
 let relogio;
 async function carregar(u,vez=1){
  clearInterval(relogio);
- if(!u){$("#login").style.display="flex";return}
+ if(!u){$("#login").style.display="flex";setFundoPausado(false);return}
  try{
   const ac=await getDoc(doc(db,"acessos",u.uid));
   const fim=ac.exists()?ac.data().validade.toDate():null;
@@ -251,8 +391,11 @@ async function carregar(u,vez=1){
   $("#vale").textContent="Válido até "+fim.toLocaleDateString("pt-BR")+" ("+dias+(dias===1?" dia)":" dias)");
   $("#renovar").hidden=false;
   $("#renovar").textContent=dias<=7?"⚠️ Seu acesso vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"⭐ Renove ou estenda seu plano";
-  filmes=q.docs.map(d=>d.data()).sort((a,b)=>a.ordem-b.ordem);
-  filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
+  filmes=q.docs.map(d=>({id:d.id,...d.data()})).filter(f=>f.nome).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+  filmes.forEach(f=>{
+   f.gen=Array.isArray(f.gen)?f.gen:[f.cat||"Em Alta"];
+   f.capa=f.capa||A+"services/img/"+f.id;
+  });
   montarCarrossel();
   desenhar();msg("");$("#login").style.display="none";
   chavePerfil="perfil-"+u.uid;mostrarPerfil(u);if(!perfil.nome)abrirPerfil();
@@ -265,17 +408,18 @@ async function carregar(u,vez=1){
 }
 let giro;
 function montarCarrossel(){
- let lista=filmes.filter(f=>f.destaque);
- if(!lista.length)lista=filmes.slice(0,5);
+ let listaD=filmes.filter(f=>f.destaque);
+ if(!listaD.length)listaD=filmes.slice(0,5);
  const hero=$("#hero");
- const trilho=el("div",{id:"trilho"},...lista.map(f=>{
+ const trilho=el("div",{id:"trilho"},...listaD.map(f=>{
   const c=el("div",{className:"slide"},el("span",{className:"tag",textContent:"DESTAQUE"}),el("h2",{textContent:f.nome}),el("p",{textContent:f.info||""}),el("div",{className:"bts"},el("button",{className:"bt p",textContent:"▶ Assistir",onclick:()=>abrir(f)}),botaoLista(f)));
-  c.style.backgroundImage=`linear-gradient(#0007,#0007 40%,#000e),url("${f.capa}")`;return c}));
- const pontos=el("div",{id:"pontos"},...lista.map(()=>el("i")));
+  c.style.backgroundImage=`linear-gradient(#0007,#0007 40%,#000e),url("${f.capa||CAPA_PADRAO}")`;return c}));
+ const pontos=el("div",{id:"pontos"},...listaD.map(()=>el("i")));
  hero.style.backgroundImage="none";hero.replaceChildren(trilho,pontos);
  let atual=0;
- const ir=n=>{const c=trilho.children[n];trilho.scrollTo({left:c.offsetLeft-(trilho.clientWidth-c.clientWidth)/2,behavior:"smooth"})};
+ const ir=n=>{const c=trilho.children[n];if(!c)return;trilho.scrollTo({left:c.offsetLeft-(trilho.clientWidth-c.clientWidth)/2,behavior:"smooth"})};
  const marcar=()=>{
+  if(!trilho.children.length)return;
   const meio=trilho.scrollLeft+trilho.clientWidth/2;
   const dist=[...trilho.children].map(c=>Math.abs(c.offsetLeft+c.clientWidth/2-meio));
   atual=dist.indexOf(Math.min(...dist));
@@ -285,7 +429,7 @@ function montarCarrossel(){
  trilho.onscroll=marcar;requestAnimationFrame(marcar);
  let toque=0;trilho.onpointerdown=trilho.ontouchstart=trilho.ontouchmove=()=>toque=Date.now();
  clearInterval(giro);
- giro=setInterval(()=>{if(lista.length>1&&!hero.hidden&&$("#tela").hidden&&Date.now()-toque>6000)ir((atual+1)%lista.length)},4500);
+ giro=setInterval(()=>{if(listaD.length>1&&!hero.hidden&&$("#tela").hidden&&Date.now()-toque>6000)ir((atual+1)%listaD.length)},4500);
 }
 let chavePerfil="",perfil={};
 const lerPerfil=()=>{try{return JSON.parse(localStorage.getItem(chavePerfil))||{}}catch(e){return {}}};
@@ -356,7 +500,6 @@ caixa.addEventListener("dblclick",e=>e.preventDefault(),true);
 </script>
 <script>
 (()=>{
-// Envie ao GitHub: fundo1.jpg até fundo5.jpg e, se quiser, fundo.mp4
 const camadas=[document.body,document.getElementById("login")].map(p=>{const d=document.createElement("div");d.className="fundo";d.setAttribute("aria-hidden","true");p.prepend(d);return d});
 let total=0;
 const incluir=criar=>{for(const c of camadas){const m=criar();c.append(m);if(c.children.length===1)m.classList.add("ativo")}total++};
@@ -370,7 +513,7 @@ const video=(nomes)=>{
 };
 video(["fundo.mp4","Fundo.mp4"]);
 let k=0;
-setInterval(()=>{if(total<2)return;k++;for(const c of camadas)[...c.children].forEach((m,j)=>m.classList.toggle("ativo",j===k%c.children.length))},6000);
+setInterval(()=>{if(total<2||document.body.classList.contains("fundo-pausado"))return;k++;for(const c of camadas)[...c.children].forEach((m,j)=>m.classList.toggle("ativo",j===k%c.children.length))},6000);
 })();
 </script>
 </body>
