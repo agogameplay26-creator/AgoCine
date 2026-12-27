@@ -129,7 +129,14 @@ function abrir(f){
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
  }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"fullscreen",allowFullscreen:true,title:f.nome});
  $("#midia").replaceChildren(m);
- $("#info").replaceChildren(el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f));
+ const abas=el("div",{className:"bts"});
+ if(f.trecho){
+  const trocar=(novo,b)=>{$("#midia").replaceChildren(novo);[...abas.children].forEach(x=>x.classList.toggle("p",x===b))};
+  const um=el("button",{className:"bt p",textContent:"Filme",onclick:()=>trocar(m,um)});
+  const dois=el("button",{className:"bt",textContent:"Trecho",onclick:()=>{m.pause?.();trocar(f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"fullscreen",title:"Trecho"}),dois)}});
+  abas.append(um,dois);
+ }
+ $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f));
  $("#tela").hidden=false;
  history.pushState({p:1},"");
 }
