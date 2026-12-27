@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171c2b">
-<title>AgoCine</title>
+<title>AgoCine v10</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--r:#ff3347;--f:#0a0a0f;--c:#181820;--t:#a9a9b6}
@@ -731,11 +731,22 @@ function card(f){
  filhos.push(f.nome,el("small",{textContent:f.info}));
  return el("button",{className:"card",onclick:()=>abrir(f)},...filhos);
 }
+function extrairBunnyId(str){
+ if(typeof str!=="string") return "";
+ const m = str.match(/(?:embed|play|watch)\/(\d+)\/([0-9a-fA-F-]{10,})/);
+ return m ? {lib:m[1], vid:m[2]} : null;
+}
 function resolverBunnyMp4(f){
- const direto = f.video || f.mp4 || f.bunny || "";
- if(direto) return direto;
+ const direto = (f.video || f.mp4 || f.bunny || "").trim();
+ if(direto && !direto.includes("mediadelivery.net/embed") && !direto.includes("iframe.mediadelivery.net")) return direto;
  const url = typeof f.url==="string" ? f.url.trim() : "";
  if(url.includes(".mp4")) return url;
+ const embedStr = direto || url || (typeof f.embed==="string" ? f.embed : "");
+ const parsed = extrairBunnyId(embedStr);
+ if(parsed && f.pullZone){
+  const res = f.resolucao || "720p";
+  return `https://${f.pullZone}.b-cdn.net/${parsed.vid}/play_${res}.mp4`;
+ }
  if(f.pullZone && f.videoId){
   const res = f.resolucao || "720p";
   return `https://${f.pullZone}.b-cdn.net/${f.videoId}/play_${res}.mp4`;
@@ -750,7 +761,13 @@ function abrir(f){
   m=el("video",{src:srcMp4,poster:f.capa,controls:false,playsInline:true,autoplay:true});
   m.setAttribute("controlsList","nodownload nofullscreen");
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
- }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
+ }else{
+  let emb = f.embed || (A+"embed/"+f.id);
+  if(emb.includes("mediadelivery.net")){
+   emb += (emb.includes("?")?"&":"?") + "autoplay=true&preload=true";
+  }
+  m=el("iframe",{src:emb,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
+ }
  $("#midia").dataset.titulo = f.nome || "";
  $("#midia").replaceChildren(m);
  if(hudRef) $("#midia").append(hudRef);
