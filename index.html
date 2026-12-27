@@ -73,7 +73,7 @@ header{background:linear-gradient(#000e,#141414ee);border:0;gap:10px}
 .tag{background:var(--r);font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px}
 .bt{border-radius:8px}
 .bt.p,#entrar{background:#fff!important;color:#000!important;border-radius:8px!important}
-#entrar{background:var(--r)!important;color:#fff!important}
+#entrar{background:linear-gradient(135deg,#f3cb7d,#d49b38)!important;color:#171106!important;border-radius:8px!important}
 .card{flex:0 0 37%;max-width:200px}
 .card img{aspect-ratio:2/3;border-radius:12px}
 .chips button.on{background:#fff;color:#000;border-color:#fff}
@@ -82,7 +82,7 @@ nav{background:#111}
 #caixa{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;background:#000c;border:1px solid #ffffff1a;border-radius:18px;padding:28px 22px;text-align:left}
 #caixa h2{font-size:28px}#caixa input{width:100%}
 #ver{align-self:flex-end;color:var(--t);font-size:13px}
-#perfil{flex:none;width:34px;height:34px;border-radius:8px;background:var(--r);font-weight:800}
+#perfil{flex:none;width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#f3cb7d,#d49b38);color:#171106;font-weight:800}
 #menu{position:absolute;right:12px;top:100%;background:#1a1a1a;border:1px solid #ffffff1a;border-radius:12px;padding:14px;display:grid;gap:8px;font-size:13px}
 #menu button{text-align:left;color:#ff6b6b;font-weight:600}
 .promo{display:block;text-align:center!important;background:linear-gradient(135deg,#ffd36b,#f0a020)!important;color:#1c1200!important;font-weight:800;font-size:17px;padding:14px;border-radius:12px;box-shadow:0 8px 24px #f0a02055}
@@ -93,11 +93,11 @@ main>.promo{width:calc(100% - 24px);margin:12px}
 #trilho{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 11%;scrollbar-width:none}
 #trilho::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;height:60vh;scroll-snap-align:center;border-radius:18px;background:#1f1f1f center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:18px;gap:8px;transform:scale(.9);opacity:.5;transition:transform .35s,opacity .35s}
-.slide.meio{transform:scale(1);opacity:1;box-shadow:0 10px 30px #e5091455}
+.slide.meio{transform:scale(1);opacity:1;box-shadow:0 10px 30px #e3b56655}
 .slide .bts{justify-content:center}.slide .bt{padding:10px 14px}
 #pontos{display:flex;justify-content:center;gap:6px;padding:6px}
 #pontos i{width:7px;height:7px;border-radius:9px;background:#555;transition:width .3s}
-#pontos i.on{width:22px;background:#e50914}
+#pontos i.on{width:22px;background:var(--accent)}
 #midia{position:relative}
 #midia>#dica{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:auto;height:auto;background:#000c;padding:8px 16px;border-radius:20px;pointer-events:none;font-weight:800;white-space:nowrap}
 #midia:fullscreen{margin:0;width:100vw;height:100vh;aspect-ratio:auto}
@@ -122,10 +122,10 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 nav{gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 nav button{padding:8px 4px;background:#222;border:1px solid #ffffff1a;border-radius:14px;font-size:14px;font-weight:700;color:#ddd}
 nav button i{display:block;font-style:normal;font-size:22px}
-nav button.on{background:#e50914;border-color:#e50914;color:#fff;box-shadow:0 6px 18px #e5091455}
+nav button.on{background:linear-gradient(135deg,#f3cb7d,#d49b38);border-color:#e3b566;color:#171106;box-shadow:0 6px 18px #e3b56655}
 #tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 16px 10px}
 #tipos button{padding:13px 4px;font-size:16px;font-weight:800;border-radius:12px;background:#222;color:#fff;border:1px solid #ffffff1a}
-#tipos button.on{background:#e50914;border-color:#e50914;color:#fff}
+#tipos button.on{background:var(--accent);color:#171106;border-color:#e50914;color:#fff}
 #generos button{padding:9px 18px;font-size:14px;font-weight:600;border-radius:10px;background:#1f1f1f}
 #generos button.on{background:#fff;color:#000}
 body.nomural #tipos{display:none}
@@ -147,7 +147,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   --bg: #0b0c10;
   --surface: #14171f;
   --surface-2: #1c202b;
-  --accent: #e50914;
+  --accent: #e3b566;
   --gold: #e3b566;
   --text: #f5f6f8;
   --muted: #9aa2b2;
@@ -158,7 +158,7 @@ html {
 }
 body {
   background:
-    radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 50% 0%, rgba(227, 181, 102, 0.13) 0%, transparent 45%),
     radial-gradient(circle at 85% 20%, rgba(56, 78, 130, 0.18) 0%, transparent 50%),
     linear-gradient(180deg, #171c2b 0%, #10141f 48%, #0c0f16 100%) !important;
   background-attachment: fixed !important;
@@ -178,8 +178,8 @@ header {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 #busca:focus {
-  border-color: rgba(229, 9, 20, 0.65) !important;
-  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.16);
+  border-color: rgba(227, 181, 102, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(227, 181, 102, 0.18);
 }
 .slide {
   border: 1px solid var(--line);
@@ -200,7 +200,7 @@ header {
 }
 .slide.meio {
   border-color: rgba(255, 255, 255, 0.22);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(229, 9, 20, 0.28);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(227, 181, 102, 0.32);
 }
 h3 {
   display: flex;
@@ -271,8 +271,44 @@ nav {
 }
 #patro-faixa{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:1;display:none;align-items:center;justify-content:space-between;gap:10px;background:#16161cEE;backdrop-filter:blur(8px);border:1px solid #ffffff1a;border-radius:10px;padding:6px 10px;font-size:12px}
 #patro-faixa b{font-weight:700;color:#fff}#patro-faixa span{color:#a3a3a3;margin-left:6px}
-#patro-faixa a{background:#e50914;color:#fff;text-decoration:none;padding:5px 10px;border-radius:7px;font-weight:700;white-space:nowrap}
+#patro-faixa a{background:linear-gradient(135deg,#f3cb7d,#d49b38);color:#171106;text-decoration:none;padding:5px 10px;border-radius:7px;font-weight:700;white-space:nowrap}
 body.nomural #patro-faixa{display:none!important}
+
+/* MARCA AGOCINE PERSONALIZADA (OURO VIP) */
+.logo-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 0.07em;
+  color: #f5f6f8 !important;
+  text-shadow: 0 2px 14px rgba(227, 181, 102, 0.25);
+}
+.logo-marca .ico {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #f3cb7d, #d49b38);
+  color: #14110a;
+  font-size: 11px;
+  font-family: system-ui, sans-serif;
+  font-weight: 900;
+  box-shadow: 0 4px 12px rgba(227, 181, 102, 0.35);
+}
+.logo-marca b {
+  font-weight: 400;
+  background: linear-gradient(135deg, #fae2a8, #d49b38);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#login .logo-marca .ico {
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+}
 </style>
 </head>
 <body>
@@ -283,18 +319,18 @@ body.nomural #patro-faixa{display:none!important}
 <div style="background:#1f1f1f;border:1px solid #e3b566;border-radius:14px;padding:18px"><b style="color:#e3b566">Gold</b><h2>R$ 25,00</h2>90 dias de acesso</div>
 <p>Chave Pix (aleatória):</p>
 <p id="chave" style="user-select:all;word-break:break-all;background:#1f1f1f;padding:12px;border-radius:10px">6025eb2c-9f6a-4b52-a38e-cdaad765631d</p>
-<button id="copiar" type="button" style="background:#e50914;padding:13px;border-radius:8px;font-weight:800">Copiar chave Pix</button>
+<button id="copiar" type="button" style="background:linear-gradient(135deg,#f3cb7d,#d49b38);color:#171106;padding:13px;border-radius:8px;font-weight:800">Copiar chave Pix</button>
 <p style="color:#a3a3a3">Depois de pagar, envie o comprovante e o seu e-mail para o administrador. A liberação é feita manualmente.</p>
 </div>
 <div id="edperfil" hidden style="position:fixed;inset:0;z-index:25;background:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px">
 <h2>Seu perfil</h2>
-<label style="cursor:pointer;text-align:center"><span id="previa" style="display:grid;place-items:center;width:120px;height:120px;border-radius:16px;background:#e50914 center/cover;font-size:44px;font-weight:800"></span>Trocar foto<input id="foto" type="file" accept="image/*" hidden></label>
+<label style="cursor:pointer;text-align:center"><span id="previa" style="display:grid;place-items:center;width:120px;height:120px;border-radius:16px;background:linear-gradient(135deg,#f3cb7d,#d49b38) center/cover;color:#171106;font-size:44px;font-weight:800"></span>Trocar foto<input id="foto" type="file" accept="image/*" hidden></label>
 <input id="apelido" maxlength="20" placeholder="Seu nome" aria-label="Seu nome" style="background:#1f1f1f;padding:13px;border-radius:8px;width:100%;max-width:320px;text-align:center">
-<button id="salvarPerfil" type="button" style="background:#e50914;padding:12px 40px;border-radius:8px;font-weight:800">Salvar</button>
+<button id="salvarPerfil" type="button" style="background:linear-gradient(135deg,#f3cb7d,#d49b38);color:#171106;padding:12px 40px;border-radius:8px;font-weight:800">Salvar</button>
 <button id="pular" type="button" style="color:#a3a3a3">Agora não</button>
 </div>
 <div id="login" style="position:fixed;inset:0;z-index:9;background:#0a0a0f;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px">
-<h1>AGOCINE</h1>
+<h1 class="logo-marca"><span class="ico">▶</span>AGO<b>CINE</b></h1>
 <div id="caixa"><h2>Entrar</h2><p style="color:var(--t)">Acesse sua conta para assistir.</p>
 <input id="email" type="email" placeholder="E-mail" aria-label="E-mail" style="background:#181820;padding:13px;border-radius:8px">
 <input id="senha" type="password" placeholder="Senha" aria-label="Senha" style="background:#181820;padding:13px;border-radius:8px">
@@ -305,7 +341,7 @@ body.nomural #patro-faixa{display:none!important}
 <button id="esqueci" type="button" style="text-decoration:underline;padding:8px">Esqueci minha senha</button>
 <button type="button" data-planos class="promo">⭐ Assine ou renove<small>Planos a partir de R$ 10,00</small></button></div>
 </div>
-<header><h1>AGOCINE</h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button type="button" data-planos style="color:#fff">Planos</button><button id="editar" type="button" style="color:#fff">Editar perfil</button><button id="sair">Sair da conta</button></div></header>
+<header><h1 class="logo-marca"><span class="ico">▶</span>AGO<b>CINE</b></h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button type="button" data-planos style="color:#fff">Planos</button><button id="editar" type="button" style="color:#fff">Editar perfil</button><button id="sair">Sair da conta</button></div></header>
 <div class="chips" id="tipos"></div><div class="chips" id="generos"></div>
 <main><button type="button" data-planos id="renovar" class="promo" hidden></button><section id="hero"></section><div id="filas"></div><p id="vazio" hidden></p></main>
 <section id="mural" hidden style="padding:8px 16px">
