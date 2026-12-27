@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171c2b">
-<title>AgoCine v10</title>
+<title>AgoCine v11</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--r:#ff3347;--f:#0a0a0f;--c:#181820;--t:#a9a9b6}
@@ -716,6 +716,51 @@ function notaFormatada(f){
  const clamped = Math.max(0, Math.min(10, num));
  return (Number.isInteger(clamped)?clamped.toFixed(0):clamped.toFixed(1))+"/10";
 }
+function normalizarCapa(src){
+ if(!src) return "";
+ const s = String(src).trim();
+ if(/^https?:\/\//i.test(s)){
+  try{
+   const u = new URL(s);
+   if(u.hostname.endsWith("github.io") || u.hostname.includes("githubusercontent.com")){
+    const parts = u.pathname.split("/");
+    const last = parts.pop();
+    if(last) parts.push(last.toLowerCase());
+    u.pathname = parts.join("/");
+    return u.toString();
+   }
+   return s;
+  }catch(e){
+   return s;
+  }
+ }
+ const limpo = s.replace(/^\.\//,"");
+ const partes = limpo.split("/");
+ const arquivo = partes.pop();
+ partes.push((arquivo || "").toLowerCase());
+ return partes.join("/");
+}
+function aplicarFallbackCapa(img, srcOriginal){
+ if(!img || img.dataset.capaTentada) return;
+ img.dataset.capaTentada = "1";
+ const s = String(srcOriginal || "").trim();
+ if(!s) return;
+ const partes = s.split("/");
+ const nome = partes.pop() || "";
+ const ext = nome.match(/\.[^.]+$/)?.[0]?.toLowerCase() || "";
+ const base = nome.replace(/\.[^.]+$/,"");
+ const candidatos = [];
+ if(ext === ".jpeg") candidatos.push(base.toLowerCase() + ".jpg");
+ if(ext === ".jpg") candidatos.push(base.toLowerCase() + ".jpeg");
+ candidatos.push(base + ext);
+ const atual = img.getAttribute("src") || "";
+ const proximo = candidatos.find(c => c && c !== atual && !atual.endsWith("/" + c));
+ if(proximo){
+  const prefixo = partes.length ? partes.join("/") + "/" : "";
+  img.src = prefixo + proximo;
+ }
+}
+
 function card(f){
  const badge = el("span",{
   textContent: f.tipo==="Séries"?"SÉRIE":"FILME",
@@ -726,7 +771,10 @@ function card(f){
   textContent:"★ "+notaTxt,
   style:"position:absolute;top:8px;right:8px;background:rgba(11,12,16,.86);border:1px solid rgba(227,181,102,.45);color:#fae2a8;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.03em;pointer-events:none"
  }) : "";
- const filhos = [el("img",{src:f.capa,alt:"",loading:"lazy"}),badge];
+ const srcCapa = normalizarCapa(f.capa);
+ const imgEl = el("img",{src:srcCapa,alt:"",loading:"lazy"});
+ imgEl.onerror = ()=>aplicarFallbackCapa(imgEl, f.capa);
+ const filhos = [imgEl,badge];
  if(notaBadge) filhos.push(notaBadge);
  filhos.push(f.nome,el("small",{textContent:f.info}));
  return el("button",{className:"card",onclick:()=>abrir(f)},...filhos);
@@ -758,7 +806,7 @@ function abrir(f){
  const hudRef=document.getElementById("mp4-hud");
  const srcMp4 = resolverBunnyMp4(f);
  if(srcMp4){
-  m=el("video",{src:srcMp4,poster:f.capa,controls:false,playsInline:true,autoplay:true});
+  m=el("video",{src:srcMp4,poster:normalizarCapa(f.capa),controls:false,playsInline:true,autoplay:true});
   m.setAttribute("controlsList","nodownload nofullscreen");
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
  }else{
@@ -864,7 +912,7 @@ async function carregar(u,vez=1){
   $("#renovar").hidden=dias>7;
   $("#renovar").textContent=dias<=7?"⚠️ Seu acesso vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"⭐ Renove ou estenda seu plano";
   filmes=q.docs.map(d=>d.data()).sort((a,b)=>a.ordem-b.ordem);
-  filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
+  filmes.forEach(f=>{f.capa=normalizarCapa(f.capa||A+"services/img/"+f.id);});
   montarCarrossel();
   desenhar();msg("");$("#login").style.display="none";
   chavePerfil="perfil-"+u.uid;mostrarPerfil(u);if(!perfil.nome)abrirPerfil();
@@ -882,7 +930,7 @@ function montarCarrossel(){
  const hero=$("#hero");
  const trilho=el("div",{id:"trilho"},...lista.map(f=>{
   const c=el("div",{className:"slide"},el("span",{className:"tag",textContent:"DESTAQUE"}),el("h2",{textContent:f.nome}),el("p",{textContent:f.info||""}),el("div",{className:"bts"},el("button",{className:"bt p",textContent:"▶ Assistir",onclick:()=>abrir(f)}),botaoLista(f)));
-  c.style.backgroundImage=`linear-gradient(#0007,#0007 40%,#000e),url("${f.capa}")`;return c}));
+  const bgCapa=normalizarCapa(f.capa);c.style.backgroundImage=`linear-gradient(#0007,#0007 40%,#000e),url("${bgCapa}")`;return c}));
  const pontos=el("div",{id:"pontos"},...lista.map(()=>el("i")));
  hero.style.backgroundImage="none";hero.replaceChildren(trilho,pontos);
  let atual=0;
