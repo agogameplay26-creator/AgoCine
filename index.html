@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171c2b">
-<title>AgoCine v17</title>
+<title>AgoCine v18</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--r:#ff3347;--f:#0a0a0f;--c:#181820;--t:#a9a9b6}
@@ -486,16 +486,16 @@ body.nomural #patro-faixa{display:none!important}
   inset: 0;
 }
 
-/* MX PLAYER HUD PARA MP4 (BUNNY) */
+/* MX PLAYER HUD PARA MP4 (BUNNY) - ORGANIZADO */
 #mp4-hud {
   position: absolute;
   inset: 0;
   z-index: 4;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 12px 14px;
-  background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.12) 32%, rgba(0,0,0,.12) 68%, rgba(0,0,0,.82) 100%);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 10px 12px;
+  gap: 8px;
+  background: linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.14) 28%, rgba(0,0,0,.14) 72%, rgba(0,0,0,.86) 100%);
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s ease;
@@ -508,16 +508,18 @@ body.nomural #patro-faixa{display:none!important}
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  min-height: 34px;
 }
 .mx-top-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
+  flex: 1;
 }
 .mx-titulo {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: #fff;
   white-space: nowrap;
@@ -527,42 +529,51 @@ body.nomural #patro-faixa{display:none!important}
 .mx-top-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex: none;
 }
 .mx-chip {
-  padding: 5px 10px;
+  height: 32px;
+  padding: 0 11px;
   border-radius: 999px;
-  background: rgba(20,24,34,.86);
+  background: rgba(18,22,32,.9);
   border: 1px solid rgba(255,255,255,.18);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   white-space: nowrap;
+  flex: none;
 }
 .mx-center {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+  gap: 18px;
+  align-self: center;
 }
 .mx-btn {
-  width: 54px;
-  height: 54px;
+  width: 50px;
+  height: 50px;
   border-radius: 999px;
-  background: rgba(17,20,27,.84);
+  background: rgba(17,20,27,.88);
   border: 1px solid rgba(255,255,255,.22);
   color: #fff;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 800;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 8px 24px rgba(0,0,0,.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,.55);
 }
 .mx-btn.play-main {
-  width: 72px;
-  height: 72px;
-  font-size: 24px;
+  width: 66px;
+  height: 66px;
+  font-size: 22px;
   background: linear-gradient(135deg,#f3cb7d,#d49b38);
   color: #171106;
   border-color: #fae2a8;
@@ -570,25 +581,27 @@ body.nomural #patro-faixa{display:none!important}
 .mx-bottom {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .mx-seek-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
+  gap: 8px;
+  font-size: 11.5px;
   font-weight: 700;
   color: #f3f4f6;
 }
 .mx-tempo {
-  min-width: 42px;
+  min-width: 40px;
   text-align: center;
   font-variant-numeric: tabular-nums;
+  flex: none;
 }
 #mx-seek {
   flex: 1;
+  min-width: 0;
   accent-color: #e3b566;
-  height: 22px;
+  height: 20px;
   cursor: pointer;
 }
 .mx-bottom-row {
@@ -600,31 +613,33 @@ body.nomural #patro-faixa{display:none!important}
 .mx-bottom-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 #midia:fullscreen #mp4-hud,
 #midia:-webkit-full-screen #mp4-hud {
-  position: fixed;
-  inset: 0;
-  padding: 18px 24px;
+  padding: 16px 22px;
 }
 #midia.mx-locked > :not(#mp4-hud) {
   pointer-events: none;
+}
+#midia.mx-locked #mp4-hud {
+  display: block;
+  background: transparent;
 }
 #midia.mx-locked #mp4-hud > :not(.mx-unlock-wrap) {
   display: none !important;
 }
 .mx-unlock-wrap {
-  position: fixed;
-  right: 18px;
-  bottom: 22px;
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
   z-index: 8;
 }
 #mx-menu-velocidade {
   position: absolute;
-  right: 14px;
-  bottom: 76px;
-  background: rgba(18,22,32,.96);
+  left: 68px;
+  bottom: 54px;
+  background: rgba(18,22,32,.97);
   border: 1px solid rgba(255,255,255,.18);
   border-radius: 12px;
   padding: 6px;
