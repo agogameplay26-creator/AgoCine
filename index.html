@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c10">
+<meta name="theme-color" content="#171c2b">
 <title>AgoCine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -153,12 +153,20 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   --muted: #9aa2b2;
   --line: rgba(255, 255, 255, 0.09);
 }
-html, body {
-  background: var(--bg) !important;
+html {
+  background: #0d1017 !important;
+}
+body {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(56, 78, 130, 0.18) 0%, transparent 50%),
+    linear-gradient(180deg, #171c2b 0%, #10141f 48%, #0c0f16 100%) !important;
+  background-attachment: fixed !important;
   color: var(--text);
+  min-height: 100vh;
 }
 header {
-  background: linear-gradient(180deg, rgba(11, 12, 16, 0.96), rgba(11, 12, 16, 0.78)) !important;
+  background: linear-gradient(180deg, rgba(18, 22, 34, 0.92), rgba(16, 20, 31, 0.72)) !important;
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line) !important;
 }
