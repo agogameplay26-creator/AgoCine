@@ -30,12 +30,12 @@ button{background:#e50914;color:#fff}body,#aviso{background:#141414}
 </style>
 </head>
 <body>
-<h1>AgoCine Admin <small>v10</small></h1>
+<h1>AgoCine Admin <small>v11</small></h1>
 <p id="aviso" role="status"></p>
 <section id="login"><input id="email" type="email" placeholder="Seu e-mail"><input id="senha" type="password" placeholder="Sua senha"><button id="entrar">Entrar</button></section>
 <main id="painel" hidden>
 <p id="quem"></p>
-<div class="prazos abas"><button data-aba="novo">Novo</button><button data-aba="clientes">Clientes</button><button data-aba="pendentes">Pendentes</button><button data-aba="bloqueados">Bloqueados</button><button data-aba="filmes">Filmes</button></div>
+<div class="prazos abas"><button data-aba="novo">Novo</button><button data-aba="clientes">Clientes</button><button data-aba="pendentes">Pendentes</button><button data-aba="bloqueados">Bloqueados</button><button data-aba="mural">Mural</button><button data-aba="filmes">Filmes</button></div>
 <section id="aba-novo">
 <h2>Novo cliente</h2>
 <input id="aemail" type="email" placeholder="E-mail do amigo">
@@ -47,6 +47,7 @@ button{background:#e50914;color:#fff}body,#aviso{background:#141414}
 <section id="aba-clientes" hidden><h2>Clientes</h2><p id="total"></p><ul id="amigos"></ul></section>
 <section id="aba-pendentes" hidden><h2>Aguardando pagamento</h2><ul id="pend"></ul></section>
 <section id="aba-bloqueados" hidden><h2>Bloqueados</h2><ul id="bloq"></ul></section>
+<section id="aba-mural" hidden><h2>Sugestões dos clientes</h2><ul id="ideias"></ul></section>
 <section id="aba-filmes" hidden>
 <h2>Filmes</h2>
 <input id="link" type="url" placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4">
@@ -88,7 +89,7 @@ function linha(texto,botoes){
  return li;
 }
 const ADMIN="VJzH1YLiN1XAk74AcDABQoiVdoJ3";
-function abrirAba(n){for(const x of ["novo","clientes","pendentes","bloqueados","filmes"])$("#aba-"+x).hidden=x!==n}
+function abrirAba(n){for(const x of ["novo","clientes","pendentes","bloqueados","mural","filmes"])$("#aba-"+x).hidden=x!==n}
 document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>abrirAba(b.dataset.aba));
 async function listar(){
  const am=await getDocs(collection(db,"acessos"));
@@ -104,6 +105,8 @@ async function listar(){
    ["+90 dias",()=>renovar(d.ref,x.email,fim,90)],
    ["Usar nova data",async()=>{const v=validade();if(!v)return aviso("Escolha a data no campo Vale até.");await setDoc(d.ref,{email:x.email,validade:v});await listar()}],
    ["Bloquear",async()=>{if(!confirm("Bloquear "+x.email+"?"))return;await setDoc(d.ref,{email:x.email,bloqueado:true,antes:x.validade,validade:Timestamp.fromMillis(0)});await listar();aviso(x.email+" bloqueado. Está na aba Bloqueados.")}]])}));
+ const mu=await getDocs(collection(db,"mural"));
+ $("#ideias").replaceChildren(...mu.docs.sort((a,b)=>b.data().votos.length-a.data().votos.length).map(d=>linha(d.data().texto+" · "+d.data().nome+" · "+d.data().votos.length+" voto(s)",[["Apagar",async()=>{if(!confirm("Apagar sugestão?"))return;await deleteDoc(d.ref);await listar()}]])));
  const fs=await getDocs(collection(db,"filmes"));
  $("#itens").replaceChildren(...fs.docs.map(d=>linha((d.data().destaque?"⭐ ":"")+d.data().nome+(d.data().ep?" · T"+(d.data().temp||1)+" E"+d.data().ep:""),[[d.data().destaque?"Tirar destaque":"Destacar",async()=>{await setDoc(d.ref,{destaque:!d.data().destaque},{merge:true});await listar()}],["Editar",async()=>editar(d)],["Trocar capa",async()=>{const u=(prompt("Cole o link da nova capa (https://…)")||"").trim();if(!u)return;if(!u.startsWith("https://"))return aviso("O link precisa começar com https://");await setDoc(d.ref,{...d.data(),capa:u});aviso("Capa trocada. Os clientes veem ao recarregar o app.")}],["Remover",async()=>{if(!confirm("Remover?"))return;await deleteDoc(d.ref);await listar()}]])));
 }

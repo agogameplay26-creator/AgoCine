@@ -116,6 +116,7 @@ body>.fundo{display:none}
 #generos{opacity:.85}
 .card small{display:none}
 h3{margin:18px 16px 8px}
+body.nomural main,body.nomural .chips{display:none}
 </style>
 </head>
 <body>
@@ -151,7 +152,14 @@ h3{margin:18px 16px 8px}
 <header><h1>AGOCINE</h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button type="button" data-planos style="color:#fff">Planos</button><button id="editar" type="button" style="color:#fff">Editar perfil</button><button id="sair">Sair da conta</button></div></header>
 <div class="chips" id="tipos"></div><div class="chips" id="generos"></div>
 <main><button type="button" data-planos id="renovar" class="promo" hidden></button><section id="hero"></section><div id="filas"></div><p id="vazio" hidden></p></main>
-<nav><button class="on" data-a="inicio">Início</button><button data-a="lista">Minha lista</button></nav>
+<section id="mural" hidden style="padding:8px 16px">
+<h2>Mural</h2><p style="color:#a3a3a3">Sugira um vídeo e vote nos preferidos.</p>
+<input id="sugestao" maxlength="120" placeholder="Que vídeo você quer ver?" aria-label="Sugestão" style="width:100%;background:#1f1f1f;padding:13px;border-radius:8px;margin:12px 0 8px">
+<button id="enviar" type="button" class="bt p" style="width:100%">Enviar sugestão</button>
+<p id="msgMural" role="status" style="padding:8px 0"></p>
+<div id="ideias"></div>
+</section>
+<nav><button class="on" data-a="inicio">Início</button><button data-a="lista">Minha lista</button><button data-a="mural">Mural</button></nav>
 <div id="tela" hidden><button id="voltar">‹ Voltar</button><div id="midia"></div><button id="girar" type="button" class="bt" style="margin:10px 16px 0">⤢ Girar / tela cheia</button><div id="info"></div></div>
 <script>
 // Para adicionar um filme, copie um bloco { } e troque os dados.
@@ -226,6 +234,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signOut as sairDaConta,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {addDoc,updateDoc,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyCdQVb7Yk59PPx1k38OOsHXvt_mJIpFHf4",authDomain:"agocine.firebaseapp.com",projectId:"agocine",storageBucket:"agocine.firebasestorage.app",messagingSenderId:"904504528393",appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
@@ -329,6 +338,28 @@ $("#cadastrar").onclick=()=>{
  msg("Criando sua conta…");
  createUserWithEmailAndPassword(auth,email,senha).catch(e=>msg(e.code==="auth/email-already-in-use"?"Esse e-mail já tem conta. Toque em Entrar.":explicar(e),true));
 };
+const aviso=t=>$("#msgMural").textContent=t;
+async function verMural(){
+ try{
+  const q=await getDocs(collection(db,"mural")),eu=auth.currentUser.uid;
+  const itens=q.docs.map(d=>({ref:d.ref,...d.data()})).sort((a,b)=>b.votos.length-a.votos.length);
+  $("#ideias").replaceChildren(...itens.map(x=>{
+   const votei=x.votos.includes(eu);
+   const b=el("button",{className:"bt"+(votei?" p":""),textContent:"👍 "+x.votos.length,onclick:async()=>{b.disabled=true;
+    try{await updateDoc(x.ref,{votos:votei?arrayRemove(eu):arrayUnion(eu)});await verMural()}catch(e){b.disabled=false;aviso("Não foi possível votar.")}}});
+   b.style.flex="none";
+   const cx=el("div",{},el("b",{textContent:x.texto}),el("p",{textContent:"por "+x.nome}));cx.style.flex="1";
+   const item=el("div",{},cx,b);item.style.cssText="display:flex;gap:12px;align-items:center;background:#1f1f1f;border-radius:12px;padding:14px;margin-bottom:8px";return item}));
+  if(!itens.length)$("#ideias").textContent="Nenhuma sugestão ainda. Seja o primeiro!";
+ }catch(e){aviso("Não foi possível abrir o mural.")}
+}
+$("#enviar").onclick=async()=>{
+ const texto=$("#sugestao").value.trim();if(!texto)return aviso("Escreva sua sugestão.");
+ try{await addDoc(collection(db,"mural"),{texto,nome:(perfil.nome||"Cliente").slice(0,20),uid:auth.currentUser.uid,votos:[]});$("#sugestao").value="";aviso("Sugestão enviada!");await verMural()}
+ catch(e){aviso("Não foi possível enviar.")}
+};
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+ const m=b.dataset.a==="mural";document.body.classList.toggle("nomural",m);$("#mural").hidden=!m;if(m){aviso("");verMural()}}));
 onAuthStateChanged(auth,carregar);
 </script>
 <script>
