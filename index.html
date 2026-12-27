@@ -485,6 +485,167 @@ body.nomural #patro-faixa{display:none!important}
   position: fixed;
   inset: 0;
 }
+
+/* MX PLAYER HUD PARA MP4 (BUNNY) */
+#mp4-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.12) 32%, rgba(0,0,0,.12) 68%, rgba(0,0,0,.82) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+#mp4-hud.visivel {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mx-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mx-top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.mx-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mx-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.mx-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(20,24,34,.86);
+  border: 1px solid rgba(255,255,255,.18);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mx-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+.mx-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background: rgba(17,20,27,.84);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.55);
+}
+.mx-btn.play-main {
+  width: 72px;
+  height: 72px;
+  font-size: 24px;
+  background: linear-gradient(135deg,#f3cb7d,#d49b38);
+  color: #171106;
+  border-color: #fae2a8;
+}
+.mx-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mx-seek-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+.mx-tempo {
+  min-width: 42px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#mx-seek {
+  flex: 1;
+  accent-color: #e3b566;
+  height: 22px;
+  cursor: pointer;
+}
+.mx-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mx-bottom-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#midia:fullscreen #mp4-hud,
+#midia:-webkit-full-screen #mp4-hud {
+  position: fixed;
+  inset: 0;
+  padding: 18px 24px;
+}
+#midia.mx-locked > :not(#mp4-hud) {
+  pointer-events: none;
+}
+#midia.mx-locked #mp4-hud > :not(.mx-unlock-wrap) {
+  display: none !important;
+}
+.mx-unlock-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 8;
+}
+#mx-menu-velocidade {
+  position: absolute;
+  right: 14px;
+  bottom: 76px;
+  background: rgba(18,22,32,.96);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 7;
+}
+#mx-menu-velocidade button {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  color: #fff;
+}
+#mx-menu-velocidade button.on {
+  background: #e3b566;
+  color: #171106;
+}
+
 </style>
 </head>
 <body>
@@ -590,6 +751,7 @@ function abrir(f){
   m.setAttribute("controlsList","nodownload nofullscreen");
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
  }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
+ $("#midia").dataset.titulo = f.nome || "";
  $("#midia").replaceChildren(m);
  if(hudRef) $("#midia").append(hudRef);
  const abas=el("div",{className:"bts"});
@@ -817,37 +979,139 @@ const alternarTela=async()=>{
 const hud=document.createElement("div");
 hud.id="mp4-hud";
 hud.innerHTML=`
- <button type="button" class="hud-sair" data-hud="sair">✕ Fechar</button>
- <button type="button" class="hud-tela" data-hud="tela">⤢ Tela</button>
- <button type="button" data-hud="volt" aria-label="Voltar 10 segundos">-10s</button>
- <button type="button" class="play-main" data-hud="play" aria-label="Pausar ou reproduzir">❚❚</button>
- <button type="button" data-hud="avan" aria-label="Avançar 10 segundos">+10s</button>
+ <div class="mx-top">
+  <div class="mx-top-left">
+   <button type="button" class="mx-chip" data-hud="sair">✕</button>
+   <span class="mx-titulo" id="mx-titulo"></span>
+  </div>
+  <div class="mx-top-right">
+   <button type="button" class="mx-chip" data-hud="lock" aria-label="Bloquear toque">🔓</button>
+   <button type="button" class="mx-chip" data-hud="mute" aria-label="Som">🔊</button>
+   <button type="button" class="mx-chip" data-hud="tela">⤢</button>
+  </div>
+ </div>
+ <div class="mx-center">
+  <button type="button" class="mx-btn" data-hud="volt" aria-label="Voltar 10 segundos">-10s</button>
+  <button type="button" class="mx-btn play-main" data-hud="play" aria-label="Pausar ou reproduzir">❚❚</button>
+  <button type="button" class="mx-btn" data-hud="avan" aria-label="Avançar 10 segundos">+10s</button>
+ </div>
+ <div class="mx-bottom">
+  <div class="mx-seek-row">
+   <span class="mx-tempo" id="mx-atual">00:00</span>
+   <input type="range" id="mx-seek" min="0" max="1000" value="0" step="1" aria-label="Progresso do vídeo">
+   <span class="mx-tempo" id="mx-duracao">00:00</span>
+  </div>
+  <div class="mx-bottom-row">
+   <div class="mx-bottom-group">
+    <button type="button" class="mx-chip" data-hud="fit">Ajuste</button>
+    <button type="button" class="mx-chip" data-hud="speed">1x</button>
+   </div>
+   <div class="mx-bottom-group">
+    <button type="button" class="mx-chip" data-hud="pip">PiP</button>
+   </div>
+  </div>
+ </div>
+ <div id="mx-menu-velocidade" hidden>
+  <button type="button" data-speed="0.75">0.75x</button>
+  <button type="button" data-speed="1" class="on">1x</button>
+  <button type="button" data-speed="1.25">1.25x</button>
+  <button type="button" data-speed="1.5">1.5x</button>
+  <button type="button" data-speed="2">2x</button>
+ </div>
+ <div class="mx-unlock-wrap" hidden>
+  <button type="button" class="mx-chip" data-hud="unlock">🔒 Desbloquear</button>
+ </div>
 `;
 caixa.append(hud);
-let timerHud;
-const syncPlay=()=>{
+let timerHud, bloqueado=false, modoAjuste=0;
+const modosAjuste=[
+ {label:"Ajuste",fit:"contain"},
+ {label:"Zoom",fit:"cover"},
+ {label:"Esticar",fit:"fill"}
+];
+const fmtTempo=seg=>{
+ if(!Number.isFinite(seg)||seg<0)return"00:00";
+ const s=Math.floor(seg),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;
+ const p=n=>String(n).padStart(2,"0");
+ return h>0?`${h}:${p(m)}:${p(r)}`:`${p(m)}:${p(r)}`;
+};
+const syncHud=()=>{
  const v=getVideo();
- const btn=hud.querySelector('[data-hud="play"]');
- if(!v||!btn)return;
- btn.textContent=v.paused?"▶":"❚❚";
+ const playBtn=hud.querySelector('[data-hud="play"]');
+ const muteBtn=hud.querySelector('[data-hud="mute"]');
+ const titleEl=hud.querySelector("#mx-titulo");
+ const seekEl=hud.querySelector("#mx-seek");
+ const curEl=hud.querySelector("#mx-atual");
+ const durEl=hud.querySelector("#mx-duracao");
+ if(titleEl) titleEl.textContent=caixa.dataset.titulo||"";
+ if(!v)return;
+ if(playBtn) playBtn.textContent=v.paused?"▶":"❚❚";
+ if(muteBtn) muteBtn.textContent=v.muted||v.volume===0?"🔇":"🔊";
+ if(seekEl && !seekEl.matches(":active")){
+  const ratio=v.duration?Math.min(1000,Math.max(0,Math.round((v.currentTime/v.duration)*1000))):0;
+  seekEl.value=String(ratio);
+ }
+ if(curEl) curEl.textContent=fmtTempo(v.currentTime);
+ if(durEl) durEl.textContent=fmtTempo(v.duration);
 };
 const mostrarHud=(fixo=false)=>{
  const v=getVideo();
  if(!v){hud.classList.remove("visivel");return;}
- syncPlay();
+ syncHud();
  hud.classList.add("visivel");
  clearTimeout(timerHud);
- if(!fixo) timerHud=setTimeout(()=>hud.classList.remove("visivel"),3200);
+ if(!fixo && !bloqueado) timerHud=setTimeout(()=>hud.classList.remove("visivel"),3600);
 };
 const esconderHud=()=>{
  clearTimeout(timerHud);
+ const menu=hud.querySelector("#mx-menu-velocidade");
+ if(menu) menu.hidden=true;
  hud.classList.remove("visivel");
 };
+const setBloqueio=estado=>{
+ bloqueado=estado;
+ caixa.classList.toggle("mx-locked",bloqueado);
+ const unlockWrap=hud.querySelector(".mx-unlock-wrap");
+ if(unlockWrap) unlockWrap.hidden=!bloqueado;
+ if(bloqueado){
+  const menu=hud.querySelector("#mx-menu-velocidade");
+  if(menu) menu.hidden=true;
+  hud.classList.add("visivel");
+  clearTimeout(timerHud);
+  dica("🔒 Toque bloqueado");
+ }else{
+  dica("🔓 Toque desbloqueado");
+  mostrarHud(false);
+ }
+};
+const seekInput=hud.querySelector("#mx-seek");
+seekInput.addEventListener("input",()=>{
+ const v=getVideo();
+ if(!v||!v.duration)return;
+ v.currentTime=(Number(seekInput.value)/1000)*v.duration;
+ syncHud();
+ mostrarHud(true);
+});
 hud.addEventListener("click",e=>{
  e.stopPropagation();
- const act=e.target.closest("button")?.dataset.hud;
+ const speedOpt=e.target.closest("[data-speed]");
  const v=getVideo();
+ if(speedOpt && v){
+  const rate=Number(speedOpt.dataset.speed)||1;
+  v.playbackRate=rate;
+  hud.querySelectorAll("[data-speed]").forEach(b=>b.classList.toggle("on",b===speedOpt));
+  const spBtn=hud.querySelector('[data-hud="speed"]');
+  if(spBtn) spBtn.textContent=rate+"x";
+  hud.querySelector("#mx-menu-velocidade").hidden=true;
+  dica("Velocidade "+rate+"x");
+  mostrarHud(false);
+  return;
+ }
+ const act=e.target.closest("button")?.dataset.hud;
  if(!act)return;
+ if(act==="lock"){setBloqueio(true);return;}
+ if(act==="unlock"){setBloqueio(false);return;}
+ if(bloqueado)return;
  if(act==="sair"){
   if(document.fullscreenElement||document.webkitFullscreenElement){
    (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch?.(()=>{});
@@ -861,24 +1125,60 @@ hud.addEventListener("click",e=>{
  if(act==="play"){
   if(v.paused){v.play().catch(()=>{});mostrarHud(false);}
   else{v.pause();mostrarHud(true);}
-  syncPlay();
+  syncHud();
  }else if(act==="volt"){
   v.currentTime=Math.max(0,v.currentTime-10);
   dica("⏪ -10 s");
+  syncHud();
   mostrarHud(false);
  }else if(act==="avan"){
   v.currentTime=Math.min(v.duration||v.currentTime+10,v.currentTime+10);
   dica("+10 s ⏩");
+  syncHud();
   mostrarHud(false);
+ }else if(act==="mute"){
+  v.muted=!v.muted;
+  if(!v.muted && v.volume===0) v.volume=0.8;
+  dica(v.muted?"Sem som":"Som ligado");
+  syncHud();
+  mostrarHud(false);
+ }else if(act==="fit"){
+  modoAjuste=(modoAjuste+1)%modosAjuste.length;
+  const m=modosAjuste[modoAjuste];
+  v.style.objectFit=m.fit;
+  const fitBtn=hud.querySelector('[data-hud="fit"]');
+  if(fitBtn) fitBtn.textContent=m.label;
+  dica("Modo: "+m.label);
+  mostrarHud(false);
+ }else if(act==="speed"){
+  const menu=hud.querySelector("#mx-menu-velocidade");
+  menu.hidden=!menu.hidden;
+  mostrarHud(true);
+ }else if(act==="pip"){
+  if(document.pictureInPictureEnabled && v.requestPictureInPicture){
+   v.requestPictureInPicture().catch(()=>dica("PiP indisponível neste aparelho"));
+  }else{
+   dica("PiP indisponível neste navegador");
+  }
  }
 });
 const obs=new MutationObserver(()=>{
  const v=getVideo();
+ setBloqueio(false);
+ modoAjuste=0;
  if(v){
   v.controls=false;
   v.playsInline=true;
-  v.addEventListener("play",syncPlay);
+  v.style.objectFit="contain";
+  const fitBtn=hud.querySelector('[data-hud="fit"]');
+  if(fitBtn) fitBtn.textContent="Ajuste";
+  const spBtn=hud.querySelector('[data-hud="speed"]');
+  if(spBtn) spBtn.textContent="1x";
+  v.addEventListener("play",syncHud);
   v.addEventListener("pause",()=>mostrarHud(true));
+  v.addEventListener("timeupdate",syncHud);
+  v.addEventListener("loadedmetadata",syncHud);
+  v.addEventListener("volumechange",syncHud);
   mostrarHud(false);
  }else{
   esconderHud();
@@ -889,6 +1189,12 @@ caixa.addEventListener("click",e=>{
  if(e.target.closest("#mp4-hud"))return;
  const v=getVideo();
  if(!v)return;
+ if(bloqueado){
+  const unlockWrap=hud.querySelector(".mx-unlock-wrap");
+  if(unlockWrap) unlockWrap.hidden=false;
+  hud.classList.add("visivel");
+  return;
+ }
  if(hud.classList.contains("visivel"))esconderHud();
  else mostrarHud(v.paused);
 });
