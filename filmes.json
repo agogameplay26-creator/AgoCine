@@ -1,0 +1,39 @@
+[
+ {
+  "id": "trecho-do-filme-a-verdadeira-fe-720-p-hd",
+  "nome": "A Verdadeira Fé",
+  "cat": "Destaques",
+  "tipo": "Filmes",
+  "gen": [
+   "Drama"
+  ],
+  "info": "Trecho, 2 min",
+  "desc": "Trecho do filme A Verdadeira Fé.",
+  "video": "https://archive.org/download/trecho-do-filme-a-verdadeira-fe-720-p-hd/trecho%20do%20filme%20A%20verdadeira%20F%C3%A9___%28720P_HD%29.ia.mp4",
+  "capa": "https://archive.org/download/trecho-do-filme-a-verdadeira-fe-720-p-hd/trecho-do-filme-a-verdadeira-fe-720-p-hd.thumbs/trecho%20do%20filme%20A%20verdadeira%20F%C3%A9___%28720P_HD%29_000030.jpg"
+ },
+ {
+  "id": "BigBuckBunny_124",
+  "nome": "Big Buck Bunny",
+  "cat": "Animações livres",
+  "tipo": "Filmes",
+  "gen": [
+   "Comédia",
+   "Animação"
+  ],
+  "info": "2008, 10 min",
+  "desc": "Um coelho gigante enfrenta três valentões. © Blender Foundation, CC BY 3.0."
+ },
+ {
+  "id": "Sintel",
+  "nome": "Sintel",
+  "cat": "Animações livres",
+  "tipo": "Filmes",
+  "gen": [
+   "Aventura",
+   "Animação"
+  ],
+  "info": "2010, 15 min",
+  "desc": "Uma jovem procura seu amigo dragão. © Blender Foundation, CC BY 3.0."
+ }
+]
