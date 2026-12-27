@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -310,6 +310,42 @@ body.nomural #patro-faixa{display:none!important}
   font-size: 13px;
 }
 
+/* MARCA AGOCINE PERSONALIZADA (OURO VIP) */
+.logo-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 0.07em;
+  color: #f5f6f8 !important;
+  text-shadow: 0 2px 14px rgba(227, 181, 102, 0.25);
+}
+.logo-marca .ico {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #f3cb7d, #d49b38);
+  color: #14110a;
+  font-size: 11px;
+  font-family: system-ui, sans-serif;
+  font-weight: 900;
+  box-shadow: 0 4px 12px rgba(227, 181, 102, 0.35);
+}
+.logo-marca b {
+  font-weight: 400;
+  background: linear-gradient(135deg, #fae2a8, #d49b38);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#login .logo-marca .ico {
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+}
+
 /* CONTROLES CENTRAIS NO PLAYER */
 #midia {
   position: relative;
@@ -376,6 +412,76 @@ body.nomural #patro-faixa{display:none!important}
 }
 #midia:fullscreen #player-hud,
 #midia:-webkit-full-screen #player-hud {
+  position: fixed;
+  inset: 0;
+}
+
+/* HUD CENTRAL PARA MP4 (BUNNY) */
+#midia {
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#mp4-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(circle, rgba(11,12,16,.52) 0%, rgba(11,12,16,.18) 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+#mp4-hud.visivel {
+  opacity: 1;
+  pointer-events: auto;
+}
+#mp4-hud button {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: rgba(17,20,27,.86);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.55);
+}
+#mp4-hud button.play-main {
+  width: 72px;
+  height: 72px;
+  font-size: 24px;
+  background: linear-gradient(135deg,#f3cb7d,#d49b38);
+  color: #171106;
+  border-color: #fae2a8;
+}
+#mp4-hud button.hud-sair {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+#mp4-hud button.hud-tela {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: auto;
+  height: auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+#midia:fullscreen #mp4-hud,
+#midia:-webkit-full-screen #mp4-hud {
   position: fixed;
   inset: 0;
 }
@@ -464,18 +570,31 @@ function card(f){
  filhos.push(f.nome,el("small",{textContent:f.info}));
  return el("button",{className:"card",onclick:()=>abrir(f)},...filhos);
 }
+function resolverBunnyMp4(f){
+ const direto = f.video || f.mp4 || f.bunny || "";
+ if(direto) return direto;
+ const url = typeof f.url==="string" ? f.url.trim() : "";
+ if(url.includes(".mp4")) return url;
+ if(f.pullZone && f.videoId){
+  const res = f.resolucao || "720p";
+  return `https://${f.pullZone}.b-cdn.net/${f.videoId}/play_${res}.mp4`;
+ }
+ return "";
+}
 function abrir(f){
  let m;
- const hudRef = document.getElementById("player-hud");
- if(f.video){
-  m=el("video",{src:f.video,poster:f.capa,controls:false,playsInline:true,autoplay:true});
+ const hudRef=document.getElementById("mp4-hud");
+ const srcMp4 = resolverBunnyMp4(f);
+ if(srcMp4){
+  m=el("video",{src:srcMp4,poster:f.capa,controls:false,playsInline:true,autoplay:true});
+  m.setAttribute("controlsList","nodownload nofullscreen");
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
  }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
  $("#midia").replaceChildren(m);
  if(hudRef) $("#midia").append(hudRef);
  const abas=el("div",{className:"bts"});
  if(f.trecho){
-  const trocar=(novo,b)=>{const hudRef=document.getElementById("player-hud");$("#midia").replaceChildren(novo,...(hudRef?[hudRef]:[]));[...abas.children].forEach(x=>x.classList.toggle("p",x===b))};
+  const trocar=(novo,b)=>{$("#midia").replaceChildren(novo);[...abas.children].forEach(x=>x.classList.toggle("p",x===b))};
   const um=el("button",{className:"bt p",textContent:"Filme",onclick:()=>trocar(m,um)});
   const dois=el("button",{className:"bt",textContent:"Trecho",onclick:()=>{m.pause?.();trocar(f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:"Trecho"}),dois)}});
   abas.append(um,dois);
@@ -493,7 +612,7 @@ function abrir(f){
  $("#tela").hidden=false;
  history.pushState({p:1},"");
 }
-function fechar(){$("#tela").hidden=true;const hudRef=document.getElementById("player-hud");$("#midia").replaceChildren(...(hudRef?[hudRef]:[]))}
+function fechar(){$("#tela").hidden=true;const hudRef=document.getElementById("mp4-hud");$("#midia").replaceChildren(...(hudRef?[hudRef]:[]))}
 $("#voltar").onclick=()=>history.back();
 onpopstate=fechar;
 let tipo="Tudo",gen="Todos";
@@ -680,39 +799,6 @@ const caixa=document.getElementById("midia");
 let inicio=null,ultimo=0,brilho=1,some,timerHud;
 const dica=t=>{let d=document.getElementById("dica");if(!d){d=document.createElement("div");d.id="dica";d.style.zIndex="6";caixa.append(d)}d.textContent=t;clearTimeout(some);some=setTimeout(()=>d.remove(),900)};
 
-const hud=document.createElement("div");
-hud.id="player-hud";
-hud.innerHTML=`
- <button type="button" class="hud-sair" data-hud="sair">✕ Fechar</button>
- <button type="button" class="hud-tela" data-hud="tela">⤢ Tela</button>
- <button type="button" data-hud="volt" aria-label="Voltar 10 segundos">-10s</button>
- <button type="button" class="play-main" data-hud="play" aria-label="Pausar ou reproduzir">❚❚</button>
- <button type="button" data-hud="avan" aria-label="Avançar 10 segundos">+10s</button>
-`;
-caixa.append(hud);
-
-const getVideo=()=>caixa.querySelector("video");
-const syncPlay=()=>{
- const v=getVideo();
- const btn=hud.querySelector('[data-hud="play"]');
- if(!v||!btn)return;
- btn.textContent=v.paused?"▶":"❚❚";
-};
-const mostrarHud=(fixo=false)=>{
- const v=getVideo();
- if(!v)return;
- syncPlay();
- hud.classList.add("visivel");
- clearTimeout(timerHud);
- if(!fixo){
-  timerHud=setTimeout(()=>hud.classList.remove("visivel"),3200);
- }
-};
-const esconderHud=()=>{
- clearTimeout(timerHud);
- hud.classList.remove("visivel");
-};
-
 const alternarTela=async()=>{
  try{
   if(document.fullscreenElement || document.webkitFullscreenElement){
@@ -728,20 +814,44 @@ const alternarTela=async()=>{
   dica("Use o botão de tela cheia do player");
  }
 };
-
-document.getElementById("girar").onclick=alternarTela;
-document.addEventListener("fullscreenchange",()=>{
- if(!document.fullscreenElement)try{screen.orientation.unlock()}catch(e){}
- mostrarHud();
-});
-
+const hud=document.createElement("div");
+hud.id="mp4-hud";
+hud.innerHTML=`
+ <button type="button" class="hud-sair" data-hud="sair">✕ Fechar</button>
+ <button type="button" class="hud-tela" data-hud="tela">⤢ Tela</button>
+ <button type="button" data-hud="volt" aria-label="Voltar 10 segundos">-10s</button>
+ <button type="button" class="play-main" data-hud="play" aria-label="Pausar ou reproduzir">❚❚</button>
+ <button type="button" data-hud="avan" aria-label="Avançar 10 segundos">+10s</button>
+`;
+caixa.append(hud);
+let timerHud;
+const syncPlay=()=>{
+ const v=getVideo();
+ const btn=hud.querySelector('[data-hud="play"]');
+ if(!v||!btn)return;
+ btn.textContent=v.paused?"▶":"❚❚";
+};
+const mostrarHud=(fixo=false)=>{
+ const v=getVideo();
+ if(!v){hud.classList.remove("visivel");return;}
+ syncPlay();
+ hud.classList.add("visivel");
+ clearTimeout(timerHud);
+ if(!fixo) timerHud=setTimeout(()=>hud.classList.remove("visivel"),3200);
+};
+const esconderHud=()=>{
+ clearTimeout(timerHud);
+ hud.classList.remove("visivel");
+};
 hud.addEventListener("click",e=>{
  e.stopPropagation();
  const act=e.target.closest("button")?.dataset.hud;
  const v=getVideo();
  if(!act)return;
  if(act==="sair"){
-  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+   (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch?.(()=>{});
+  }
   esconderHud();
   history.back();
   return;
@@ -762,29 +872,31 @@ hud.addEventListener("click",e=>{
   mostrarHud(false);
  }
 });
-
 const obs=new MutationObserver(()=>{
  const v=getVideo();
- const ifr=caixa.querySelector("iframe");
  if(v){
   v.controls=false;
   v.playsInline=true;
   v.addEventListener("play",syncPlay);
   v.addEventListener("pause",()=>mostrarHud(true));
   mostrarHud(false);
- }else if(ifr){
-  // Keep exit/fullscreen HUD accessible on iframe too, without blocking center play
-  hud.querySelectorAll('[data-hud="volt"],[data-hud="play"],[data-hud="avan"]').forEach(el=>el.style.display="none");
-  hud.classList.add("visivel");
  }else{
   esconderHud();
  }
- if(v){
-  hud.querySelectorAll('[data-hud="volt"],[data-hud="play"],[data-hud="avan"]').forEach(el=>el.style.display="");
- }
 });
 obs.observe(caixa,{childList:true});
-
+caixa.addEventListener("click",e=>{
+ if(e.target.closest("#mp4-hud"))return;
+ const v=getVideo();
+ if(!v)return;
+ if(hud.classList.contains("visivel"))esconderHud();
+ else mostrarHud(v.paused);
+});
+document.getElementById("girar").onclick=alternarTela;
+document.addEventListener("fullscreenchange",()=>{
+ if(!document.fullscreenElement)try{screen.orientation.unlock()}catch(e){}
+});
+const getVideo=()=>caixa.querySelector("video");
 caixa.addEventListener("pointerdown",e=>{
  if(e.target.closest("#player-hud"))return;
  const v=getVideo();if(!v)return;
@@ -801,7 +913,6 @@ caixa.addEventListener("pointermove",e=>{
  else{brilho=Math.min(1.5,Math.max(.3,inicio.bri+d));v.style.filter="brightness("+brilho+")";dica("Brilho "+Math.round(brilho*100)+"%")}
 });
 caixa.addEventListener("pointerup",e=>{
- if(e.target.closest("#player-hud"))return;
  if(!inicio)return;const i=inicio;inicio=null;
  if(i.mexeu)return;
  const agora=Date.now();
@@ -809,12 +920,9 @@ caixa.addEventListener("pointerup",e=>{
  if(v && agora-ultimo<300){
   v.currentTime+=i.dir?10:-10;
   dica(i.dir?"+10 s ⏩":"⏪ -10 s");
-  mostrarHud(false);
   ultimo=0;
  }else{
   ultimo=agora;
-  if(hud.classList.contains("visivel"))esconderHud();
-  else mostrarHud(v?.paused);
  }
 });
 caixa.addEventListener("pointercancel",()=>inicio=null);
