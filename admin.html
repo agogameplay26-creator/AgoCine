@@ -55,7 +55,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyCdQVb7Yk59PPx1k38OOsHXvt_mJIpFHf4",authDomain:"agocine.firebaseapp.com",projectId:"agocine",storageBucket:"agocine.firebasestorage.app",messagingSenderId:"904504528393",appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"};
-const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const app=initializeApp(cfg,"painel"),auth=getAuth(app),db=getFirestore(app);
 const segundo=getAuth(initializeApp(cfg,"criar"));
 const $=s=>document.querySelector(s);
 const aviso=t=>$("#aviso").textContent=t;
@@ -96,7 +96,7 @@ $("#criar").onclick=async()=>{
  if(!email||senha.length<6||!v)return aviso("Preencha e-mail, senha com 6 ou mais e a data.");
  try{
   const c=await createUserWithEmailAndPassword(segundo,email,senha);
-  await setDoc(doc(db,"acessos",c.user.uid),{email,validade:v});
+  try{await setDoc(doc(db,"acessos",c.user.uid),{email,validade:v})}catch(e){await c.user.delete();throw e}
   await signOut(segundo);await listar();aviso("Acesso liberado.");
  }catch(e){e.code==="auth/email-already-in-use"?aviso("Esse e-mail já tem conta. Use o botão Usar nova data na lista."):falha(e)}
 };
