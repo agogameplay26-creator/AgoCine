@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171c2b">
-<title>AgoCine v12</title>
+<title>AgoCine v15</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--r:#ff3347;--f:#0a0a0f;--c:#181820;--t:#a9a9b6}
@@ -786,34 +786,60 @@ function extrairBunnyId(str){
  const m2 = str.match(/b-cdn\.net\/([0-9a-fA-F-]{8,})/);
  return m2 ? {lib:"", vid:m2[1]} : null;
 }
+const BUNNY_PULL_ZONE_PADRAO = "vz-0fe85490-83f";
 function resolverBunnyMp4(f){
  const direto = (f.video || f.mp4 || f.bunny || "").trim();
- if(direto && !direto.includes("mediadelivery.net/embed") && !direto.includes("iframe.mediadelivery.net")) return direto;
  const url = typeof f.url==="string" ? f.url.trim() : "";
- if(url.includes(".mp4")) return url;
  const embedStr = direto || url || (typeof f.embed==="string" ? f.embed : "");
- const parsed = extrairBunnyId(embedStr);
- const pz = (f.pullZone || f.pullzone || "").trim();
- const vid = (f.videoId || parsed?.vid || "").trim();
  const res = f.resolucao || "720p";
+ const limparBunny = s => {
+  const mPlay = s.match(/^(https?:\/\/[^/?#]+\.b-cdn\.net\/[^/?#]+)(?:\/playlist\.m3u8)?(?:[?#].*)?$/i);
+  if(mPlay && !mPlay[1].endsWith(".mp4")) return `${mPlay[1]}/play_${res}.mp4`;
+  return s;
+ };
+ if(direto && !direto.includes("mediadelivery.net/embed") && !direto.includes("iframe.mediadelivery.net")){
+  return direto.includes("b-cdn.net") ? limparBunny(direto) : direto;
+ }
+ if(url.includes(".mp4")) return url;
+ if(url.includes("b-cdn.net")) return limparBunny(url);
+ const parsed = extrairBunnyId(embedStr);
+ const pz = (f.pullZone || f.pullzone || BUNNY_PULL_ZONE_PADRAO).trim();
+ const vid = (f.videoId || parsed?.vid || "").trim();
  if(pz && vid){
   return `https://${pz}.b-cdn.net/${vid}/play_${res}.mp4`;
  }
- if(vid && (embedStr.includes("mediadelivery.net") || embedStr.includes("b-cdn.net"))){
-  return `https://vz-${vid}.b-cdn.net/${vid}/play_${res}.mp4`;
- }
  return "";
+}
+function resolverBunnyHls(f){
+ const direto = (f.video || f.hls || f.m3u8 || "").trim();
+ const url = typeof f.url==="string" ? f.url.trim() : "";
+ const cand = direto || url || (typeof f.embed==="string" ? f.embed : "");
+ if(cand.includes(".m3u8")) return cand;
+ if(cand.includes("b-cdn.net")){
+  const m = cand.match(/^(https?:\/\/[^/?#]+\.b-cdn\.net\/[^/?#]+)/i);
+  if(m) return `${m[1]}/playlist.m3u8`;
+ }
+ const parsed = extrairBunnyId(cand);
+ const pz = (f.pullZone || f.pullzone || BUNNY_PULL_ZONE_PADRAO).trim();
+ const vid = (f.videoId || parsed?.vid || "").trim();
+ return (pz && vid) ? `https://${pz}.b-cdn.net/${vid}/playlist.m3u8` : "";
 }
 function abrir(f){
  let m;
  const hudRef=document.getElementById("mp4-hud");
  const srcMp4 = resolverBunnyMp4(f);
+ const srcHls = resolverBunnyHls(f);
  if(srcMp4){
   m=el("video",{src:srcMp4,poster:normalizarCapa(f.capa),controls:false,playsInline:true,autoplay:true});
   m.setAttribute("controlsList","nodownload nofullscreen");
   m.onerror=()=>{
    if(m.dataset.fallbackTentado) return;
    m.dataset.fallbackTentado = "1";
+   if(srcHls && m.canPlayType && m.canPlayType("application/vnd.apple.mpegurl")){
+    m.src = srcHls;
+    m.play?.().catch(()=>{});
+    return;
+   }
    let emb = f.embed || (A+"embed/"+f.id);
    if(emb.includes("mediadelivery.net")){
     emb += (emb.includes("?")?"&":"?") + "autoplay=true&preload=true";
