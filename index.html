@@ -309,6 +309,76 @@ body.nomural #patro-faixa{display:none!important}
   height: 30px;
   font-size: 13px;
 }
+
+/* CONTROLES CENTRAIS NO PLAYER */
+#midia {
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#player-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(circle, rgba(11,12,16,.55) 0%, rgba(11,12,16,.22) 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+#player-hud.visivel {
+  opacity: 1;
+  pointer-events: auto;
+}
+#player-hud button {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: rgba(17,20,27,.86);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+#player-hud button.play-main {
+  width: 72px;
+  height: 72px;
+  font-size: 24px;
+  background: linear-gradient(135deg,#f3cb7d,#d49b38);
+  color: #171106;
+  border-color: #fae2a8;
+}
+#player-hud button.hud-sair {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+#player-hud button.hud-tela {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: auto;
+  height: auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+#midia:fullscreen #player-hud,
+#midia:-webkit-full-screen #player-hud {
+  position: fixed;
+  inset: 0;
+}
 </style>
 </head>
 <body>
@@ -371,12 +441,28 @@ function botaoLista(f){
   e.target.textContent=txtLista(f);desenhar()}});
 }
 const episodios=f=>filmes.filter(x=>x.tipo==="Séries"&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
+function notaFormatada(f){
+ const raw = f.nota ?? f.avaliacao ?? f.rating ?? f.score;
+ if(raw===undefined||raw===null||raw==="") return "";
+ const num = Number(String(raw).replace(",","."));
+ if(!Number.isFinite(num)) return String(raw);
+ const clamped = Math.max(0, Math.min(10, num));
+ return (Number.isInteger(clamped)?clamped.toFixed(0):clamped.toFixed(1))+"/10";
+}
 function card(f){
  const badge = el("span",{
   textContent: f.tipo==="Séries"?"SÉRIE":"FILME",
   style:"position:absolute;top:8px;left:8px;background:rgba(11,12,16,.82);border:1px solid rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.05em;pointer-events:none"
  });
- return el("button",{className:"card",onclick:()=>abrir(f)},el("img",{src:f.capa,alt:"",loading:"lazy"}),badge,f.nome,el("small",{textContent:f.info}));
+ const notaTxt = notaFormatada(f);
+ const notaBadge = notaTxt ? el("span",{
+  textContent:"★ "+notaTxt,
+  style:"position:absolute;top:8px;right:8px;background:rgba(11,12,16,.86);border:1px solid rgba(227,181,102,.45);color:#fae2a8;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.03em;pointer-events:none"
+ }) : "";
+ const filhos = [el("img",{src:f.capa,alt:"",loading:"lazy"}),badge];
+ if(notaBadge) filhos.push(notaBadge);
+ filhos.push(f.nome,el("small",{textContent:f.info}));
+ return el("button",{className:"card",onclick:()=>abrir(f)},...filhos);
 }
 function abrir(f){
  let m;
@@ -392,7 +478,9 @@ function abrir(f){
   const dois=el("button",{className:"bt",textContent:"Trecho",onclick:()=>{m.pause?.();trocar(f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:"Trecho"}),dois)}});
   abas.append(um,dois);
  }
- $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f));
+ const nTxt = notaFormatada(f);
+ const metaLinha = nTxt ? "★ "+nTxt+(f.info?" • "+f.info:"") : (f.info||"");
+ $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:metaLinha}),el("p",{textContent:f.desc}),botaoLista(f));
  if(f.tipo==="Séries"){
   const lista=episodios(f);let t=0;
   for(const x of lista){
@@ -587,32 +675,135 @@ document.getElementById("copiar").onclick=e=>navigator.clipboard.writeText(docum
 <script>
 (()=>{
 const caixa=document.getElementById("midia");
-let inicio=null,ultimo=0,brilho=1,some;
-const dica=t=>{let d=document.getElementById("dica");if(!d){d=document.createElement("div");d.id="dica";caixa.append(d)}d.textContent=t;clearTimeout(some);some=setTimeout(()=>d.remove(),900)};
-document.getElementById("girar").onclick=async()=>{
- try{await caixa.requestFullscreen();await screen.orientation.lock("landscape")}catch(e){if(!document.fullscreenElement)dica("Use o botão de tela cheia do player")}
+let inicio=null,ultimo=0,brilho=1,some,timerHud;
+const dica=t=>{let d=document.getElementById("dica");if(!d){d=document.createElement("div");d.id="dica";d.style.zIndex="6";caixa.append(d)}d.textContent=t;clearTimeout(some);some=setTimeout(()=>d.remove(),900)};
+
+const hud=document.createElement("div");
+hud.id="player-hud";
+hud.innerHTML=`
+ <button type="button" class="hud-sair" data-hud="sair">✕ Fechar</button>
+ <button type="button" class="hud-tela" data-hud="tela">⤢ Tela</button>
+ <button type="button" data-hud="volt" aria-label="Voltar 10 segundos">-10s</button>
+ <button type="button" class="play-main" data-hud="play" aria-label="Pausar ou reproduzir">❚❚</button>
+ <button type="button" data-hud="avan" aria-label="Avançar 10 segundos">+10s</button>
+`;
+caixa.append(hud);
+
+const getVideo=()=>caixa.querySelector("video");
+const syncPlay=()=>{
+ const v=getVideo();
+ const btn=hud.querySelector('[data-hud="play"]');
+ if(!v||!btn)return;
+ btn.textContent=v.paused?"▶":"❚❚";
 };
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)try{screen.orientation.unlock()}catch(e){}});
+const mostrarHud=(fixo=false)=>{
+ const v=getVideo();
+ if(!v)return;
+ syncPlay();
+ hud.classList.add("visivel");
+ clearTimeout(timerHud);
+ if(!fixo){
+  timerHud=setTimeout(()=>hud.classList.remove("visivel"),3200);
+ }
+};
+const esconderHud=()=>{
+ clearTimeout(timerHud);
+ hud.classList.remove("visivel");
+};
+
+const alternarTela=async()=>{
+ try{
+  if(document.fullscreenElement){
+   await document.exitFullscreen();
+   try{screen.orientation.unlock()}catch(e){}
+  }else{
+   await caixa.requestFullscreen();
+   try{await screen.orientation.lock("landscape")}catch(e){}
+  }
+ }catch(e){
+  dica("Use o botão de tela cheia do player");
+ }
+};
+
+document.getElementById("girar").onclick=alternarTela;
+document.addEventListener("fullscreenchange",()=>{
+ if(!document.fullscreenElement)try{screen.orientation.unlock()}catch(e){}
+ mostrarHud();
+});
+
+hud.addEventListener("click",e=>{
+ e.stopPropagation();
+ const act=e.target.closest("button")?.dataset.hud;
+ const v=getVideo();
+ if(!act)return;
+ if(act==="sair"){
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  esconderHud();
+  history.back();
+  return;
+ }
+ if(act==="tela"){alternarTela();return;}
+ if(!v)return;
+ if(act==="play"){
+  if(v.paused){v.play().catch(()=>{});mostrarHud(false);}
+  else{v.pause();mostrarHud(true);}
+  syncPlay();
+ }else if(act==="volt"){
+  v.currentTime=Math.max(0,v.currentTime-10);
+  dica("⏪ -10 s");
+  mostrarHud(false);
+ }else if(act==="avan"){
+  v.currentTime=Math.min(v.duration||v.currentTime+10,v.currentTime+10);
+  dica("+10 s ⏩");
+  mostrarHud(false);
+ }
+});
+
+const obs=new MutationObserver(()=>{
+ const v=getVideo();
+ if(v){
+  v.controls=false;
+  v.playsInline=true;
+  v.addEventListener("play",syncPlay);
+  v.addEventListener("pause",()=>mostrarHud(true));
+  mostrarHud(false);
+ }else{
+  esconderHud();
+ }
+});
+obs.observe(caixa,{childList:true});
+
 caixa.addEventListener("pointerdown",e=>{
- const v=e.target;if(v.tagName!=="VIDEO")return;
- v.controlsList?.add("nofullscreen");
- const r=v.getBoundingClientRect();
- if(e.clientY>r.bottom-60)return;
+ if(e.target.closest("#player-hud"))return;
+ const v=getVideo();if(!v)return;
+ const r=caixa.getBoundingClientRect();
  inicio={x:e.clientX,y:e.clientY,dir:e.clientX>r.left+r.width/2,vol:v.volume,bri:brilho,alt:r.height,mexeu:false};
 });
 caixa.addEventListener("pointermove",e=>{
  if(!inicio||!document.fullscreenElement)return;
- const v=e.target,d=(inicio.y-e.clientY)/inicio.alt;
+ const v=getVideo();if(!v)return;
+ const d=(inicio.y-e.clientY)/inicio.alt;
  if(!inicio.mexeu&&Math.abs(inicio.y-e.clientY)<15)return;
  inicio.mexeu=true;
  if(inicio.dir){v.volume=Math.min(1,Math.max(0,inicio.vol+d));v.muted=false;dica("Volume "+Math.round(v.volume*100)+"%")}
  else{brilho=Math.min(1.5,Math.max(.3,inicio.bri+d));v.style.filter="brightness("+brilho+")";dica("Brilho "+Math.round(brilho*100)+"%")}
 });
 caixa.addEventListener("pointerup",e=>{
+ if(e.target.closest("#player-hud"))return;
  if(!inicio)return;const i=inicio;inicio=null;
  if(i.mexeu)return;
  const agora=Date.now();
- if(agora-ultimo<300){const v=e.target;v.currentTime+=i.dir?10:-10;dica(i.dir?"+10 s ⏩":"⏪ -10 s");ultimo=0}else ultimo=agora;
+ const v=getVideo();
+ if(v && agora-ultimo<300){
+  v.currentTime+=i.dir?10:-10;
+  dica(i.dir?"+10 s ⏩":"⏪ -10 s");
+  mostrarHud(false);
+  ultimo=0;
+ }else{
+  ultimo=agora;
+  if(hud.classList.contains("visivel"))esconderHud();
+  else mostrarHud(v?.paused);
+ }
 });
 caixa.addEventListener("pointercancel",()=>inicio=null);
 caixa.addEventListener("dblclick",e=>e.preventDefault(),true);
