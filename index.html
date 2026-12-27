@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c0e13">
+<meta name="theme-color" content="#141414">
 <title>AgoCine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--r:#ff3347;--f:#0a0a0f;--c:#181820;--t:#a9a9b6}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -63,18 +63,42 @@ nav button.on{color:var(--r)}
 #login input{border:1px solid #ffffff1f!important;background:#11141b!important}
 #msg{color:var(--t);font-size:14px}
 button:focus-visible,input:focus-visible{outline:2px solid var(--r);outline-offset:2px}
+
+:root{--r:#e50914;--f:#141414;--c:#1f1f1f;--t:#a3a3a3}
+body{font-family:Inter,system-ui,sans-serif}
+h1,#login h1{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;color:var(--r);letter-spacing:.06em;font-size:32px}
+header{background:linear-gradient(#000e,#141414ee);border:0;gap:10px}
+#hero{margin:0;width:100%;aspect-ratio:auto;height:68vh;max-height:none;border:0;border-radius:0;box-shadow:none;padding:20px 16px}
+#hero h2{font-size:36px}
+.tag{background:var(--r);font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px}
+.bt{border-radius:8px}
+.bt.p,#entrar{background:#fff!important;color:#000!important;border-radius:8px!important}
+#entrar{background:var(--r)!important;color:#fff!important}
+.card{flex:0 0 37%;max-width:200px}
+.card img{aspect-ratio:2/3;border-radius:12px}
+.chips button.on{background:#fff;color:#000;border-color:#fff}
+nav{background:#111}
+#login{background:linear-gradient(#000a,#141414 85%),radial-gradient(circle at 30% 20%,#5a0a10,#141414 70%)!important;align-items:center!important;padding:20px!important}
+#caixa{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;background:#000c;border:1px solid #ffffff1a;border-radius:18px;padding:28px 22px;text-align:left}
+#caixa h2{font-size:28px}#caixa input{width:100%}
+#ver{align-self:flex-end;color:var(--t);font-size:13px}
+#perfil{flex:none;width:34px;height:34px;border-radius:8px;background:var(--r);font-weight:800}
+#menu{position:absolute;right:12px;top:100%;background:#1a1a1a;border:1px solid #ffffff1a;border-radius:12px;padding:14px;display:grid;gap:8px;font-size:13px}
+#menu button{text-align:left;color:#ff6b6b;font-weight:600}
 </style>
 </head>
 <body>
 <div id="login" style="position:fixed;inset:0;z-index:9;background:#0a0a0f;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px">
-<h1>AgoCine</h1>
+<h1>AGOCINE</h1>
+<div id="caixa"><h2>Entrar</h2><p style="color:var(--t)">Acesse sua conta para assistir.</p>
 <input id="email" type="email" placeholder="E-mail" aria-label="E-mail" style="background:#181820;padding:13px;border-radius:8px">
 <input id="senha" type="password" placeholder="Senha" aria-label="Senha" style="background:#181820;padding:13px;border-radius:8px">
+<button id="ver" type="button">Mostrar senha</button>
 <button id="entrar" style="background:#ff3347;padding:13px;border-radius:8px;font-weight:700">Entrar</button>
 <p id="msg" role="status"></p>
-<button id="esqueci" type="button" style="text-decoration:underline;padding:8px">Esqueci minha senha</button>
+<button id="esqueci" type="button" style="text-decoration:underline;padding:8px">Esqueci minha senha</button></div>
 </div>
-<header><h1>AgoCine</h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"></header>
+<header><h1>AGOCINE</h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button id="sair">Sair da conta</button></div></header>
 <div class="chips" id="tipos"></div><div class="chips" id="generos"></div>
 <main><section id="hero"></section><div id="filas"></div><p id="vazio" hidden></p></main>
 <nav><button class="on" data-a="inicio">Início</button><button data-a="lista">Minha lista</button></nav>
@@ -103,7 +127,7 @@ function abrir(f){
  if(f.video){
   m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
   m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
- }else m=el("iframe",{src:A+"embed/"+f.id,allow:"fullscreen",allowFullscreen:true,title:f.nome});
+ }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"fullscreen",allowFullscreen:true,title:f.nome});
  $("#midia").replaceChildren(m);
  $("#info").replaceChildren(el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f));
  $("#tela").hidden=false;
@@ -118,7 +142,7 @@ function chips(alvo,nomes,atual,escolher){
 }
 function desenhar(){
  chips("#tipos",["Tudo","Filmes","Séries"],tipo,n=>tipo=n);
- chips("#generos",["Todos","Ação","Aventura","Comédia","Terror","Drama","Romance","Animação"],gen,n=>gen=n);
+ chips("#generos",["Todos","Em Alta","Ficção Científica","Ação","Aventura","Comédia","Terror","Drama","Romance","Animação"],gen,n=>gen=n);
  const q=$("#busca").value.trim().toLowerCase();
  const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen.includes(gen)));
  $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
@@ -135,13 +159,16 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,signOut as sairDaConta,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyCdQVb7Yk59PPx1k38OOsHXvt_mJIpFHf4",authDomain:"agocine.firebaseapp.com",projectId:"agocine",storageBucket:"agocine.firebasestorage.app",messagingSenderId:"904504528393",appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const msg=(t,erro)=>{$("#msg").textContent=t;$("#msg").style.color=erro?"#ff7b7b":""};
 auth.languageCode="pt-BR";
 const explicar=e=>({"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"E-mail ou senha incorretos.","auth/user-not-found":"E-mail ou senha incorretos.","auth/invalid-email":"Esse e-mail não está escrito corretamente.","auth/too-many-requests":"Muitas tentativas. Espere alguns minutos.","auth/network-request-failed":"Sem conexão. Confira sua internet."})[e.code]||"Não foi possível concluir. Tente de novo.";
+$("#ver").onclick=()=>{const i=$("#senha"),m=i.type==="password";i.type=m?"text":"password";$("#ver").textContent=m?"Ocultar senha":"Mostrar senha"};
+$("#perfil").onclick=()=>$("#menu").hidden=!$("#menu").hidden;
+$("#sair").onclick=()=>sairDaConta(auth).then(()=>location.reload());
 $("#entrar").onclick=()=>{
  if(auth.currentUser){msg("Entrando…");carregar(auth.currentUser);return}
  const email=$("#email").value.trim(),senha=$("#senha").value;
@@ -162,11 +189,14 @@ async function carregar(u,vez=1){
   const fim=ac.exists()?ac.data().validade.toDate():null;
   if(!fim||fim<new Date()){msg("Seu acesso venceu ou não foi liberado. Fale com o administrador.",true);await signOut(auth);return}
   const q=await getDocs(collection(db,"filmes"));
+  const dias=Math.ceil((fim-new Date())/864e5);
+  $("#perfil").textContent=u.email[0].toUpperCase();$("#conta").textContent=u.email;
+  $("#vale").textContent="Válido até "+fim.toLocaleDateString("pt-BR")+" ("+dias+(dias===1?" dia)":" dias)");
   filmes=q.docs.map(d=>d.data()).sort((a,b)=>a.ordem-b.ordem);
   filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
   const d=filmes[0];
   if(d){$("#hero").style.backgroundImage=`linear-gradient(transparent 45%,#000e),url("${d.capa}")`;
-   $("#hero").replaceChildren(el("h2",{textContent:d.nome}),el("p",{textContent:d.info}),el("div",{className:"bts"},el("button",{className:"bt p",textContent:"▶ Assistir",onclick:()=>abrir(d)})));}
+   $("#hero").replaceChildren(el("span",{className:"tag",textContent:"DESTAQUE"}),el("h2",{textContent:d.nome}),el("p",{textContent:d.info}),el("div",{className:"bts"},el("button",{className:"bt p",textContent:"▶ Assistir",onclick:()=>abrir(d)}),botaoLista(d)));}
   desenhar();msg("");$("#login").style.display="none";
   relogio=setInterval(()=>{if(fim<new Date())location.reload()},60000);
  }catch(e){

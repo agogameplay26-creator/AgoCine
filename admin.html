@@ -24,6 +24,8 @@ button{background:#e3b566;color:#171106;border-radius:999px}
 .prazos button{background:#171a22;color:#f4f1ea;border:1px solid #ffffff1f}
 li{list-style:none;background:#171a22;border:1px solid #ffffff14;border-radius:14px;padding:12px}
 li button{background:#262b39;color:#f4f1ea;padding:8px 14px;font-size:13px}
+button{background:#e50914;color:#fff}body,#aviso{background:#141414}
+.prazos button,li button{background:#262626}
 </style>
 </head>
 <body>
@@ -39,10 +41,11 @@ li button{background:#262b39;color:#f4f1ea;padding:8px 14px;font-size:13px}
 <button id="criar">Liberar acesso</button>
 <ul id="amigos"></ul>
 <h2>Filmes</h2>
-<input id="link" placeholder="Link do archive.org">
+<input id="link" type="url" placeholder="Link: archive.org, YouTube, Drive ou .mp4">
+<input id="capa" type="url" placeholder="Link da capa (opcional)">
 <input id="nome" placeholder="Nome">
 <select id="tipo"><option>Filmes</option><option>Séries</option></select>
-<select id="gen"><option>Ação</option><option>Aventura</option><option>Comédia</option><option>Terror</option><option>Drama</option><option>Romance</option><option>Animação</option></select>
+<select id="gen"><option>Em Alta</option><option>Ficção Científica</option><option>Ação</option><option>Aventura</option><option>Comédia</option><option>Terror</option><option>Drama</option><option>Romance</option><option>Animação</option></select>
 <button id="add">Adicionar filme</button>
 <button id="importar">Importar filmes.json</button>
 <ul id="itens"></ul>
@@ -97,11 +100,21 @@ $("#criar").onclick=async()=>{
   await signOut(segundo);await listar();aviso("Acesso liberado.");
  }catch(e){e.code==="auth/email-already-in-use"?aviso("Esse e-mail já tem conta. Use o botão Usar nova data na lista."):falha(e)}
 };
+function ler(u){
+ let m;
+ if(m=u.match(/archive\.org\/(?:details|embed)\/([^\/?#\s]+)/))return {id:m[1]};
+ if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/))return {id:"yt_"+m[1],embed:"https://www.youtube.com/embed/"+m[1],capa:"https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"};
+ if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return {id:"dr_"+m[1],embed:"https://drive.google.com/file/d/"+m[1]+"/preview"};
+ if(/^https:\/\/\S+\.(mp4|webm)(\?\S*)?$/i.test(u))return {id:"v_"+Date.now(),video:u};
+ return null;
+}
+const semCapa="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="#2a1013"/><path d="M80 115l55 35-55 35z" fill="#e50914"/></svg>');
 $("#add").onclick=async()=>{
- const m=$("#link").value.match(/archive\.org\/(?:details|embed)\/([^\/?#\s]+)/),nome=$("#nome").value.trim();
- if(!m||!nome)return aviso("Preencha o nome e um link archive.org/details/…");
- const tipo=$("#tipo").value,g=$("#gen").value;
- try{await setDoc(doc(db,"filmes",m[1]),{id:m[1],nome,tipo,gen:[g],cat:g,info:g,desc:"",ordem:Date.now()});await listar();aviso("Filme adicionado.")}catch(e){falha(e)}
+ const f=ler($("#link").value.trim()),nome=$("#nome").value.trim();
+ if(!nome||!f)return aviso("Preencha o nome e um link de archive.org, YouTube, Drive ou arquivo .mp4/.webm (com https).");
+ const tipo=$("#tipo").value,g=$("#gen").value,capa=$("#capa").value.trim()||f.capa||(f.embed||f.video?semCapa:"");
+ try{await setDoc(doc(db,"filmes",f.id),{...f,capa,nome,tipo,gen:[g],cat:g,info:g,desc:"",ordem:Date.now()});await listar();aviso("Filme adicionado.");
+  $("#link").value=$("#nome").value=$("#capa").value=""}catch(e){falha(e)}
 };
 $("#importar").onclick=async()=>{
  try{const j=await (await fetch("filmes.json",{cache:"no-store"})).json();
