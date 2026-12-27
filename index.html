@@ -85,6 +85,10 @@ nav{background:#111}
 #perfil{flex:none;width:34px;height:34px;border-radius:8px;background:var(--r);font-weight:800}
 #menu{position:absolute;right:12px;top:100%;background:#1a1a1a;border:1px solid #ffffff1a;border-radius:12px;padding:14px;display:grid;gap:8px;font-size:13px}
 #menu button{text-align:left;color:#ff6b6b;font-weight:600}
+.promo{display:block;text-align:center!important;background:linear-gradient(135deg,#ffd36b,#f0a020)!important;color:#1c1200!important;font-weight:800;font-size:17px;padding:14px;border-radius:12px;box-shadow:0 8px 24px #f0a02055}
+.promo small{display:block;font-weight:600;font-size:12px}
+main>.promo{width:calc(100% - 24px);margin:12px}
+#menu [data-planos]{background:#f0a020;color:#1c1200!important;border-radius:8px;padding:9px;font-weight:800;text-align:center}
 </style>
 </head>
 <body>
@@ -107,11 +111,11 @@ nav{background:#111}
 <button id="entrar" style="background:#ff3347;padding:13px;border-radius:8px;font-weight:700">Entrar</button>
 <p id="msg" role="status"></p>
 <button id="esqueci" type="button" style="text-decoration:underline;padding:8px">Esqueci minha senha</button>
-<button type="button" data-planos style="font-weight:800;padding:8px">Ver planos</button></div>
+<button type="button" data-planos class="promo">⭐ Assine ou renove<small>Planos a partir de R$ 10,00</small></button></div>
 </div>
 <header><h1>AGOCINE</h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button type="button" data-planos style="color:#fff">Planos</button><button id="sair">Sair da conta</button></div></header>
 <div class="chips" id="tipos"></div><div class="chips" id="generos"></div>
-<main><section id="hero"></section><div id="filas"></div><p id="vazio" hidden></p></main>
+<main><button type="button" data-planos id="renovar" class="promo" hidden></button><section id="hero"></section><div id="filas"></div><p id="vazio" hidden></p></main>
 <nav><button class="on" data-a="inicio">Início</button><button data-a="lista">Minha lista</button></nav>
 <div id="tela" hidden><button id="voltar">‹ Voltar</button><div id="midia"></div><div id="info"></div></div>
 <script>
@@ -210,6 +214,8 @@ async function carregar(u,vez=1){
   const dias=Math.ceil((fim-new Date())/864e5);
   $("#perfil").textContent=u.email[0].toUpperCase();$("#conta").textContent=u.email;
   $("#vale").textContent="Válido até "+fim.toLocaleDateString("pt-BR")+" ("+dias+(dias===1?" dia)":" dias)");
+  $("#renovar").hidden=false;
+  $("#renovar").textContent=dias<=7?"⚠️ Seu acesso vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"⭐ Renove ou estenda seu plano";
   filmes=q.docs.map(d=>d.data()).sort((a,b)=>a.ordem-b.ordem);
   filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
   const d=filmes[0];
