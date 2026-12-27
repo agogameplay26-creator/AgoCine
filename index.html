@@ -117,6 +117,18 @@ body>.fundo{display:none}
 .card small{display:none}
 h3{margin:18px 16px 8px}
 body.nomural main,body.nomural .chips{display:none}
+/* botões grandes */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+nav{gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+nav button{padding:8px 4px;background:#222;border:1px solid #ffffff1a;border-radius:14px;font-size:14px;font-weight:700;color:#ddd}
+nav button i{display:block;font-style:normal;font-size:22px}
+nav button.on{background:#e50914;border-color:#e50914;color:#fff;box-shadow:0 6px 18px #e5091455}
+#tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 16px 10px}
+#tipos button{padding:13px 4px;font-size:16px;font-weight:800;border-radius:12px;background:#222;color:#fff;border:1px solid #ffffff1a}
+#tipos button.on{background:#e50914;border-color:#e50914;color:#fff}
+#generos button{padding:9px 18px;font-size:14px;font-weight:600;border-radius:10px;background:#1f1f1f}
+#generos button.on{background:#fff;color:#000}
+body.nomural #tipos{display:none}
 </style>
 </head>
 <body>
@@ -159,7 +171,7 @@ body.nomural main,body.nomural .chips{display:none}
 <p id="msgMural" role="status" style="padding:8px 0"></p>
 <div id="ideias"></div>
 </section>
-<nav><button class="on" data-a="inicio">Início</button><button data-a="lista">Minha lista</button><button data-a="mural">Mural</button></nav>
+<nav><button class="on" data-a="inicio"><i>🏠</i>Início</button><button data-a="lista"><i>🔖</i>Minha lista</button><button data-a="mural"><i>💬</i>Mural</button></nav>
 <div id="tela" hidden><button id="voltar">‹ Voltar</button><div id="midia"></div><button id="girar" type="button" class="bt" style="margin:10px 16px 0">⤢ Girar / tela cheia</button><div id="info"></div></div>
 <script>
 // Para adicionar um filme, copie um bloco { } e troque os dados.
