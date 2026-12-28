@@ -651,11 +651,8 @@ async function carregar(u,vez=1){
     $("#login").hidden=true;
     chavePerfil="perfil-"+u.uid;
     mostrarPerfil(u);
-    const chaveAviso="agocine-aviso-visto-"+u.uid;
-    let avisoVisto=false;
-    try{avisoVisto=sessionStorage.getItem(chaveAviso)==="1"}catch(e){}
+    let avisoMostradoNestaAbertura=false;
     const fecharAvisoParaMenu=()=>{
-      try{sessionStorage.setItem(chaveAviso,"1")}catch(e){}
       $("#avisoInicial").hidden=true;
       $("#edperfil").hidden=true;
       $("#planos").hidden=true;
@@ -665,8 +662,10 @@ async function carregar(u,vez=1){
       document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.a==="inicio"));
       desenhar();
       scrollTo(0,0);
+      if(!perfil.nome)abrirPerfil();
     };
-    if(!avisoVisto){
+    if(!avisoMostradoNestaAbertura){
+      avisoMostradoNestaAbertura=true;
       $("#avisoInicial").hidden=false;
       $("#continuarAviso").onclick=fecharAvisoParaMenu;
       $("#fecharAvisoX").onclick=fecharAvisoParaMenu;
