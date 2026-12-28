@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080a0f">
+<meta name="monetag" content="e6bc9a755232bed2b6168ea628fde92d">
 <title>AgoCine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -596,6 +597,25 @@ const el=(tag,props={},...filhos)=>{const e=Object.assign(document.createElement
 const msg=(t,erro)=>{$("#msg").textContent=t;$("#msg").style.color=erro?"#e08a8a":""};
 auth.languageCode="pt-BR";
 
+const SMARTLINK_URL="COLE_AQUI_O_LINK_DO_SMARTLINK_1";
+const SOCIALBAR_SCRIPT_SRC="COLE_AQUI_O_SRC_DO_SOCIALBAR_1";
+const POPUNDER_SCRIPT_SRC="COLE_AQUI_O_SRC_DO_POPUNDER_1";
+const AD_INTERVAL_MS=20*60*1000;
+
+function injectAdScript(src){
+  if(!src||src.startsWith("COLE_AQUI_"))return false;
+  if(document.querySelector(`script[data-adsterra-src="${src}"]`))return true;
+  const s=document.createElement("script");
+  s.src=src;
+  s.async=true;
+  s.dataset.adsterraSrc=src;
+  document.body.appendChild(s);
+  return true;
+}
+function removeAdScripts(){
+  document.querySelectorAll("script[data-adsterra-src]").forEach(el=>el.remove());
+}
+
 const explicar=e=>({
   "auth/invalid-credential":"E-mail ou senha incorretos.",
   "auth/wrong-password":"E-mail ou senha incorretos.",
@@ -623,27 +643,55 @@ $("#esqueci").onclick=()=>{
     .catch(e=>msg(explicar(e),true));
 };
 
-let relogio,chavePerfil="",perfil={};
-async function carregar(u,vez=1){
-  clearInterval(relogio);
-  if(!u){$("#login").hidden=false;return}
-  try{
-    const ac=await getDoc(doc(db,"acessos",u.uid));
-    if(!ac.exists())await setDoc(doc(db,"acessos",u.uid),{email:u.email,validade:Timestamp.fromMillis(0),pendente:true});
-    const fim=ac.exists()?ac.data().validade?.toDate():null;
-    if(!fim||fim<new Date()){
-      msg("Sua conta ainda não tem acesso ou venceu. Escolha um plano e envie o comprovante com o seu e-mail.",true);
-      $("#planos").hidden=false;
-      await signOut(auth);
+let relogio,adTimer,chavePerfil="",perfil={};
+function toDateSafe(v){
+  if(!v)return null;
+  if(typeof v.toDate==="function")return v.toDate();
+  const d=new Date(v);
+  return Number.isNaN(d.getTime())?null:d;
+}
+function iniciarCicloAnuncios(isVip){
+  clearInterval(adTimer);
+  if(isVip){removeAdScripts();return}
+  injectAdScript(SOCIALBAR_SCRIPT_SRC);
+  adTimer=setInterval(()=>{
+    const popOk=injectAdScript(POPUNDER_SCRIPT_SRC);
+    if(popOk)return;
+    if(SMARTLINK_URL&&!SMARTLINK_URL.startsWith("COLE_AQUI_")){
+      window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
       return;
     }
+    $("#avisoInicial").hidden=false;
+  },AD_INTERVAL_MS);
+}
+
+async function carregar(u,vez=1){
+  clearInterval(relogio);
+  if(!u){removeAdScripts();$("#login").hidden=false;return}
+  try{
+    const ac=await getDoc(doc(db,"acessos",u.uid));
+    if(!ac.exists())await setDoc(doc(db,"acessos",u.uid),{email:u.email,validade:Timestamp.fromMillis(0),pendente:true},{merge:true});
+    const dados=ac.exists()?ac.data():{};
+    const fim=toDateSafe(dados.validade);
+    const vipAte=toDateSafe(dados.vipAte);
+    const agora=new Date();
+    const vipAtivo=(vipAte&&vipAte>agora)||(fim&&fim>agora);
+
     const q=await getDocs(collection(db,"filmes"));
-    const dias=Math.ceil((fim-new Date())/864e5);
     $("#perfil").textContent=u.email[0].toUpperCase();
     $("#conta").textContent=u.email;
-    $("#vale").textContent="Válido até "+fim.toLocaleDateString("pt-BR")+" ("+dias+(dias===1?" dia)":" dias)");
-    $("#renovar").hidden=dias>7;
-    $("#renovar").textContent=dias<=7?"Seu acesso vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"Renove ou estenda seu plano";
+    if(vipAtivo){
+      const refData=vipAte&&vipAte>agora?vipAte:fim;
+      const dias=Math.max(1,Math.ceil((refData-agora)/864e5));
+      $("#vale").textContent="VIP ativo até "+refData.toLocaleDateString("pt-BR")+" ("+dias+(dias===1?" dia)":" dias)");
+      $("#renovar").hidden=dias>7;
+      $("#renovar").textContent=dias<=7?"Seu VIP vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"Renove ou estenda seu plano";
+    }else{
+      $("#vale").textContent="Acesso gratuito (anúncios a cada 20 min)";
+      $("#renovar").hidden=false;
+      $("#renovar").textContent="Assine o VIP para remover anúncios";
+    }
+
     window.filmes=filmes=q.docs.map(d=>d.data()).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
     filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
     montarCarrossel();
@@ -652,7 +700,8 @@ async function carregar(u,vez=1){
     $("#login").hidden=true;
     chavePerfil="perfil-"+u.uid;
     mostrarPerfil(u);
-    let avisoMostradoNestaAbertura=false;
+    iniciarCicloAnuncios(vipAtivo);
+
     const fecharAvisoParaMenu=()=>{
       $("#avisoInicial").hidden=true;
       $("#edperfil").hidden=true;
@@ -665,15 +714,14 @@ async function carregar(u,vez=1){
       scrollTo(0,0);
       if(!perfil.nome)abrirPerfil();
     };
-    if(!avisoMostradoNestaAbertura){
-      avisoMostradoNestaAbertura=true;
-      $("#avisoInicial").hidden=false;
-      $("#continuarAviso").onclick=fecharAvisoParaMenu;
-      $("#fecharAvisoX").onclick=fecharAvisoParaMenu;
-    }else if(!perfil.nome){
-      abrirPerfil();
-    }
-    relogio=setInterval(()=>{if(fim<new Date())location.reload()},60000);
+    $("#avisoInicial").hidden=false;
+    $("#continuarAviso").onclick=fecharAvisoParaMenu;
+    $("#fecharAvisoX").onclick=fecharAvisoParaMenu;
+
+    relogio=setInterval(()=>{
+      const curVip=(vipAte&&vipAte>new Date())||(fim&&fim>new Date());
+      if(!curVip)iniciarCicloAnuncios(false);
+    },60000);
   }catch(e){
     console.error(e);
     if(vez<4){msg("Carregando, aguarde…");setTimeout(()=>{if(auth.currentUser===u)carregar(u,vez+1)},2000*vez);return}
@@ -757,7 +805,7 @@ $("#salvarPerfil").onclick=()=>{
   mostrarPerfil(auth.currentUser);
   $("#edperfil").hidden=true;
 };
-const ZAP_ADMIN="5522999999999"; // Troque pelo número do WhatsApp do admin com DDI+DDD
+const ZAP_ADMIN="5522999999999";
 let canalConfirmacao="email",ultimoUsuarioCad=null;
 const msgCad=(t,erro)=>{$("#msgCad").textContent=t;$("#msgCad").style.color=erro?"#e08a8a":""};
 const limparTelefone=v=>v.replace(/\D/g,"");
