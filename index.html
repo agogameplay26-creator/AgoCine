@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171c2b">
-<title>AgoCine v18</title>
+<meta name="theme-color" content="#141414">
+<title>AgoCine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--r:#ff3347;--f:#0a0a0f;--c:#181820;--t:#a9a9b6}
@@ -73,7 +73,7 @@ header{background:linear-gradient(#000e,#141414ee);border:0;gap:10px}
 .tag{background:var(--r);font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px}
 .bt{border-radius:8px}
 .bt.p,#entrar{background:#fff!important;color:#000!important;border-radius:8px!important}
-#entrar{background:linear-gradient(135deg,#f3cb7d,#d49b38)!important;color:#171106!important;border-radius:8px!important}
+#entrar{background:var(--r)!important;color:#fff!important}
 .card{flex:0 0 37%;max-width:200px}
 .card img{aspect-ratio:2/3;border-radius:12px}
 .chips button.on{background:#fff;color:#000;border-color:#fff}
@@ -82,7 +82,7 @@ nav{background:#111}
 #caixa{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;background:#000c;border:1px solid #ffffff1a;border-radius:18px;padding:28px 22px;text-align:left}
 #caixa h2{font-size:28px}#caixa input{width:100%}
 #ver{align-self:flex-end;color:var(--t);font-size:13px}
-#perfil{flex:none;width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#f3cb7d,#d49b38);color:#171106;font-weight:800}
+#perfil{flex:none;width:34px;height:34px;border-radius:8px;background:var(--r);font-weight:800}
 #menu{position:absolute;right:12px;top:100%;background:#1a1a1a;border:1px solid #ffffff1a;border-radius:12px;padding:14px;display:grid;gap:8px;font-size:13px}
 #menu button{text-align:left;color:#ff6b6b;font-weight:600}
 .promo{display:block;text-align:center!important;background:linear-gradient(135deg,#ffd36b,#f0a020)!important;color:#1c1200!important;font-weight:800;font-size:17px;padding:14px;border-radius:12px;box-shadow:0 8px 24px #f0a02055}
@@ -93,11 +93,11 @@ main>.promo{width:calc(100% - 24px);margin:12px}
 #trilho{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 11%;scrollbar-width:none}
 #trilho::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;height:60vh;scroll-snap-align:center;border-radius:18px;background:#1f1f1f center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:18px;gap:8px;transform:scale(.9);opacity:.5;transition:transform .35s,opacity .35s}
-.slide.meio{transform:scale(1);opacity:1;box-shadow:0 10px 30px #e3b56655}
+.slide.meio{transform:scale(1);opacity:1;box-shadow:0 10px 30px #e5091455}
 .slide .bts{justify-content:center}.slide .bt{padding:10px 14px}
 #pontos{display:flex;justify-content:center;gap:6px;padding:6px}
 #pontos i{width:7px;height:7px;border-radius:9px;background:#555;transition:width .3s}
-#pontos i.on{width:22px;background:var(--accent)}
+#pontos i.on{width:22px;background:#e50914}
 #midia{position:relative}
 #midia>#dica{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:auto;height:auto;background:#000c;padding:8px 16px;border-radius:20px;pointer-events:none;font-weight:800;white-space:nowrap}
 #midia:fullscreen{margin:0;width:100vw;height:100vh;aspect-ratio:auto}
@@ -122,10 +122,10 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 nav{gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 nav button{padding:8px 4px;background:#222;border:1px solid #ffffff1a;border-radius:14px;font-size:14px;font-weight:700;color:#ddd}
 nav button i{display:block;font-style:normal;font-size:22px}
-nav button.on{background:linear-gradient(135deg,#f3cb7d,#d49b38);border-color:#e3b566;color:#171106;box-shadow:0 6px 18px #e3b56655}
+nav button.on{background:#e50914;border-color:#e50914;color:#fff;box-shadow:0 6px 18px #e5091455}
 #tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 16px 10px}
 #tipos button{padding:13px 4px;font-size:16px;font-weight:800;border-radius:12px;background:#222;color:#fff;border:1px solid #ffffff1a}
-#tipos button.on{background:var(--accent);color:#171106;border-color:#e50914;color:#fff}
+#tipos button.on{background:#e50914;border-color:#e50914;color:#fff}
 #generos button{padding:9px 18px;font-size:14px;font-weight:600;border-radius:10px;background:#1f1f1f}
 #generos button.on{background:#fff;color:#000}
 body.nomural #tipos{display:none}
@@ -141,526 +141,6 @@ body.nomural #generos{display:none}
 nav button{padding:4px;font-size:11.5px}
 nav button i{font-size:16px}
 body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-
-/* AGOCINE: ACABAMENTO PREMIUM (CONSOLIDADO) */
-:root {
-  --bg: #0b0c10;
-  --surface: #14171f;
-  --surface-2: #1c202b;
-  --accent: #e3b566;
-  --gold: #e3b566;
-  --text: #f5f6f8;
-  --muted: #9aa2b2;
-  --line: rgba(255, 255, 255, 0.09);
-}
-html {
-  background: #0d1017 !important;
-}
-body {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(227, 181, 102, 0.13) 0%, transparent 45%),
-    radial-gradient(circle at 85% 20%, rgba(56, 78, 130, 0.18) 0%, transparent 50%),
-    linear-gradient(180deg, #171c2b 0%, #10141f 48%, #0c0f16 100%) !important;
-  background-attachment: fixed !important;
-  color: var(--text);
-  min-height: 100vh;
-}
-header {
-  background: linear-gradient(180deg, rgba(18, 22, 34, 0.92), rgba(16, 20, 31, 0.72)) !important;
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line) !important;
-}
-#busca {
-  background: var(--surface-2) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 999px !important;
-  padding: 10px 16px !important;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-#busca:focus {
-  border-color: rgba(227, 181, 102, 0.65) !important;
-  box-shadow: 0 0 0 3px rgba(227, 181, 102, 0.18);
-}
-.slide {
-  border: 1px solid var(--line);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
-  position: relative;
-}
-.slide::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 35%, rgba(11, 12, 16, 0.92) 100%);
-  pointer-events: none;
-}
-.slide > * {
-  position: relative;
-  z-index: 1;
-}
-.slide.meio {
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(227, 181, 102, 0.32);
-}
-h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.01em;
-  color: var(--text);
-}
-h3::before {
-  content: "";
-  width: 4px;
-  height: 16px;
-  border-radius: 999px;
-  background: var(--accent);
-  flex: none;
-}
-.card {
-  position: relative;
-  border-radius: 12px;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-.card img {
-  filter: brightness(0.88) saturate(0.95) !important;
-  border: 1px solid var(--line) !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-.card:hover, .card:focus-visible {
-  transform: translateY(-3px);
-}
-.card:hover img, .card:focus-visible img {
-  filter: brightness(1) saturate(1.05) !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
-}
-#tela {
-  background: linear-gradient(180deg, #0b0c10 0%, #10131b 100%) !important;
-}
-#midia {
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-}
-#info {
-  max-width: 920px;
-  margin: 0 auto;
-  padding: 18px 16px 36px !important;
-  gap: 12px !important;
-}
-#info h2 {
-  font-size: 24px;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-#info p {
-  color: var(--muted) !important;
-  max-width: 68ch;
-}
-#ideias > div {
-  background: var(--surface) !important;
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-}
-nav {
-  background: rgba(16, 19, 27, 0.94) !important;
-  backdrop-filter: blur(14px);
-  border-top: 1px solid var(--line) !important;
-}
-#patro-faixa{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:1;display:none;align-items:center;justify-content:space-between;gap:10px;background:#16161cEE;backdrop-filter:blur(8px);border:1px solid #ffffff1a;border-radius:10px;padding:6px 10px;font-size:12px}
-#patro-faixa b{font-weight:700;color:#fff}#patro-faixa span{color:#a3a3a3;margin-left:6px}
-#patro-faixa a{background:linear-gradient(135deg,#f3cb7d,#d49b38);color:#171106;text-decoration:none;padding:5px 10px;border-radius:7px;font-weight:700;white-space:nowrap}
-body.nomural #patro-faixa{display:none!important}
-
-/* MARCA AGOCINE PERSONALIZADA (OURO VIP) */
-.logo-marca {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  letter-spacing: 0.07em;
-  color: #f5f6f8 !important;
-  text-shadow: 0 2px 14px rgba(227, 181, 102, 0.25);
-}
-.logo-marca .ico {
-  display: inline-grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #f3cb7d, #d49b38);
-  color: #14110a;
-  font-size: 11px;
-  font-family: system-ui, sans-serif;
-  font-weight: 900;
-  box-shadow: 0 4px 12px rgba(227, 181, 102, 0.35);
-}
-.logo-marca b {
-  font-weight: 400;
-  background: linear-gradient(135deg, #fae2a8, #d49b38);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-#login .logo-marca .ico {
-  width: 30px;
-  height: 30px;
-  font-size: 13px;
-}
-
-/* MARCA AGOCINE PERSONALIZADA (OURO VIP) */
-.logo-marca {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: 'Bebas Neue', Impact, sans-serif;
-  letter-spacing: 0.07em;
-  color: #f5f6f8 !important;
-  text-shadow: 0 2px 14px rgba(227, 181, 102, 0.25);
-}
-.logo-marca .ico {
-  display: inline-grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #f3cb7d, #d49b38);
-  color: #14110a;
-  font-size: 11px;
-  font-family: system-ui, sans-serif;
-  font-weight: 900;
-  box-shadow: 0 4px 12px rgba(227, 181, 102, 0.35);
-}
-.logo-marca b {
-  font-weight: 400;
-  background: linear-gradient(135deg, #fae2a8, #d49b38);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-#login .logo-marca .ico {
-  width: 30px;
-  height: 30px;
-  font-size: 13px;
-}
-
-/* CONTROLES CENTRAIS NO PLAYER */
-#midia {
-  position: relative;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-#player-hud {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background: radial-gradient(circle, rgba(11,12,16,.55) 0%, rgba(11,12,16,.22) 70%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease;
-}
-#player-hud.visivel {
-  opacity: 1;
-  pointer-events: auto;
-}
-#player-hud button {
-  width: 56px;
-  height: 56px;
-  border-radius: 999px;
-  background: rgba(17,20,27,.86);
-  border: 1px solid rgba(255,255,255,.2);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
-}
-#player-hud button.play-main {
-  width: 72px;
-  height: 72px;
-  font-size: 24px;
-  background: linear-gradient(135deg,#f3cb7d,#d49b38);
-  color: #171106;
-  border-color: #fae2a8;
-}
-#player-hud button.hud-sair {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  width: auto;
-  height: auto;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-}
-#player-hud button.hud-tela {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: auto;
-  height: auto;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-}
-#midia:fullscreen #player-hud,
-#midia:-webkit-full-screen #player-hud {
-  position: fixed;
-  inset: 0;
-}
-
-/* HUD CENTRAL PARA MP4 (BUNNY) */
-#midia {
-  position: relative;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-#mp4-hud {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background: radial-gradient(circle, rgba(11,12,16,.52) 0%, rgba(11,12,16,.18) 72%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease;
-}
-#mp4-hud.visivel {
-  opacity: 1;
-  pointer-events: auto;
-}
-#mp4-hud button {
-  width: 56px;
-  height: 56px;
-  border-radius: 999px;
-  background: rgba(17,20,27,.86);
-  border: 1px solid rgba(255,255,255,.22);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 8px 24px rgba(0,0,0,.55);
-}
-#mp4-hud button.play-main {
-  width: 72px;
-  height: 72px;
-  font-size: 24px;
-  background: linear-gradient(135deg,#f3cb7d,#d49b38);
-  color: #171106;
-  border-color: #fae2a8;
-}
-#mp4-hud button.hud-sair {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  width: auto;
-  height: auto;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-}
-#mp4-hud button.hud-tela {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: auto;
-  height: auto;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-}
-#midia:fullscreen #mp4-hud,
-#midia:-webkit-full-screen #mp4-hud {
-  position: fixed;
-  inset: 0;
-}
-
-/* MX PLAYER HUD PARA MP4 (BUNNY) - ORGANIZADO */
-#mp4-hud {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: 10px 12px;
-  gap: 8px;
-  background: linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.14) 28%, rgba(0,0,0,.14) 72%, rgba(0,0,0,.86) 100%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease;
-}
-#mp4-hud.visivel {
-  opacity: 1;
-  pointer-events: auto;
-}
-.mx-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 34px;
-}
-.mx-top-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  flex: 1;
-}
-.mx-titulo {
-  font-size: 13px;
-  font-weight: 700;
-  color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.mx-top-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: none;
-}
-.mx-chip {
-  height: 32px;
-  padding: 0 11px;
-  border-radius: 999px;
-  background: rgba(18,22,32,.9);
-  border: 1px solid rgba(255,255,255,.18);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  white-space: nowrap;
-  flex: none;
-}
-.mx-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  align-self: center;
-}
-.mx-btn {
-  width: 50px;
-  height: 50px;
-  border-radius: 999px;
-  background: rgba(17,20,27,.88);
-  border: 1px solid rgba(255,255,255,.22);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  box-shadow: 0 6px 20px rgba(0,0,0,.55);
-}
-.mx-btn.play-main {
-  width: 66px;
-  height: 66px;
-  font-size: 22px;
-  background: linear-gradient(135deg,#f3cb7d,#d49b38);
-  color: #171106;
-  border-color: #fae2a8;
-}
-.mx-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.mx-seek-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #f3f4f6;
-}
-.mx-tempo {
-  min-width: 40px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  flex: none;
-}
-#mx-seek {
-  flex: 1;
-  min-width: 0;
-  accent-color: #e3b566;
-  height: 20px;
-  cursor: pointer;
-}
-.mx-bottom-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.mx-bottom-group {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-#midia:fullscreen #mp4-hud,
-#midia:-webkit-full-screen #mp4-hud {
-  padding: 16px 22px;
-}
-#midia.mx-locked > :not(#mp4-hud) {
-  pointer-events: none;
-}
-#midia.mx-locked #mp4-hud {
-  display: block;
-  background: transparent;
-}
-#midia.mx-locked #mp4-hud > :not(.mx-unlock-wrap) {
-  display: none !important;
-}
-.mx-unlock-wrap {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  z-index: 8;
-}
-#mx-menu-velocidade {
-  position: absolute;
-  left: 68px;
-  bottom: 54px;
-  background: rgba(18,22,32,.97);
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 12px;
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  z-index: 7;
-}
-#mx-menu-velocidade button {
-  padding: 7px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: left;
-  color: #fff;
-}
-#mx-menu-velocidade button.on {
-  background: #e3b566;
-  color: #171106;
-}
-
 </style>
 </head>
 <body>
@@ -671,18 +151,18 @@ body.nomural #patro-faixa{display:none!important}
 <div style="background:#1f1f1f;border:1px solid #e3b566;border-radius:14px;padding:18px"><b style="color:#e3b566">Gold</b><h2>R$ 25,00</h2>90 dias de acesso</div>
 <p>Chave Pix (aleatória):</p>
 <p id="chave" style="user-select:all;word-break:break-all;background:#1f1f1f;padding:12px;border-radius:10px">6025eb2c-9f6a-4b52-a38e-cdaad765631d</p>
-<button id="copiar" type="button" style="background:linear-gradient(135deg,#f3cb7d,#d49b38);color:#171106;padding:13px;border-radius:8px;font-weight:800">Copiar chave Pix</button>
+<button id="copiar" type="button" style="background:#e50914;padding:13px;border-radius:8px;font-weight:800">Copiar chave Pix</button>
 <p style="color:#a3a3a3">Depois de pagar, envie o comprovante e o seu e-mail para o administrador. A liberação é feita manualmente.</p>
 </div>
 <div id="edperfil" hidden style="position:fixed;inset:0;z-index:25;background:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px">
 <h2>Seu perfil</h2>
-<label style="cursor:pointer;text-align:center"><span id="previa" style="display:grid;place-items:center;width:120px;height:120px;border-radius:16px;background:linear-gradient(135deg,#f3cb7d,#d49b38) center/cover;color:#171106;font-size:44px;font-weight:800"></span>Trocar foto<input id="foto" type="file" accept="image/*" hidden></label>
+<label style="cursor:pointer;text-align:center"><span id="previa" style="display:grid;place-items:center;width:120px;height:120px;border-radius:16px;background:#e50914 center/cover;font-size:44px;font-weight:800"></span>Trocar foto<input id="foto" type="file" accept="image/*" hidden></label>
 <input id="apelido" maxlength="20" placeholder="Seu nome" aria-label="Seu nome" style="background:#1f1f1f;padding:13px;border-radius:8px;width:100%;max-width:320px;text-align:center">
-<button id="salvarPerfil" type="button" style="background:linear-gradient(135deg,#f3cb7d,#d49b38);color:#171106;padding:12px 40px;border-radius:8px;font-weight:800">Salvar</button>
+<button id="salvarPerfil" type="button" style="background:#e50914;padding:12px 40px;border-radius:8px;font-weight:800">Salvar</button>
 <button id="pular" type="button" style="color:#a3a3a3">Agora não</button>
 </div>
 <div id="login" style="position:fixed;inset:0;z-index:9;background:#0a0a0f;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px">
-<h1 class="logo-marca"><span class="ico">▶</span>AGO<b>CINE</b></h1>
+<h1>AGOCINE</h1>
 <div id="caixa"><h2>Entrar</h2><p style="color:var(--t)">Acesse sua conta para assistir.</p>
 <input id="email" type="email" placeholder="E-mail" aria-label="E-mail" style="background:#181820;padding:13px;border-radius:8px">
 <input id="senha" type="password" placeholder="Senha" aria-label="Senha" style="background:#181820;padding:13px;border-radius:8px">
@@ -693,7 +173,7 @@ body.nomural #patro-faixa{display:none!important}
 <button id="esqueci" type="button" style="text-decoration:underline;padding:8px">Esqueci minha senha</button>
 <button type="button" data-planos class="promo">⭐ Assine ou renove<small>Planos a partir de R$ 10,00</small></button></div>
 </div>
-<header><h1 class="logo-marca"><span class="ico">▶</span>AGO<b>CINE</b></h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button type="button" data-planos style="color:#fff">Planos</button><button id="editar" type="button" style="color:#fff">Editar perfil</button><button id="sair">Sair da conta</button></div></header>
+<header><h1>AGOCINE</h1><input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes"><button id="perfil" aria-label="Minha conta">A</button><div id="menu" hidden><b id="conta"></b><span id="vale"></span><button type="button" data-planos style="color:#fff">Planos</button><button id="editar" type="button" style="color:#fff">Editar perfil</button><button id="sair">Sair da conta</button></div></header>
 <div class="chips" id="tipos"></div><div class="chips" id="generos"></div>
 <main><button type="button" data-planos id="renovar" class="promo" hidden></button><section id="hero"></section><div id="filas"></div><p id="vazio" hidden></p></main>
 <section id="mural" hidden style="padding:8px 16px">
@@ -703,7 +183,6 @@ body.nomural #patro-faixa{display:none!important}
 <p id="msgMural" role="status" style="padding:8px 0"></p>
 <div id="ideias"></div>
 </section>
-<div id="patro-faixa" role="complementary" aria-label="Patrocinador local"></div>
 <nav><button class="on" data-a="inicio"><i>🏠</i>Início</button><button data-a="lista"><i>🔖</i>Minha lista</button><button data-a="mural"><i>💬</i>Mural</button></nav>
 <div id="tela" hidden><button id="voltar">‹ Voltar</button><div id="midia"></div><button id="girar" type="button" class="bt" style="margin:10px 16px 0">⤢ Girar / tela cheia</button><div id="info"></div></div>
 <script>
@@ -723,198 +202,24 @@ function botaoLista(f){
   e.target.textContent=txtLista(f);desenhar()}});
 }
 const episodios=f=>filmes.filter(x=>x.tipo==="Séries"&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
-function notaFormatada(f){
- const raw = f.nota ?? f.avaliacao ?? f.rating ?? f.score;
- if(raw===undefined||raw===null||raw==="") return "";
- const num = Number(String(raw).replace(",","."));
- if(!Number.isFinite(num)) return String(raw);
- const clamped = Math.max(0, Math.min(10, num));
- return (Number.isInteger(clamped)?clamped.toFixed(0):clamped.toFixed(1))+"/10";
-}
-function normalizarCapa(src){
- if(!src) return "";
- const s = String(src).trim();
- if(/^https?:\/\//i.test(s)){
-  try{
-   const u = new URL(s);
-   if(u.hostname.endsWith("github.io") || u.hostname.includes("githubusercontent.com")){
-    const parts = u.pathname.split("/");
-    const last = parts.pop();
-    if(last) parts.push(last.toLowerCase());
-    u.pathname = parts.join("/");
-    return u.toString();
-   }
-   return s;
-  }catch(e){
-   return s;
-  }
- }
- const limpo = s.replace(/^\.\//,"");
- const partes = limpo.split("/");
- const arquivo = partes.pop();
- partes.push((arquivo || "").toLowerCase());
- return partes.join("/");
-}
-function aplicarFallbackCapa(img, srcOriginal){
- if(!img || img.dataset.capaTentada) return;
- img.dataset.capaTentada = "1";
- const s = String(srcOriginal || "").trim();
- if(!s) return;
- const partes = s.split("/");
- const nome = partes.pop() || "";
- const ext = nome.match(/\.[^.]+$/)?.[0]?.toLowerCase() || "";
- const base = nome.replace(/\.[^.]+$/,"");
- const candidatos = [];
- if(ext === ".jpeg") candidatos.push(base.toLowerCase() + ".jpg");
- if(ext === ".jpg") candidatos.push(base.toLowerCase() + ".jpeg");
- candidatos.push(base + ext);
- const atual = img.getAttribute("src") || "";
- const proximo = candidatos.find(c => c && c !== atual && !atual.endsWith("/" + c));
- if(proximo){
-  const prefixo = partes.length ? partes.join("/") + "/" : "";
-  img.src = prefixo + proximo;
- }
-}
-
 function card(f){
- const badge = el("span",{
-  textContent: f.tipo==="Séries"?"SÉRIE":"FILME",
-  style:"position:absolute;top:8px;left:8px;background:rgba(11,12,16,.82);border:1px solid rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.05em;pointer-events:none"
- });
- const notaTxt = notaFormatada(f);
- const notaBadge = notaTxt ? el("span",{
-  textContent:"★ "+notaTxt,
-  style:"position:absolute;top:8px;right:8px;background:rgba(11,12,16,.86);border:1px solid rgba(227,181,102,.45);color:#fae2a8;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.03em;pointer-events:none"
- }) : "";
- const srcCapa = normalizarCapa(f.capa);
- const imgEl = el("img",{src:srcCapa,alt:"",loading:"lazy"});
- imgEl.onerror = ()=>aplicarFallbackCapa(imgEl, f.capa);
- const filhos = [imgEl,badge];
- if(notaBadge) filhos.push(notaBadge);
- filhos.push(f.nome,el("small",{textContent:f.info}));
- return el("button",{className:"card",onclick:()=>abrir(f)},...filhos);
+ return el("button",{className:"card",onclick:()=>abrir(f)},el("img",{src:f.capa,alt:"",loading:"lazy"}),f.nome,el("small",{textContent:f.info}));
 }
-function extrairBunnyId(str){
- if(typeof str!=="string") return null;
- const m = str.match(/(?:embed|play|watch)\/(\d+)\/([0-9a-fA-F-]{8,})/);
- if(m) return {lib:m[1], vid:m[2]};
- const m2 = str.match(/b-cdn\.net\/([0-9a-fA-F-]{8,})/);
- return m2 ? {lib:"", vid:m2[1]} : null;
-}
-const BUNNY_PULL_ZONE_PADRAO = "vz-0fe85490-83f";
-function resolverBunnyMp4(f){
- const direto = (f.video || f.mp4 || f.bunny || "").trim();
- const url = typeof f.url==="string" ? f.url.trim() : "";
- const embedStr = direto || url || (typeof f.embed==="string" ? f.embed : "");
- const res = f.resolucao || "720p";
- const limparBunny = s => {
-  const mPlay = s.match(/^(https?:\/\/[^/?#]+\.b-cdn\.net\/[^/?#]+)(?:\/playlist\.m3u8)?(?:[?#].*)?$/i);
-  if(mPlay && !mPlay[1].endsWith(".mp4")) return `${mPlay[1]}/play_${res}.mp4`;
-  return s;
- };
- if(direto && !direto.includes("mediadelivery.net/embed") && !direto.includes("iframe.mediadelivery.net")){
-  return direto.includes("b-cdn.net") ? limparBunny(direto) : direto;
- }
- if(url.includes(".mp4")) return url;
- if(url.includes("b-cdn.net")) return limparBunny(url);
- const parsed = extrairBunnyId(embedStr);
- const pz = (f.pullZone || f.pullzone || BUNNY_PULL_ZONE_PADRAO).trim();
- const vid = (f.videoId || parsed?.vid || "").trim();
- if(pz && vid){
-  return `https://${pz}.b-cdn.net/${vid}/play_${res}.mp4`;
- }
- return "";
-}
-function resolverBunnyHls(f){
- const direto = (f.video || f.hls || f.m3u8 || "").trim();
- const url = typeof f.url==="string" ? f.url.trim() : "";
- const cand = direto || url || (typeof f.embed==="string" ? f.embed : "");
- if(cand.includes(".m3u8")) return cand;
- if(cand.includes("b-cdn.net")){
-  const m = cand.match(/^(https?:\/\/[^/?#]+\.b-cdn\.net\/[^/?#]+)/i);
-  if(m) return `${m[1]}/playlist.m3u8`;
- }
- const parsed = extrairBunnyId(cand);
- const pz = (f.pullZone || f.pullzone || BUNNY_PULL_ZONE_PADRAO).trim();
- const vid = (f.videoId || parsed?.vid || "").trim();
- return (pz && vid) ? `https://${pz}.b-cdn.net/${vid}/playlist.m3u8` : "";
-}
-function criarIframeFallback(f){
- let emb = (f.embed || "").trim();
- if(!emb){
-  const parsed = extrairBunnyId((f.video || f.url || "") + "");
-  const lib = (f.libraryId || f.lib || parsed?.lib || "").trim();
-  const vid = (f.videoId || parsed?.vid || "").trim();
-  if(lib && vid) emb = `https://iframe.mediadelivery.net/embed/${lib}/${vid}`;
-  else emb = A + "embed/" + (f.id || "");
- }
- if(emb.includes("mediadelivery.net") && !emb.includes("autoplay=")){
-  emb += (emb.includes("?")?"&":"?") + "autoplay=false&preload=true";
- }
- return el("iframe",{src:emb,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
-}
-let ultimoFallbackTimer = null;
 function abrir(f){
- clearTimeout(ultimoFallbackTimer);
  let m;
- const hudRef=document.getElementById("mp4-hud");
- const srcMp4 = resolverBunnyMp4(f);
- let fallbackFeito = false;
- const irParaIframe = ()=>{
-  if(fallbackFeito) return;
-  fallbackFeito = true;
-  clearTimeout(ultimoFallbackTimer);
-  const hudAtual = document.getElementById("mp4-hud");
-  const iframeFallback = criarIframeFallback(f);
-  $("#midia").replaceChildren(iframeFallback);
-  if(hudAtual){
-   hudAtual.classList.remove("visivel");
-   $("#midia").append(hudAtual);
-  }
-  window.__agocineBindVideo?.(null);
- };
- if(srcMp4 && !f.forcarEmbed){
-  m=el("video",{src:srcMp4,poster:normalizarCapa(f.capa),controls:true,playsInline:true,preload:"metadata"});
-  m.setAttribute("controlsList","nodownload nofullscreen");
-  ultimoFallbackTimer = setTimeout(()=>{
-   if(!fallbackFeito && m.readyState < 2){
-    irParaIframe();
-   }
-  }, 4500);
-  m.addEventListener("loadeddata",()=>{
-   clearTimeout(ultimoFallbackTimer);
-   m.controls = false;
-   window.__agocineBindVideo?.(m);
-  },{once:true});
-  m.onerror = irParaIframe;
-  m.play?.().catch(()=>{});
- }else{
-  m=criarIframeFallback(f);
- }
- $("#midia").dataset.titulo = f.nome || "";
+ if(f.video){
+  m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
+  m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
+ }else m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,allowFullscreen:true,title:f.nome});
  $("#midia").replaceChildren(m);
- if(hudRef){
-  hudRef.classList.remove("visivel");
-  $("#midia").append(hudRef);
- }
- window.__agocineBindVideo?.(null);
  const abas=el("div",{className:"bts"});
  if(f.trecho){
-  const trocar=(novo,b)=>{
-   clearTimeout(fallbackTimer);
-   const hudAtual=document.getElementById("mp4-hud");
-   $("#midia").replaceChildren(novo);
-   if(hudAtual) $("#midia").append(hudAtual);
-   window.__agocineBindVideo?.(novo.tagName==="VIDEO" ? novo : null);
-   [...abas.children].forEach(x=>x.classList.toggle("p",x===b));
-  };
+  const trocar=(novo,b)=>{$("#midia").replaceChildren(novo);[...abas.children].forEach(x=>x.classList.toggle("p",x===b))};
   const um=el("button",{className:"bt p",textContent:"Filme",onclick:()=>trocar(m,um)});
-  const dois=el("button",{className:"bt",textContent:"Trecho",onclick:()=>{m.pause?.();const tv=f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:"Trecho"});trocar(tv,dois)}});
+  const dois=el("button",{className:"bt",textContent:"Trecho",onclick:()=>{m.pause?.();trocar(f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:"Trecho"}),dois)}});
   abas.append(um,dois);
  }
- const nTxt = notaFormatada(f);
- const metaLinha = nTxt ? "★ "+nTxt+(f.info?" • "+f.info:"") : (f.info||"");
- $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:metaLinha}),el("p",{textContent:f.desc}),botaoLista(f));
+ $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info}),el("p",{textContent:f.desc}),botaoLista(f));
  if(f.tipo==="Séries"){
   const lista=episodios(f);let t=0;
   for(const x of lista){
@@ -925,14 +230,7 @@ function abrir(f){
  $("#tela").hidden=false;
  history.pushState({p:1},"");
 }
-function fechar(){
- clearTimeout(ultimoFallbackTimer);
- $("#tela").hidden=true;
- window.__agocineBindVideo?.(null);
- const hudRef=document.getElementById("mp4-hud");
- if(hudRef) hudRef.classList.remove("visivel");
- $("#midia").replaceChildren(...(hudRef?[hudRef]:[]));
-}
+function fechar(){$("#tela").hidden=true;$("#midia").replaceChildren()}
 $("#voltar").onclick=()=>history.back();
 onpopstate=fechar;
 let tipo="Tudo",gen="Todos";
@@ -982,7 +280,6 @@ $("#esqueci").onclick=()=>{
  sendPasswordResetEmail(auth,email).then(()=>msg("Se esse e-mail tiver cadastro, você vai receber um link. Veja também o spam.")).catch(e=>msg(explicar(e),true));
 };
 let relogio;
-let acabouDeCadastrar = false;
 async function carregar(u,vez=1){
  clearInterval(relogio);
  if(!u){$("#login").style.display="flex";return}
@@ -990,14 +287,7 @@ async function carregar(u,vez=1){
   const ac=await getDoc(doc(db,"acessos",u.uid));
   if(!ac.exists())await setDoc(doc(db,"acessos",u.uid),{email:u.email,validade:Timestamp.fromMillis(0),pendente:true});
   const fim=ac.exists()?ac.data().validade.toDate():null;
-  if(!fim||fim<new Date()){
-   if(!acabouDeCadastrar){
-    msg("Sua conta ainda não tem acesso ou venceu. Escolha um plano e envie o comprovante.",true);
-    $("#planos").hidden=false;
-   }
-   await signOut(auth);
-   return;
-  }
+  if(!fim||fim<new Date()){msg("Sua conta ainda não tem acesso ou venceu. Escolha um plano e envie o comprovante com o seu e-mail.",true);$("#planos").hidden=false;await signOut(auth);return}
   const q=await getDocs(collection(db,"filmes"));
   const dias=Math.ceil((fim-new Date())/864e5);
   $("#perfil").textContent=u.email[0].toUpperCase();$("#conta").textContent=u.email;
@@ -1005,7 +295,7 @@ async function carregar(u,vez=1){
   $("#renovar").hidden=dias>7;
   $("#renovar").textContent=dias<=7?"⚠️ Seu acesso vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"⭐ Renove ou estenda seu plano";
   filmes=q.docs.map(d=>d.data()).sort((a,b)=>a.ordem-b.ordem);
-  filmes.forEach(f=>{f.capa=normalizarCapa(f.capa||A+"services/img/"+f.id);});
+  filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
   montarCarrossel();
   desenhar();msg("");$("#login").style.display="none";
   chavePerfil="perfil-"+u.uid;mostrarPerfil(u);if(!perfil.nome)abrirPerfil();
@@ -1023,7 +313,7 @@ function montarCarrossel(){
  const hero=$("#hero");
  const trilho=el("div",{id:"trilho"},...lista.map(f=>{
   const c=el("div",{className:"slide"},el("span",{className:"tag",textContent:"DESTAQUE"}),el("h2",{textContent:f.nome}),el("p",{textContent:f.info||""}),el("div",{className:"bts"},el("button",{className:"bt p",textContent:"▶ Assistir",onclick:()=>abrir(f)}),botaoLista(f)));
-  const bgCapa=normalizarCapa(f.capa);c.style.backgroundImage=`linear-gradient(#0007,#0007 40%,#000e),url("${bgCapa}")`;return c}));
+  c.style.backgroundImage=`linear-gradient(#0007,#0007 40%,#000e),url("${f.capa}")`;return c}));
  const pontos=el("div",{id:"pontos"},...lista.map(()=>el("i")));
  hero.style.backgroundImage="none";hero.replaceChildren(trilho,pontos);
  let atual=0;
@@ -1068,21 +358,9 @@ $("#salvarPerfil").onclick=()=>{
 };
 $("#cadastrar").onclick=()=>{
  const email=$("#email").value.trim(),senha=$("#senha").value;
- if(!email||senha.length<6)return msg("Digite seu e-mail e uma senha com 6 ou mais caracteres.",true);
- acabouDeCadastrar=true;
+ if(!email||senha.length<6)return msg("Para criar a conta, digite seu e-mail e uma senha com 6 ou mais e toque em Criar conta.",true);
  msg("Criando sua conta…");
- createUserWithEmailAndPassword(auth,email,senha)
-  .then(async cred=>{
-   await setDoc(doc(db,"acessos",cred.user.uid),{email:cred.user.email,validade:Timestamp.fromMillis(0),pendente:true},{merge:true});
-   msg("Conta criada! Envie o comprovante para o administrador liberar seu acesso.");
-   $("#planos").hidden=false;
-   await signOut(auth);
-   acabouDeCadastrar=false;
-  })
-  .catch(e=>{
-   acabouDeCadastrar=false;
-   msg(e.code==="auth/email-already-in-use"?"Esse e-mail já tem conta. Toque em Entrar.":explicar(e),true);
-  });
+ createUserWithEmailAndPassword(auth,email,senha).catch(e=>msg(e.code==="auth/email-already-in-use"?"Esse e-mail já tem conta. Toque em Entrar.":explicar(e),true));
 };
 const aviso=t=>$("#msgMural").textContent=t;
 async function verMural(){
@@ -1116,273 +394,22 @@ document.getElementById("copiar").onclick=e=>navigator.clipboard.writeText(docum
 <script>
 (()=>{
 const caixa=document.getElementById("midia");
-let inicio=null,ultimo=0,brilho=1,some,timerHud;
-const dica=t=>{let d=document.getElementById("dica");if(!d){d=document.createElement("div");d.id="dica";d.style.zIndex="6";caixa.append(d)}d.textContent=t;clearTimeout(some);some=setTimeout(()=>d.remove(),900)};
-
-const alternarTela=async()=>{
- try{
-  if(document.fullscreenElement || document.webkitFullscreenElement){
-   if(document.exitFullscreen) await document.exitFullscreen();
-   else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
-   try{screen.orientation.unlock()}catch(e){}
-  }else{
-   if(caixa.requestFullscreen) await caixa.requestFullscreen();
-   else if(caixa.webkitRequestFullscreen) caixa.webkitRequestFullscreen();
-   try{await screen.orientation.lock("landscape")}catch(e){}
-  }
- }catch(e){
-  dica("Use o botão de tela cheia do player");
- }
+let inicio=null,ultimo=0,brilho=1,some;
+const dica=t=>{let d=document.getElementById("dica");if(!d){d=document.createElement("div");d.id="dica";caixa.append(d)}d.textContent=t;clearTimeout(some);some=setTimeout(()=>d.remove(),900)};
+document.getElementById("girar").onclick=async()=>{
+ try{await caixa.requestFullscreen();await screen.orientation.lock("landscape")}catch(e){if(!document.fullscreenElement)dica("Use o botão de tela cheia do player")}
 };
-const hud=document.createElement("div");
-hud.id="mp4-hud";
-hud.innerHTML=`
- <div class="mx-top">
-  <div class="mx-top-left">
-   <button type="button" class="mx-chip" data-hud="sair">✕</button>
-   <span class="mx-titulo" id="mx-titulo"></span>
-  </div>
-  <div class="mx-top-right">
-   <button type="button" class="mx-chip" data-hud="lock" aria-label="Bloquear toque">🔓</button>
-   <button type="button" class="mx-chip" data-hud="mute" aria-label="Som">🔊</button>
-   <button type="button" class="mx-chip" data-hud="tela">⤢</button>
-  </div>
- </div>
- <div class="mx-center">
-  <button type="button" class="mx-btn" data-hud="volt" aria-label="Voltar 10 segundos">-10s</button>
-  <button type="button" class="mx-btn play-main" data-hud="play" aria-label="Pausar ou reproduzir">❚❚</button>
-  <button type="button" class="mx-btn" data-hud="avan" aria-label="Avançar 10 segundos">+10s</button>
- </div>
- <div class="mx-bottom">
-  <div class="mx-seek-row">
-   <span class="mx-tempo" id="mx-atual">00:00</span>
-   <input type="range" id="mx-seek" min="0" max="1000" value="0" step="1" aria-label="Progresso do vídeo">
-   <span class="mx-tempo" id="mx-duracao">00:00</span>
-  </div>
-  <div class="mx-bottom-row">
-   <div class="mx-bottom-group">
-    <button type="button" class="mx-chip" data-hud="fit">Ajuste</button>
-    <button type="button" class="mx-chip" data-hud="speed">1x</button>
-   </div>
-   <div class="mx-bottom-group">
-    <button type="button" class="mx-chip" data-hud="pip">PiP</button>
-   </div>
-  </div>
- </div>
- <div id="mx-menu-velocidade" hidden>
-  <button type="button" data-speed="0.75">0.75x</button>
-  <button type="button" data-speed="1" class="on">1x</button>
-  <button type="button" data-speed="1.25">1.25x</button>
-  <button type="button" data-speed="1.5">1.5x</button>
-  <button type="button" data-speed="2">2x</button>
- </div>
- <div class="mx-unlock-wrap" hidden>
-  <button type="button" class="mx-chip" data-hud="unlock">🔒 Desbloquear</button>
- </div>
-`;
-caixa.append(hud);
-let bloqueado=false, modoAjuste=0;
-const modosAjuste=[
- {label:"Ajuste",fit:"contain"},
- {label:"Zoom",fit:"cover"},
- {label:"Esticar",fit:"fill"}
-];
-const fmtTempo=seg=>{
- if(!Number.isFinite(seg)||seg<0)return"00:00";
- const s=Math.floor(seg),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;
- const p=n=>String(n).padStart(2,"0");
- return h>0?`${h}:${p(m)}:${p(r)}`:`${p(m)}:${p(r)}`;
-};
-const syncHud=()=>{
- const v=getVideo();
- const playBtn=hud.querySelector('[data-hud="play"]');
- const muteBtn=hud.querySelector('[data-hud="mute"]');
- const titleEl=hud.querySelector("#mx-titulo");
- const seekEl=hud.querySelector("#mx-seek");
- const curEl=hud.querySelector("#mx-atual");
- const durEl=hud.querySelector("#mx-duracao");
- if(titleEl) titleEl.textContent=caixa.dataset.titulo||"";
- if(!v)return;
- if(playBtn) playBtn.textContent=v.paused?"▶":"❚❚";
- if(muteBtn) muteBtn.textContent=v.muted||v.volume===0?"🔇":"🔊";
- if(seekEl && !seekEl.matches(":active")){
-  const ratio=v.duration?Math.min(1000,Math.max(0,Math.round((v.currentTime/v.duration)*1000))):0;
-  seekEl.value=String(ratio);
- }
- if(curEl) curEl.textContent=fmtTempo(v.currentTime);
- if(durEl) durEl.textContent=fmtTempo(v.duration);
-};
-const mostrarHud=(fixo=false)=>{
- const v=getVideo();
- if(!v){hud.classList.remove("visivel");return;}
- syncHud();
- hud.classList.add("visivel");
- clearTimeout(timerHud);
- if(!fixo && !bloqueado) timerHud=setTimeout(()=>hud.classList.remove("visivel"),3600);
-};
-const esconderHud=()=>{
- clearTimeout(timerHud);
- const menu=hud.querySelector("#mx-menu-velocidade");
- if(menu) menu.hidden=true;
- hud.classList.remove("visivel");
-};
-const setBloqueio=estado=>{
- bloqueado=estado;
- caixa.classList.toggle("mx-locked",bloqueado);
- const unlockWrap=hud.querySelector(".mx-unlock-wrap");
- if(unlockWrap) unlockWrap.hidden=!bloqueado;
- if(bloqueado){
-  const menu=hud.querySelector("#mx-menu-velocidade");
-  if(menu) menu.hidden=true;
-  hud.classList.add("visivel");
-  clearTimeout(timerHud);
-  dica("🔒 Toque bloqueado");
- }else{
-  dica("🔓 Toque desbloqueado");
-  mostrarHud(false);
- }
-};
-const seekInput=hud.querySelector("#mx-seek");
-seekInput.addEventListener("input",()=>{
- const v=getVideo();
- if(!v||!v.duration)return;
- v.currentTime=(Number(seekInput.value)/1000)*v.duration;
- syncHud();
- mostrarHud(true);
-});
-hud.addEventListener("click",e=>{
- e.stopPropagation();
- const speedOpt=e.target.closest("[data-speed]");
- const v=getVideo();
- if(speedOpt && v){
-  const rate=Number(speedOpt.dataset.speed)||1;
-  v.playbackRate=rate;
-  hud.querySelectorAll("[data-speed]").forEach(b=>b.classList.toggle("on",b===speedOpt));
-  const spBtn=hud.querySelector('[data-hud="speed"]');
-  if(spBtn) spBtn.textContent=rate+"x";
-  hud.querySelector("#mx-menu-velocidade").hidden=true;
-  dica("Velocidade "+rate+"x");
-  mostrarHud(false);
-  return;
- }
- const act=e.target.closest("button")?.dataset.hud;
- if(!act)return;
- if(act==="lock"){setBloqueio(true);return;}
- if(act==="unlock"){setBloqueio(false);return;}
- if(bloqueado)return;
- if(act==="sair"){
-  if(document.fullscreenElement||document.webkitFullscreenElement){
-   (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch?.(()=>{});
-  }
-  esconderHud();
-  history.back();
-  return;
- }
- if(act==="tela"){alternarTela();return;}
- if(!v)return;
- if(act==="play"){
-  if(v.paused){v.play().catch(()=>{});mostrarHud(false);}
-  else{v.pause();mostrarHud(true);}
-  syncHud();
- }else if(act==="volt"){
-  v.currentTime=Math.max(0,v.currentTime-10);
-  dica("⏪ -10 s");
-  syncHud();
-  mostrarHud(false);
- }else if(act==="avan"){
-  v.currentTime=Math.min(v.duration||v.currentTime+10,v.currentTime+10);
-  dica("+10 s ⏩");
-  syncHud();
-  mostrarHud(false);
- }else if(act==="mute"){
-  v.muted=!v.muted;
-  if(!v.muted && v.volume===0) v.volume=0.8;
-  dica(v.muted?"Sem som":"Som ligado");
-  syncHud();
-  mostrarHud(false);
- }else if(act==="fit"){
-  modoAjuste=(modoAjuste+1)%modosAjuste.length;
-  const m=modosAjuste[modoAjuste];
-  v.style.objectFit=m.fit;
-  const fitBtn=hud.querySelector('[data-hud="fit"]');
-  if(fitBtn) fitBtn.textContent=m.label;
-  dica("Modo: "+m.label);
-  mostrarHud(false);
- }else if(act==="speed"){
-  const menu=hud.querySelector("#mx-menu-velocidade");
-  menu.hidden=!menu.hidden;
-  mostrarHud(true);
- }else if(act==="pip"){
-  if(document.pictureInPictureEnabled && v.requestPictureInPicture){
-   v.requestPictureInPicture().catch(()=>dica("PiP indisponível neste aparelho"));
-  }else{
-   dica("PiP indisponível neste navegador");
-  }
- }
-});
-let videoVinculado=null;
-const onVideoPlay=()=>syncHud();
-const onVideoPause=()=>mostrarHud(true);
-const onVideoTime=()=>syncHud();
-const onVideoMeta=()=>syncHud();
-const onVideoVol=()=>syncHud();
-window.__agocineBindVideo=(v)=>{
- if(videoVinculado && videoVinculado!==v){
-  videoVinculado.removeEventListener("play",onVideoPlay);
-  videoVinculado.removeEventListener("pause",onVideoPause);
-  videoVinculado.removeEventListener("timeupdate",onVideoTime);
-  videoVinculado.removeEventListener("loadedmetadata",onVideoMeta);
-  videoVinculado.removeEventListener("volumechange",onVideoVol);
- }
- videoVinculado=v||null;
- setBloqueio(false);
- modoAjuste=0;
- if(v){
-  v.controls=false;
-  v.playsInline=true;
-  v.style.objectFit="contain";
-  const fitBtn=hud.querySelector('[data-hud="fit"]');
-  if(fitBtn) fitBtn.textContent="Ajuste";
-  const spBtn=hud.querySelector('[data-hud="speed"]');
-  if(spBtn) spBtn.textContent="1x";
-  v.addEventListener("play",onVideoPlay);
-  v.addEventListener("pause",onVideoPause);
-  v.addEventListener("timeupdate",onVideoTime);
-  v.addEventListener("loadedmetadata",onVideoMeta);
-  v.addEventListener("volumechange",onVideoVol);
-  mostrarHud(false);
- }else{
-  esconderHud();
- }
-};
-caixa.addEventListener("click",e=>{
- if(e.target.closest("#mp4-hud"))return;
- const v=getVideo();
- if(!v)return;
- if(bloqueado){
-  const unlockWrap=hud.querySelector(".mx-unlock-wrap");
-  if(unlockWrap) unlockWrap.hidden=false;
-  hud.classList.add("visivel");
-  return;
- }
- if(hud.classList.contains("visivel"))esconderHud();
- else mostrarHud(v.paused);
-});
-document.getElementById("girar").onclick=alternarTela;
-document.addEventListener("fullscreenchange",()=>{
- if(!document.fullscreenElement)try{screen.orientation.unlock()}catch(e){}
-});
-const getVideo=()=>videoVinculado||caixa.querySelector("video");
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)try{screen.orientation.unlock()}catch(e){}});
 caixa.addEventListener("pointerdown",e=>{
- if(e.target.closest("#player-hud"))return;
- const v=getVideo();if(!v)return;
- const r=caixa.getBoundingClientRect();
+ const v=e.target;if(v.tagName!=="VIDEO")return;
+ v.controlsList?.add("nofullscreen");
+ const r=v.getBoundingClientRect();
+ if(e.clientY>r.bottom-60)return;
  inicio={x:e.clientX,y:e.clientY,dir:e.clientX>r.left+r.width/2,vol:v.volume,bri:brilho,alt:r.height,mexeu:false};
 });
 caixa.addEventListener("pointermove",e=>{
  if(!inicio||!document.fullscreenElement)return;
- const v=getVideo();if(!v)return;
- const d=(inicio.y-e.clientY)/inicio.alt;
+ const v=e.target,d=(inicio.y-e.clientY)/inicio.alt;
  if(!inicio.mexeu&&Math.abs(inicio.y-e.clientY)<15)return;
  inicio.mexeu=true;
  if(inicio.dir){v.volume=Math.min(1,Math.max(0,inicio.vol+d));v.muted=false;dica("Volume "+Math.round(v.volume*100)+"%")}
@@ -1392,14 +419,7 @@ caixa.addEventListener("pointerup",e=>{
  if(!inicio)return;const i=inicio;inicio=null;
  if(i.mexeu)return;
  const agora=Date.now();
- const v=getVideo();
- if(v && agora-ultimo<300){
-  v.currentTime+=i.dir?10:-10;
-  dica(i.dir?"+10 s ⏩":"⏪ -10 s");
-  ultimo=0;
- }else{
-  ultimo=agora;
- }
+ if(agora-ultimo<300){const v=e.target;v.currentTime+=i.dir?10:-10;dica(i.dir?"+10 s ⏩":"⏪ -10 s");ultimo=0}else ultimo=agora;
 });
 caixa.addEventListener("pointercancel",()=>inicio=null);
 caixa.addEventListener("dblclick",e=>e.preventDefault(),true);
@@ -1414,29 +434,6 @@ const incluir=criar=>{for(const c of camadas){const m=criar();c.append(m);if(c.c
 for(let n=1;n<=5;n++){const t=new Image();t.onload=()=>incluir(()=>Object.assign(new Image(),{src:t.src,alt:""}));t.src="fundo"+n+".jpg"}
 let k=0;
 setInterval(()=>{if(total<2)return;k++;for(const c of camadas)[...c.children].forEach((m,j)=>m.classList.toggle("ativo",j===k%c.children.length))},6000);
-})();
-</script>
-<script>
-(()=>{
-const PATROS=[
-  // Para ativar um parceiro local, descomente a linha abaixo e troque os dados:
-  // {nome:"Padaria Central",oferta:"10% off no Pix",link:"https://wa.me/5522999999999",ate:"2027-12-31"}
-];
-const hoje=new Date().toISOString().slice(0,10);
-const ativos=PATROS.filter(p=>p&&p.nome&&(!p.ate||p.ate>=hoje));
-const box=document.getElementById("patro-faixa");
-const login=document.getElementById("login");
-if(!box||!ativos.length)return;
-let i=0;
-const pintar=()=>{
-  if(login&&getComputedStyle(login).display!=="none"){box.style.display="none";return;}
-  const p=ativos[i%ativos.length];
-  box.innerHTML=`<div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><small style="color:#e3b566;font-weight:700;margin-right:6px">PARCEIRO</small><b>${p.nome}</b><span>${p.oferta||""}</span></div><a href="${p.link||"#"}" target="_blank" rel="noopener noreferrer">Ver</a>`;
-  box.style.display="flex";
-};
-pintar();
-setInterval(()=>{i++;pintar()},12000);
-if(login)new MutationObserver(pintar).observe(login,{attributes:true,attributeFilter:["style"]});
 })();
 </script>
 </body>
