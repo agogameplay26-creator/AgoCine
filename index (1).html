@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a0f">
+<title>AgoCine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --gold:#d8b878;
+  --gold-soft:#f0dfb4;
+  --gold-ink:#141008;
+  --bg:#080a0f;
+  --surface:#10131b;
+  --surface-2:#171b26;
+  --line:rgba(255,255,255,.09);
+  --line-gold:rgba(216,184,120,.32);
+  --text:#f5f1e8;
+  --muted:#9aa3b2;
+  --danger:#e08a8a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{
+  background:radial-gradient(circle at 50% -10%,rgba(216,184,120,.08),transparent 42%),var(--bg);
+  color:var(--text);
+  font:15px/1.5 'Manrope',system-ui,sans-serif;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer;transition:transform .18s ease,background .2s ease,border-color .2s ease,opacity .2s ease}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.08}
+#login>.fundo{z-index:0;opacity:.14}
+#login>:not(.fundo){position:relative;z-index:1}
+.fundo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:grayscale(.35) blur(1px);transition:opacity 2s,transform 10s linear}
+.fundo>.ativo{opacity:1;transform:scale(1.08)}
+
+header{
+  position:sticky;top:0;z-index:3;
+  background:rgba(8,10,15,.82);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  display:flex;gap:12px;align-items:center;
+}
+h1,#login h1{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:700;
+  color:var(--gold-soft);
+  letter-spacing:.14em;
+  font-size:26px;
+  line-height:1;
+}
+#busca{
+  flex:1;min-width:0;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:9px 16px;
+  font-size:13.5px;
+  color:var(--text);
+}
+#busca::placeholder{color:var(--muted)}
+#busca:focus{border-color:var(--line-gold);background:rgba(255,255,255,.06)}
+#perfil{
+  flex:none;width:36px;height:36px;border-radius:999px;
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  color:var(--gold-ink);
+  font-weight:800;font-size:14px;
+  display:grid;place-items:center;
+  box-shadow:0 6px 18px rgba(216,184,120,.25);
+}
+#menu{
+  position:absolute;right:16px;top:calc(100% + 6px);
+  background:rgba(16,19,27,.96);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--line-gold);
+  border-radius:16px;
+  padding:16px;display:grid;gap:10px;font-size:13px;min-width:225px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+#menu #vale{color:var(--muted);font-size:12px}
+#menu button{text-align:left;color:var(--text);font-weight:600;padding:4px 0}
+#menu #sair{color:var(--danger)}
+#menu [data-planos]{
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  color:var(--gold-ink)!important;
+  border-radius:999px;padding:9px 14px;font-weight:800;text-align:center;
+}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+#tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 8px}
+#tipos button{
+  padding:9px 6px;font-size:13px;font-weight:700;letter-spacing:.02em;
+  border-radius:999px;background:var(--surface);color:var(--muted);
+  border:1px solid var(--line);
+}
+#tipos button.on{
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  border-color:transparent;color:var(--gold-ink);
+  box-shadow:0 6px 20px rgba(216,184,120,.22);
+}
+#generos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 16px 14px;overflow:visible}
+#generos button{
+  width:100%;min-height:32px;padding:4px 6px;font-size:11.5px;font-weight:600;
+  line-height:1.15;border-radius:999px;
+  background:rgba(255,255,255,.03);color:var(--muted);border:1px solid var(--line);
+}
+#generos button.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
+
+.promo{
+  display:block;text-align:center!important;
+  background:linear-gradient(135deg,#f3e4bd 0%,#d8b878 55%,#b8924f 100%)!important;
+  color:var(--gold-ink)!important;font-weight:800;font-size:15px;letter-spacing:.01em;
+  padding:14px 18px;border-radius:999px;
+  box-shadow:0 10px 28px rgba(216,184,120,.24);
+}
+.promo small{display:block;font-weight:600;font-size:12px;opacity:.85}
+main>.promo{width:calc(100% - 32px);margin:12px 16px}
+
+#hero{height:auto;padding:8px 0 6px;display:block;background:none}
+#trilho{
+  position:relative;display:flex;gap:12px;overflow-x:auto;
+  scroll-snap-type:x mandatory;padding:8px 10%;scrollbar-width:none;
+}
+#trilho::-webkit-scrollbar{display:none}
+.slide{
+  flex:0 0 100%;height:48vh;min-height:310px;scroll-snap-align:center;
+  border-radius:22px;background:var(--surface) center/cover;
+  border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  text-align:center;padding:22px 18px;gap:10px;
+  transform:scale(.92);opacity:.5;
+  transition:transform .38s ease,opacity .38s ease,border-color .38s ease,box-shadow .38s ease;
+}
+.slide.meio{
+  transform:scale(1);opacity:1;
+  border-color:var(--line-gold);
+  box-shadow:0 18px 46px rgba(0,0,0,.55),0 0 0 1px rgba(216,184,120,.14);
+}
+.slide .tag{
+  font-size:10.5px;font-weight:700;letter-spacing:.18em;
+  color:var(--gold-soft);background:rgba(8,10,15,.65);
+  border:1px solid var(--line-gold);padding:4px 10px;border-radius:999px;
+}
+.slide p{color:#d8d5cc;font-size:13px}
+.slide h2{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:32px;font-weight:700;line-height:1.05;letter-spacing:.01em;
+  text-shadow:0 4px 18px rgba(0,0,0,.8);
+}
+.bts{display:flex;gap:10px;margin-top:4px;justify-content:center;flex-wrap:wrap}
+.bt{
+  padding:10px 18px;border-radius:999px;font-weight:700;font-size:13.5px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(8px);
+}
+.bt.p{
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  border-color:transparent;color:var(--gold-ink);
+  box-shadow:0 8px 22px rgba(216,184,120,.28);
+}
+#pontos{display:flex;justify-content:center;gap:6px;padding:10px 0 4px}
+#pontos i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
+#pontos i.on{width:24px;background:var(--gold)}
+
+h3{
+  margin:22px 16px 10px;font-size:17px;font-weight:700;letter-spacing:.01em;
+  color:var(--text);display:flex;align-items:center;gap:8px;
+}
+h3::before{content:"";width:3px;height:14px;border-radius:4px;background:var(--gold)}
+.fila{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.fila::-webkit-scrollbar{display:none}
+.card{flex:0 0 38%;max-width:190px;text-align:left;font-size:13.5px;font-weight:600;color:var(--text)}
+.card img{
+  width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;
+  background:var(--surface);display:block;margin-bottom:7px;
+  border:1px solid var(--line);
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.card small{display:block;color:var(--muted);font-weight:400;font-size:11.5px;margin-top:2px}
+#vazio{padding:44px 16px;text-align:center;color:var(--muted)}
+
+body.nomural main,body.nomural #tipos,body.nomural #generos{display:none}
+
+nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:3;
+  display:flex;gap:8px;
+  background:rgba(8,10,15,.86);
+  backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+}
+nav button{
+  flex:1;padding:7px 6px;border-radius:16px;
+  background:transparent;border:1px solid transparent;
+  font-size:11.5px;font-weight:600;color:var(--muted);
+}
+nav button i{display:block;font-style:normal;font-size:17px;margin-bottom:2px}
+nav button.on{
+  background:rgba(216,184,120,.14);
+  border-color:var(--line-gold);
+  color:var(--gold-soft);font-weight:700;
+}
+
+#tela{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top) 0 34px}
+#voltar{
+  position:absolute;top:calc(10px + env(safe-area-inset-top));left:14px;
+  padding:8px 16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;font-weight:600;font-size:13.5px;
+}
+#midia{position:relative;aspect-ratio:16/9;width:100%;background:#000;margin-top:58px}
+#midia>*{width:100%;height:100%;border:0}
+#midia>#dica{
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:auto;height:auto;background:rgba(8,10,15,.82);
+  border:1px solid var(--line-gold);padding:7px 16px;border-radius:999px;
+  pointer-events:none;font-weight:700;font-size:13px;white-space:nowrap;
+}
+#midia:fullscreen{margin:0;width:100vw;height:100vh;aspect-ratio:auto}
+#midia:fullscreen video{touch-action:none}
+#info{padding:18px 16px;display:grid;gap:12px;justify-items:start}
+#info h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700}
+#info p{color:var(--muted)}
+
+.modal{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:24px}
+#planos{z-index:20;display:flex;flex-direction:column;gap:14px}
+#planos h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px}
+.plano-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;padding:20px;display:grid;gap:4px;
+}
+.plano-card.gold{
+  border-color:var(--line-gold);
+  background:linear-gradient(155deg,rgba(216,184,120,.14),var(--surface) 60%);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+}
+#edperfil{z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px}
+#edperfil h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px}
+#login{
+  z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:22px;
+  background:radial-gradient(circle at 50% 0%,rgba(216,184,120,.14),transparent 52%),var(--bg);
+}
+#login h1{font-size:40px;letter-spacing:.2em}
+#caixa{
+  width:100%;max-width:410px;display:flex;flex-direction:column;gap:12px;
+  background:rgba(16,19,27,.86);backdrop-filter:blur(18px);
+  border:1px solid var(--line-gold);border-radius:24px;padding:28px 24px;text-align:left;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+}
+#caixa h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700}
+#caixa input{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);
+  padding:13px 16px;border-radius:12px;font-size:14px;
+}
+#caixa input:focus{border-color:var(--line-gold)}
+#ver{align-self:flex-end;color:var(--muted);font-size:12.5px}
+#entrar{
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  color:var(--gold-ink);padding:13px;border-radius:999px;font-weight:800;font-size:14.5px;
+  box-shadow:0 10px 26px rgba(216,184,120,.26);
+}
+#msg{color:var(--muted);font-size:13.5px}
+#mural h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px}
+</style>
+</head>
+<body>
+
+<div id="planos" class="modal" hidden>
+  <button id="fecharPlanos" type="button" style="align-self:flex-start;color:var(--muted)">‹ Voltar</button>
+  <h2>Planos AgoCine</h2>
+  <div class="plano-card">
+    <b style="letter-spacing:.08em;font-size:12px;color:var(--muted);text-transform:uppercase">Silver</b>
+    <h2>R$ 10,00</h2>
+    <span style="color:var(--muted)">30 dias de acesso</span>
+  </div>
+  <div class="plano-card gold">
+    <b style="letter-spacing:.08em;font-size:12px;color:var(--gold-soft);text-transform:uppercase">Gold • Mais escolhido</b>
+    <h2 style="color:var(--gold-soft)">R$ 25,00</h2>
+    <span style="color:#d8d5cc">90 dias de acesso</span>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:4px">Chave Pix (aleatória):</p>
+  <p id="chave" style="user-select:all;word-break:break-all;background:var(--surface);border:1px solid var(--line);padding:13px 16px;border-radius:12px;font-size:13px">6025eb2c-9f6a-4b52-a38e-cdaad765631d</p>
+  <button id="copiar" type="button" class="bt p" style="padding:13px">Copiar chave Pix</button>
+  <p style="color:var(--muted);font-size:13px">Depois de pagar, envie o comprovante e o seu e-mail para o administrador. A liberação é feita manualmente.</p>
+</div>
+
+<div id="edperfil" class="modal" hidden>
+  <h2>Seu perfil</h2>
+  <label style="cursor:pointer;text-align:center;color:var(--muted);font-size:13px">
+    <span id="previa" style="display:grid;place-items:center;width:120px;height:120px;border-radius:24px;background:linear-gradient(135deg,var(--gold-soft),var(--gold)) center/cover;color:var(--gold-ink);font-size:44px;font-weight:800;margin-bottom:8px;border:1px solid var(--line-gold)"></span>
+    Trocar foto<input id="foto" type="file" accept="image/*" hidden>
+  </label>
+  <input id="apelido" maxlength="20" placeholder="Seu nome" aria-label="Seu nome" style="background:var(--surface);border:1px solid var(--line);padding:13px 16px;border-radius:12px;width:100%;max-width:320px;text-align:center">
+  <button id="salvarPerfil" type="button" class="bt p" style="padding:12px 44px">Salvar</button>
+  <button id="pular" type="button" style="color:var(--muted);font-size:13.5px">Agora não</button>
+</div>
+
+<div id="login" class="modal">
+  <h1>AGOCINE</h1>
+  <div id="caixa">
+    <h2>Entrar</h2>
+    <p style="color:var(--muted);font-size:13.5px">Acesse sua conta para assistir.</p>
+    <input id="email" type="email" placeholder="E-mail" aria-label="E-mail">
+    <input id="senha" type="password" placeholder="Senha" aria-label="Senha">
+    <button id="ver" type="button">Mostrar senha</button>
+    <button id="entrar" type="button">Entrar</button>
+    <p id="msg" role="status"></p>
+    <button id="cadastrar" type="button" style="border:1px solid var(--line);border-radius:999px;padding:11px;font-weight:700">Criar conta</button>
+    <button id="esqueci" type="button" style="text-decoration:underline;padding:6px;color:var(--muted);font-size:13px">Esqueci minha senha</button>
+    <button type="button" data-planos class="promo">Assine ou renove<small>Planos a partir de R$ 10,00</small></button>
+  </div>
+</div>
+
+<header>
+  <h1>AGOCINE</h1>
+  <input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes">
+  <button id="perfil" type="button" aria-label="Minha conta">A</button>
+  <div id="menu" hidden>
+    <b id="conta"></b>
+    <span id="vale"></span>
+    <button type="button" data-planos>Planos</button>
+    <button id="editar" type="button">Editar perfil</button>
+    <button id="sair" type="button">Sair da conta</button>
+  </div>
+</header>
+
+<div class="chips" id="tipos"></div>
+<div class="chips" id="generos"></div>
+
+<main>
+  <button type="button" data-planos id="renovar" class="promo" hidden></button>
+  <section id="hero"></section>
+  <div id="filas"></div>
+  <p id="vazio" hidden></p>
+</main>
+
+<section id="mural" hidden style="padding:14px 16px">
+  <h2>Mural</h2>
+  <p style="color:var(--muted);font-size:13.5px">Sugira um vídeo e vote nos preferidos.</p>
+  <input id="sugestao" maxlength="120" placeholder="Que vídeo você quer ver?" aria-label="Sugestão" style="width:100%;background:var(--surface);border:1px solid var(--line);padding:13px 16px;border-radius:12px;margin:14px 0 10px">
+  <button id="enviar" type="button" class="bt p" style="width:100%;padding:12px">Enviar sugestão</button>
+  <p id="msgMural" role="status" style="padding:10px 0;color:var(--muted);font-size:13px"></p>
+  <div id="ideias"></div>
+</section>
+
+<nav>
+  <button class="on" data-a="inicio" type="button"><i>🏠</i>Início</button>
+  <button data-a="lista" type="button"><i>🔖</i>Minha lista</button>
+  <button data-a="mural" type="button"><i>💬</i>Mural</button>
+</nav>
+
+<div id="tela" hidden>
+  <button id="voltar" type="button">‹ Voltar</button>
+  <div id="midia"></div>
+  <button id="girar" type="button" class="bt" style="margin:12px 16px 0">⤢ Girar / tela cheia</button>
+  <div id="info"></div>
+</div>
+
+<script>
+const A="https://archive.org/";
+let filmes=[];
+const $=s=>document.querySelector(s);
+const el=(tag,props={},...filhos)=>{const e=Object.assign(document.createElement(tag),props);e.append(...filhos);return e};
+let lista=[],aba="inicio";
+try{lista=JSON.parse(localStorage.getItem("agocine"))||[]}catch(e){}
+const salvo=f=>lista.includes(f.id);
+const txtLista=f=>salvo(f)?"✓ Na minha lista":"+ Minha lista";
+
+function botaoLista(f){
+  return el("button",{
+    className:"bt",textContent:txtLista(f),type:"button",
+    onclick:e=>{
+      lista=salvo(f)?lista.filter(i=>i!==f.id):[...lista,f.id];
+      try{localStorage.setItem("agocine",JSON.stringify(lista))}catch(x){}
+      e.target.textContent=txtLista(f);
+      desenhar();
+    }
+  });
+}
+const episodios=f=>filmes.filter(x=>x.tipo==="Séries"&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
+function card(f){
+  return el("button",{className:"card",type:"button",onclick:()=>abrir(f)},
+    el("img",{src:f.capa,alt:"",loading:"lazy"}),f.nome,el("small",{textContent:f.info||""}));
+}
+
+function abrir(f,{push=true}={}){
+  let m;
+  if(f.video){
+    m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
+    m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
+  }else{
+    m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
+  }
+  $("#midia").replaceChildren(m);
+  const abas=el("div",{className:"bts"});
+  if(f.trecho){
+    const trocar=(novo,b)=>{$("#midia").replaceChildren(novo);[...abas.children].forEach(x=>x.classList.toggle("p",x===b))};
+    const um=el("button",{className:"bt p",type:"button",textContent:"Filme",onclick:()=>trocar(m,um)});
+    const dois=el("button",{className:"bt",type:"button",textContent:"Trecho",onclick:()=>{
+      m.pause?.();
+      trocar(f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:"Trecho"}),dois);
+    }});
+    abas.append(um,dois);
+  }
+  $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info||""}),el("p",{textContent:f.desc||""}),botaoLista(f));
+  if(f.tipo==="Séries"){
+    const eps=episodios(f);let t=0;
+    for(const x of eps){
+      if((x.temp||1)!==t){t=x.temp||1;$("#info").append(el("h3",{textContent:"Temporada "+t}))}
+      $("#info").append(el("button",{
+        className:"bt"+(x.id===f.id?" p":""),type:"button",
+        textContent:x.ep?"Episódio "+x.ep:x.nome,
+        onclick:()=>abrir(x,{push:false})
+      }));
+    }
+  }
+  $("#tela").hidden=false;
+  if(push)history.pushState({player:1},"");
+}
+function fechar(){$("#tela").hidden=true;$("#midia").replaceChildren()}
+$("#voltar").onclick=()=>{fechar();if(history.state?.player)history.back()};
+window.addEventListener("popstate",()=>{if(!$("#tela").hidden)fechar()});
+
+let tipo="Tudo",gen="Todos";
+function chips(alvo,nomes,atual,escolher){
+  $(alvo).replaceChildren(...nomes.map(n=>el("button",{textContent:n,type:"button",className:n===atual?"on":"",onclick:()=>{escolher(n);desenhar()}})));
+}
+function desenhar(){
+  chips("#tipos",["Tudo","Filmes","Séries"],tipo,n=>tipo=n);
+  chips("#generos",["Todos","Em Alta","Ficção Científica","Ação","Aventura","Comédia","Terror","Drama","Romance","Animação"].filter(g=>g==="Todos"||filmes.some(f=>f.gen?.includes(g))),gen,n=>gen=n);
+  const q=$("#busca").value.trim().toLowerCase();
+  const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen?.includes(gen)));
+  $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
+  const unicos=vis.filter((f,i)=>f.tipo!=="Séries"||vis.findIndex(x=>x.tipo==="Séries"&&x.nome===f.nome)===i).map(f=>f.tipo==="Séries"?episodios(f)[0]:f);
+  const cats=[...new Set(unicos.map(f=>f.cat).filter(Boolean))];
+  $("#filas").replaceChildren(...cats.flatMap(c=>[el("h3",{textContent:c}),el("div",{className:"fila"},...unicos.filter(f=>f.cat===c).map(card))]));
+  $("#vazio").hidden=vis.length>0;
+  $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia. Abra um filme e toque em + Minha lista.";
+}
+$("#busca").oninput=desenhar;
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  aba=b.dataset.a;
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  desenhar();scrollTo(0,0);
+});
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signOut as sairDaConta,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {addDoc,updateDoc,arrayUnion,arrayRemove,getFirestore,doc,getDoc,getDocs,setDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const cfg={apiKey:"AIzaSyCdQVb7Yk59PPx1k38OOsHXvt_mJIpFHf4",authDomain:"agocine.firebaseapp.com",projectId:"agocine",storageBucket:"agocine.firebasestorage.app",messagingSenderId:"904504528393",appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s);
+const el=(tag,props={},...filhos)=>{const e=Object.assign(document.createElement(tag),props);e.append(...filhos);return e};
+const msg=(t,erro)=>{$("#msg").textContent=t;$("#msg").style.color=erro?"#e08a8a":""};
+auth.languageCode="pt-BR";
+
+const explicar=e=>({
+  "auth/invalid-credential":"E-mail ou senha incorretos.",
+  "auth/wrong-password":"E-mail ou senha incorretos.",
+  "auth/user-not-found":"E-mail ou senha incorretos.",
+  "auth/invalid-email":"Esse e-mail não está escrito corretamente.",
+  "auth/too-many-requests":"Muitas tentativas. Espere alguns minutos.",
+  "auth/network-request-failed":"Sem conexão. Confira sua internet."
+})[e.code]||"Não foi possível concluir. Tente de novo.";
+
+$("#ver").onclick=()=>{const i=$("#senha"),m=i.type==="password";i.type=m?"text":"password";$("#ver").textContent=m?"Ocultar senha":"Mostrar senha"};
+$("#perfil").onclick=()=>$("#menu").hidden=!$("#menu").hidden;
+$("#sair").onclick=()=>sairDaConta(auth).then(()=>location.reload());
+$("#entrar").onclick=()=>{
+  if(auth.currentUser){msg("Entrando…");carregar(auth.currentUser);return}
+  const email=$("#email").value.trim(),senha=$("#senha").value;
+  if(!email||!senha)return msg("Preencha o e-mail e a senha.",true);
+  msg("Entrando…");
+  signInWithEmailAndPassword(auth,email,senha).catch(e=>msg(explicar(e),true));
+};
+$("#esqueci").onclick=()=>{
+  const email=$("#email").value.trim();
+  if(!email)return msg("Escreva seu e-mail no campo acima e toque de novo.",true);
+  sendPasswordResetEmail(auth,email)
+    .then(()=>msg("Se esse e-mail tiver cadastro, você vai receber um link. Veja também o spam."))
+    .catch(e=>msg(explicar(e),true));
+};
+
+let relogio,chavePerfil="",perfil={};
+async function carregar(u,vez=1){
+  clearInterval(relogio);
+  if(!u){$("#login").hidden=false;return}
+  try{
+    const ac=await getDoc(doc(db,"acessos",u.uid));
+    if(!ac.exists())await setDoc(doc(db,"acessos",u.uid),{email:u.email,validade:Timestamp.fromMillis(0),pendente:true});
+    const fim=ac.exists()?ac.data().validade?.toDate():null;
+    if(!fim||fim<new Date()){
+      msg("Sua conta ainda não tem acesso ou venceu. Escolha um plano e envie o comprovante com o seu e-mail.",true);
+      $("#planos").hidden=false;
+      await signOut(auth);
+      return;
+    }
+    const q=await getDocs(collection(db,"filmes"));
+    const dias=Math.ceil((fim-new Date())/864e5);
+    $("#perfil").textContent=u.email[0].toUpperCase();
+    $("#conta").textContent=u.email;
+    $("#vale").textContent="Válido até "+fim.toLocaleDateString("pt-BR")+" ("+dias+(dias===1?" dia)":" dias)");
+    $("#renovar").hidden=dias>7;
+    $("#renovar").textContent=dias<=7?"Seu acesso vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"Renove ou estenda seu plano";
+    window.filmes=filmes=q.docs.map(d=>d.data()).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+    filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
+    montarCarrossel();
+    desenhar();
+    msg("");
+    $("#login").hidden=true;
+    chavePerfil="perfil-"+u.uid;
+    mostrarPerfil(u);
+    if(!perfil.nome)abrirPerfil();
+    relogio=setInterval(()=>{if(fim<new Date())location.reload()},60000);
+  }catch(e){
+    console.error(e);
+    if(vez<4){msg("Carregando, aguarde…");setTimeout(()=>{if(auth.currentUser===u)carregar(u,vez+1)},2000*vez);return}
+    msg("Não consegui carregar ("+(e.code||e.message)+"). Toque em Entrar para tentar de novo.",true);
+  }
+}
+
+let giro;
+function montarCarrossel(){
+  let listaHero=filmes.filter(f=>f.destaque);
+  if(!listaHero.length)listaHero=filmes.slice(0,5);
+  const hero=$("#hero");
+  const trilho=el("div",{id:"trilho"},...listaHero.map(f=>{
+    const c=el("div",{className:"slide"},
+      el("span",{className:"tag",textContent:"EM DESTAQUE"}),
+      el("h2",{textContent:f.nome}),
+      el("p",{textContent:f.info||""}),
+      el("div",{className:"bts"},
+        el("button",{className:"bt p",type:"button",textContent:"▶ Assistir",onclick:()=>abrir(f)}),
+        botaoLista(f)
+      )
+    );
+    c.style.backgroundImage=`linear-gradient(rgba(8,10,15,.18),rgba(8,10,15,.48) 45%,rgba(8,10,15,.94)),url("${f.capa}")`;
+    return c;
+  }));
+  const pontos=el("div",{id:"pontos"},...listaHero.map(()=>el("i")));
+  hero.replaceChildren(trilho,pontos);
+  let atual=0;
+  const ir=n=>{const c=trilho.children[n];if(c)trilho.scrollTo({left:c.offsetLeft-(trilho.clientWidth-c.clientWidth)/2,behavior:"smooth"})};
+  const marcar=()=>{
+    const meio=trilho.scrollLeft+trilho.clientWidth/2;
+    const dist=[...trilho.children].map(c=>Math.abs(c.offsetLeft+c.clientWidth/2-meio));
+    atual=dist.indexOf(Math.min(...dist));
+    [...trilho.children].forEach((c,k)=>c.classList.toggle("meio",k===atual));
+    [...pontos.children].forEach((p,k)=>p.classList.toggle("on",k===atual));
+  };
+  trilho.onscroll=marcar;
+  requestAnimationFrame(marcar);
+  let toque=0;
+  trilho.onpointerdown=trilho.ontouchstart=trilho.ontouchmove=()=>toque=Date.now();
+  clearInterval(giro);
+  giro=setInterval(()=>{if(listaHero.length>1&&!hero.hidden&&$("#tela").hidden&&Date.now()-toque>6000)ir((atual+1)%listaHero.length)},4500);
+}
+
+const lerPerfil=()=>{try{return JSON.parse(localStorage.getItem(chavePerfil))||{}}catch(e){return {}}};
+function pintar(alvo,p,letra){
+  alvo.style.backgroundImage=p.foto?`url("${p.foto}")`:"";
+  alvo.style.backgroundSize="cover";
+  alvo.textContent=p.foto?"":(p.nome||letra||"?")[0].toUpperCase();
+}
+function mostrarPerfil(u){
+  perfil=lerPerfil();
+  pintar($("#perfil"),perfil,u.email);
+  $("#conta").textContent=perfil.nome||u.email;
+}
+function abrirPerfil(){
+  perfil=lerPerfil();
+  $("#apelido").value=perfil.nome||"";
+  pintar($("#previa"),perfil,auth.currentUser.email);
+  $("#menu").hidden=true;
+  $("#edperfil").hidden=false;
+}
+$("#editar").onclick=abrirPerfil;
+$("#pular").onclick=()=>$("#edperfil").hidden=true;
+$("#foto").onchange=e=>{
+  const arq=e.target.files[0];if(!arq)return;
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement("canvas");c.width=c.height=240;
+    const l=Math.min(img.width,img.height);
+    c.getContext("2d").drawImage(img,(img.width-l)/2,(img.height-l)/2,l,l,0,0,240,240);
+    perfil.foto=c.toDataURL("image/jpeg",.8);
+    pintar($("#previa"),perfil);
+    URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(arq);
+};
+$("#salvarPerfil").onclick=()=>{
+  perfil.nome=$("#apelido").value.trim();
+  try{localStorage.setItem(chavePerfil,JSON.stringify(perfil))}catch(e){}
+  mostrarPerfil(auth.currentUser);
+  $("#edperfil").hidden=true;
+};
+$("#cadastrar").onclick=()=>{
+  const email=$("#email").value.trim(),senha=$("#senha").value;
+  if(!email||senha.length<6)return msg("Para criar a conta, digite seu e-mail e uma senha com 6 ou mais e toque em Criar conta.",true);
+  msg("Criando sua conta…");
+  createUserWithEmailAndPassword(auth,email,senha).catch(e=>msg(e.code==="auth/email-already-in-use"?"Esse e-mail já tem conta. Toque em Entrar.":explicar(e),true));
+};
+
+const aviso=t=>$("#msgMural").textContent=t;
+async function verMural(){
+  try{
+    const q=await getDocs(collection(db,"mural")),eu=auth.currentUser.uid;
+    const itens=q.docs.map(d=>({ref:d.ref,...d.data()})).sort((a,b)=>(b.votos?.length||0)-(a.votos?.length||0));
+    $("#ideias").replaceChildren(...itens.map(x=>{
+      const votos=x.votos||[];
+      const votei=votos.includes(eu);
+      const b=el("button",{
+        className:"bt"+(votei?" p":""),type:"button",textContent:"👍 "+votos.length,
+        onclick:async()=>{
+          b.disabled=true;
+          try{await updateDoc(x.ref,{votos:votei?arrayRemove(eu):arrayUnion(eu)});await verMural()}
+          catch(e){b.disabled=false;aviso("Não foi possível votar.")}
+        }
+      });
+      b.style.flex="none";
+      const cx=el("div",{},el("b",{textContent:x.texto}),el("p",{textContent:"por "+x.nome}));
+      cx.style.flex="1";cx.style.fontSize="13.5px";
+      const item=el("div",{},cx,b);
+      item.style.cssText="display:flex;gap:12px;align-items:center;background:#10131b;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px 16px;margin-bottom:10px";
+      return item;
+    }));
+    if(!itens.length)$("#ideias").textContent="Nenhuma sugestão ainda. Seja o primeiro!";
+  }catch(e){aviso("Não foi possível abrir o mural.")}
+}
+$("#enviar").onclick=async()=>{
+  const texto=$("#sugestao").value.trim();if(!texto)return aviso("Escreva sua sugestão.");
+  try{
+    await addDoc(collection(db,"mural"),{texto,nome:(perfil.nome||"Cliente").slice(0,20),uid:auth.currentUser.uid,votos:[]});
+    $("#sugestao").value="";
+    aviso("Sugestão enviada!");
+    await verMural();
+  }catch(e){aviso("Não foi possível enviar.")}
+};
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+  const m=b.dataset.a==="mural";
+  document.body.classList.toggle("nomural",m);
+  $("#mural").hidden=!m;
+  if(m){aviso("");verMural()}
+}));
+onAuthStateChanged(auth,carregar);
+</script>
+
+<script>
+document.querySelectorAll("[data-planos]").forEach(b=>b.onclick=()=>{document.getElementById("planos").hidden=false});
+document.getElementById("fecharPlanos").onclick=()=>{document.getElementById("planos").hidden=true};
+document.getElementById("copiar").onclick=e=>{
+  const txt=document.getElementById("chave").textContent;
+  navigator.clipboard?.writeText(txt)
+    .then(()=>e.target.textContent="Chave copiada ✓")
+    .catch(()=>e.target.textContent="Segure na chave para copiar");
+};
+
+(()=>{
+  const caixa=document.getElementById("midia");
+  let inicio=null,ultimo=0,brilho=1,some;
+  const dica=t=>{
+    let d=document.getElementById("dica");
+    if(!d){d=document.createElement("div");d.id="dica";caixa.append(d)}
+    d.textContent=t;clearTimeout(some);some=setTimeout(()=>d.remove(),900);
+  };
+  document.getElementById("girar").onclick=async()=>{
+    try{await caixa.requestFullscreen();await screen.orientation.lock("landscape")}
+    catch(e){if(!document.fullscreenElement)dica("Use o botão de tela cheia do player")}
+  };
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)try{screen.orientation.unlock()}catch(e){}});
+  caixa.addEventListener("pointerdown",e=>{
+    const v=e.target;if(v.tagName!=="VIDEO")return;
+    v.controlsList?.add("nofullscreen");
+    const r=v.getBoundingClientRect();
+    if(e.clientY>r.bottom-60)return;
+    inicio={x:e.clientX,y:e.clientY,dir:e.clientX>r.left+r.width/2,vol:v.volume,bri:brilho,alt:r.height,mexeu:false};
+  });
+  caixa.addEventListener("pointermove",e=>{
+    if(!inicio||!document.fullscreenElement)return;
+    const v=e.target,d=(inicio.y-e.clientY)/inicio.alt;
+    if(!inicio.mexeu&&Math.abs(inicio.y-e.clientY)<15)return;
+    inicio.mexeu=true;
+    if(inicio.dir){v.volume=Math.min(1,Math.max(0,inicio.vol+d));v.muted=false;dica("Volume "+Math.round(v.volume*100)+"%")}
+    else{brilho=Math.min(1.5,Math.max(.3,inicio.bri+d));v.style.filter="brightness("+brilho+")";dica("Brilho "+Math.round(brilho*100)+"%")}
+  });
+  caixa.addEventListener("pointerup",e=>{
+    if(!inicio)return;const i=inicio;inicio=null;
+    if(i.mexeu)return;
+    const agora=Date.now();
+    if(agora-ultimo<300){const v=e.target;v.currentTime+=i.dir?10:-10;dica(i.dir?"+10 s ⏩":"⏪ -10 s");ultimo=0}
+    else ultimo=agora;
+  });
+  caixa.addEventListener("pointercancel",()=>inicio=null);
+  caixa.addEventListener("dblclick",e=>e.preventDefault(),true);
+})();
+
+(()=>{
+  const camadas=[document.body,document.getElementById("login")].map(p=>{
+    const d=document.createElement("div");d.className="fundo";d.setAttribute("aria-hidden","true");p.prepend(d);return d;
+  });
+  let total=0;
+  const incluir=criar=>{
+    for(const c of camadas){const m=criar();c.append(m);if(c.children.length===1)m.classList.add("ativo")}
+    total++;
+  };
+  for(let n=1;n<=5;n++){
+    const t=new Image();
+    t.onload=()=>incluir(()=>Object.assign(new Image(),{src:t.src,alt:""}));
+    t.src="fundo"+n+".jpg";
+  }
+  let k=0;
+  setInterval(()=>{
+    if(total<2)return;k++;
+    for(const c of camadas)[...c.children].forEach((m,j)=>m.classList.toggle("ativo",j===k%c.children.length));
+  },6000);
+})();
+</script>
+</body>
+</html>
