@@ -311,9 +311,70 @@ nav button.on{
 }
 .acoes-conf{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .acoes-conf .bt{text-decoration:none;text-align:center}
+
+#avisoInicial{
+  z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;
+  background:radial-gradient(circle at 50% 0%,rgba(216,184,120,.16),transparent 55%),var(--bg);
+}
+#caixaAviso{
+  position:relative;width:100%;max-width:440px;
+  background:rgba(16,19,27,.94);backdrop-filter:blur(18px);
+  border:1px solid var(--line-gold);border-radius:24px;padding:26px 22px;
+  display:grid;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.65);
+}
+#fecharAvisoX{
+  position:absolute;top:16px;right:16px;
+  width:36px;height:36px;border-radius:999px;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
+  color:var(--text);font-size:16px;font-weight:700;line-height:1;
+}
+#fecharAvisoX:hover{border-color:var(--line-gold);color:var(--gold-soft)}
+#caixaAviso .selo{
+  justify-self:start;font-size:10.5px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold-soft);
+  border:1px solid var(--line-gold);background:rgba(216,184,120,.1);
+  padding:4px 10px;border-radius:999px;
+}
+#caixaAviso h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700;line-height:1.1}
+#caixaAviso .texto-aviso{
+  white-space:pre-line;color:var(--text);font-size:14.5px;line-height:1.6;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  border-radius:16px;padding:16px;
+}
+#pixAvisoBox{
+  display:grid;gap:8px;background:rgba(216,184,120,.08);
+  border:1px solid var(--line-gold);border-radius:16px;padding:14px;
+}
+#pixAvisoChave{
+  user-select:all;word-break:break-all;font-size:12.5px;color:var(--gold-soft);
+  background:rgba(8,10,15,.65);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+}
+#acoesAviso{display:grid;gap:10px;margin-top:4px}
 </style>
 </head>
 <body>
+
+<div id="avisoInicial" class="modal" hidden>
+  <div id="caixaAviso">
+    <button id="fecharAvisoX" type="button" aria-label="Fechar anúncio e ir para o menu principal">✕</button>
+    <span class="selo">Aviso do Criador</span>
+    <h2>Antes de entrar no AgoCine</h2>
+    <div class="texto-aviso">aceito que melhore , meu português é fraco
+Aviso, esse site é novo
+Postaremos 3 filmes por dia.
+Vamos dar prioridade fimes do mural.
+Doe para o aplicativo e a have Pix</div>
+    <div id="pixAvisoBox">
+      <b style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Chave Pix para doação</b>
+      <div id="pixAvisoChave">6025eb2c-9f6a-4b52-a38e-cdaad765631d</div>
+      <button id="copiarAvisoPix" type="button" class="bt" style="width:100%">Copiar chave Pix</button>
+    </div>
+    <div id="acoesAviso">
+      <button id="continuarAviso" type="button" class="bt p" style="padding:13px">Entendi, ir para o AgoCine</button>
+    </div>
+  </div>
+</div>
 
 <div id="planos" class="modal" hidden>
   <button id="fecharPlanos" type="button" style="align-self:flex-start;color:var(--muted)">‹ Voltar</button>
@@ -590,7 +651,28 @@ async function carregar(u,vez=1){
     $("#login").hidden=true;
     chavePerfil="perfil-"+u.uid;
     mostrarPerfil(u);
-    if(!perfil.nome)abrirPerfil();
+    const chaveAviso="agocine-aviso-visto-"+u.uid;
+    let avisoVisto=false;
+    try{avisoVisto=sessionStorage.getItem(chaveAviso)==="1"}catch(e){}
+    const fecharAvisoParaMenu=()=>{
+      try{sessionStorage.setItem(chaveAviso,"1")}catch(e){}
+      $("#avisoInicial").hidden=true;
+      $("#edperfil").hidden=true;
+      $("#planos").hidden=true;
+      aba="inicio";
+      document.body.classList.remove("nomural");
+      $("#mural").hidden=true;
+      document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.a==="inicio"));
+      desenhar();
+      scrollTo(0,0);
+    };
+    if(!avisoVisto){
+      $("#avisoInicial").hidden=false;
+      $("#continuarAviso").onclick=fecharAvisoParaMenu;
+      $("#fecharAvisoX").onclick=fecharAvisoParaMenu;
+    }else if(!perfil.nome){
+      abrirPerfil();
+    }
     relogio=setInterval(()=>{if(fim<new Date())location.reload()},60000);
   }catch(e){
     console.error(e);
@@ -906,6 +988,18 @@ document.getElementById("copiar").onclick=e=>{
     if(total<2)return;k++;
     for(const c of camadas)[...c.children].forEach((m,j)=>m.classList.toggle("ativo",j===k%c.children.length));
   },6000);
+})();
+</script>
+<script>
+(()=>{
+  const b=document.getElementById("copiarAvisoPix");
+  if(!b)return;
+  b.onclick=()=>{
+    const txt=document.getElementById("pixAvisoChave").textContent.trim();
+    navigator.clipboard?.writeText(txt)
+      .then(()=>b.textContent="Chave Pix copiada ✓")
+      .catch(()=>b.textContent="Segure na chave para copiar");
+  };
 })();
 </script>
 </body>
