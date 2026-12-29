@@ -524,6 +524,7 @@ function card(f){
 }
 
 function abrir(f,{push=true}={}){
+  window.AgoCineAds?.onCliqueFilme();
   let m;
   if(f.video){
     m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
@@ -609,6 +610,7 @@ const AD_INTERVAL_MS=20*60*1000;
 
 let sessaoVipAtiva=false;
 let playerAdTimer=null;
+let ultimoCliqueAnuncio=0;
 
 function injectAdScript(src,{forceReload=false}={}){
   if(!src||src.startsWith("COLE_AQUI_"))return false;
@@ -632,23 +634,35 @@ function pararTimersFilme(){
   clearInterval(playerAdTimer);
   playerAdTimer=null;
 }
-function dispararAnuncioFilme(){
-  if(sessaoVipAtiva)return;
-  const popOk=injectAdScript(POPUNDER_SCRIPT_SRC,{forceReload:true});
-  if(popOk)return;
+function abrirSmartlinkNoClique(){
+  if(sessaoVipAtiva)return false;
+  injectAdScript(POPUNDER_SCRIPT_SRC);
   if(SMARTLINK_URL&&!SMARTLINK_URL.startsWith("COLE_AQUI_")){
-    const win=window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
-    if(win)return;
+    try{
+      const win=window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
+      if(win)return true;
+    }catch(e){}
+  }
+  $("#avisoInicial").hidden=false;
+  return false;
+}
+function dispararAnuncioCiclo(){
+  if(sessaoVipAtiva)return;
+  injectAdScript(POPUNDER_SCRIPT_SRC,{forceReload:true});
+  if(SMARTLINK_URL&&!SMARTLINK_URL.startsWith("COLE_AQUI_")){
+    try{
+      const win=window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
+      if(win)return;
+    }catch(e){}
   }
   $("#avisoInicial").hidden=false;
 }
 function iniciarTimersFilme(){
   pararTimersFilme();
   if(sessaoVipAtiva)return;
-  dispararAnuncioFilme();
   playerAdTimer=setInterval(()=>{
     if(!document.hidden&&!$("#tela").hidden){
-      dispararAnuncioFilme();
+      dispararAnuncioCiclo();
     }
   },AD_INTERVAL_MS);
 }
@@ -659,6 +673,13 @@ window.AgoCineAds={
       removeAdScripts();
       pararTimersFilme();
     }
+  },
+  onCliqueFilme(){
+    if(sessaoVipAtiva)return;
+    const agora=Date.now();
+    if(agora-ultimoCliqueAnuncio<1500)return;
+    ultimoCliqueAnuncio=agora;
+    abrirSmartlinkNoClique();
   },
   onAbrirFilme(){
     iniciarTimersFilme();
@@ -695,7 +716,7 @@ $("#esqueci").onclick=()=>{
     .catch(e=>msg(explicar(e),true));
 };
 
-let relogio,adTimer,chavePerfil="",perfil={};
+let relogio,chavePerfil="",perfil={};
 function toDateSafe(v){
   if(!v)return null;
   if(typeof v.toDate==="function")return v.toDate();
@@ -703,18 +724,9 @@ function toDateSafe(v){
   return Number.isNaN(d.getTime())?null:d;
 }
 function iniciarCicloAnuncios(isVip){
-  clearInterval(adTimer);
   if(isVip){removeAdScripts();pararTimersFilme();return}
   injectAdScript(SOCIALBAR_SCRIPT_SRC);
-  adTimer=setInterval(()=>{
-    const popOk=injectAdScript(POPUNDER_SCRIPT_SRC,{forceReload:true});
-    if(popOk)return;
-    if(SMARTLINK_URL&&!SMARTLINK_URL.startsWith("COLE_AQUI_")){
-      window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
-      return;
-    }
-    $("#avisoInicial").hidden=false;
-  },AD_INTERVAL_MS);
+  injectAdScript(POPUNDER_SCRIPT_SRC);
 }
 
 async function carregar(u,vez=1){
@@ -740,7 +752,7 @@ async function carregar(u,vez=1){
       $("#renovar").hidden=dias>7;
       $("#renovar").textContent=dias<=7?"Seu VIP vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"Renove ou estenda seu plano";
     }else{
-      $("#vale").textContent="Acesso gratuito (anúncio no início e a cada 20 min)";
+      $("#vale").textContent="Acesso gratuito (anúncio ao clicar e a cada 20 min)";
       $("#renovar").hidden=false;
       $("#renovar").textContent="Assine o VIP para remover anúncios";
     }
