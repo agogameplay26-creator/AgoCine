@@ -1306,9 +1306,11 @@ async function carregar(u,vez=1){
     const q=await getDocs(collection(db,"filmes"));
     $("#perfil").textContent=u.email[0].toUpperCase();
     $("#conta").textContent=u.email;
-    const teveVipAntes=!!(vipAte||fim);
+    const teveVipAntes=!!(expiraEm||vipAte||(fim&&fim.getTime()>0));
+    // maior data entre o campo novo (expiraEm) e os antigos
+    const fimVip=[dados.ativo===true?expiraEm:null,vipAte,fim].filter(Boolean).sort((a,b)=>b-a)[0]||null;
     if(vipAtivo){
-      const refData=vipAte&&vipAte>agora?vipAte:fim;
+      const refData=fimVip;
       const dias=Math.max(1,Math.ceil((refData-agora)/864e5));
       $("#vale").textContent="VIP ativo até "+refData.toLocaleDateString("pt-BR")+" ("+dias+(dias===1?" dia)":" dias)");
       $("#renovar").hidden=dias>7;
@@ -1364,7 +1366,7 @@ async function carregar(u,vez=1){
 
     relogio=setInterval(()=>{
       const now=new Date();
-      const curVip=(vipAte&&vipAte>now)||(fim&&fim>now);
+      const curVip=!!(fimVip&&fimVip>now);
       window.AgoCineAds?.setVip(curVip);
       if(!curVip){
         $("#vale").textContent=teveVipAntes
