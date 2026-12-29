@@ -53,6 +53,7 @@ button{cursor:pointer;background:var(--red);border:0;font-weight:700;border-radi
 button:hover{filter:brightness(1.08)}
 button.sec{background:var(--panel-2);border:1px solid var(--line)}
 button.danger{background:rgba(248,113,113,.16);color:#fecaca;border:1px solid rgba(248,113,113,.45)}
+button.warn{background:rgba(251,191,36,.16);color:#fde68a;border:1px solid rgba(251,191,36,.45)}
 button.sm{width:auto;padding:7px 12px;font-size:12.5px;margin:0}
 .topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .topo p{margin:0;color:var(--muted);font-size:13px}
@@ -119,6 +120,7 @@ li{
     <input id="asenha" type="text" placeholder="Senha inicial (6 ou mais)">
     <label>Vale até <input id="data" type="date"></label>
     <div class="prazos">
+      <button type="button" class="sec" data-d="-1">Ontem (vencido)</button>
       <button type="button" class="sec" data-d="30">30 dias</button>
       <button type="button" class="sec" data-d="90">90 dias</button>
     </div>
@@ -357,8 +359,20 @@ function renderAcessos(){
         if(!v)return aviso("Escolha a data em Vale até (aba Novo).");
         await setDoc(d.ref,{email:x.email||ADMIN_EMAIL,validade:v});
         await listar();
+        const dataEscolhida=v.toDate();
+        aviso((x.email||d.id)+" atualizado para "+dataEscolhida.toLocaleDateString("pt-BR")+(dataEscolhida<new Date()?" (vencido).":"."));
       }]
     ];
+    if (!adminDoc) {
+      btns.push(["Vencer agora (teste)",async()=>{
+        const ontem=new Date();
+        ontem.setDate(ontem.getDate()-1);
+        ontem.setHours(23,59,59,0);
+        await setDoc(d.ref,{email:x.email||ADMIN_EMAIL,validade:Timestamp.fromDate(ontem)});
+        await listar();
+        aviso((x.email||d.id)+" definido como vencido ("+ontem.toLocaleDateString("pt-BR")+") para teste.");
+      },"warn"]);
+    }
     if (!adminDoc) {
       btns.push(["Bloquear",async()=>{
         if(!confirm("Bloquear "+(x.email||d.id)+"?"))return;
