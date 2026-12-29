@@ -85,7 +85,7 @@ li{
 <body>
 
 <header class="topbar">
-  <h1>AgoCine Admin <span class="badge">v13</span></h1>
+  <h1>AgoCine Admin <span class="badge">v14</span></h1>
   <p id="aviso" role="status"></p>
 </header>
 
@@ -157,24 +157,28 @@ li{
   </section>
 
   <section id="aba-filmes" class="card-box" hidden>
-    <h2>Filmes</h2>
+    <h2>Filmes, Séries e Novelas</h2>
     <input id="link" type="url" placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4">
     <input id="capa" type="url" placeholder="Link da capa (opcional)">
     <input id="nome" placeholder="Nome">
-    <select id="tipo"><option>Filmes</option><option>Séries</option></select>
+    <select id="tipo">
+      <option>Filmes</option>
+      <option>Séries</option>
+      <option>Novelas</option>
+    </select>
     <select id="gen"><option>Em Alta</option><option>Ficção Científica</option><option>Ação</option><option>Aventura</option><option>Comédia</option><option>Terror</option><option>Drama</option><option>Romance</option><option>Animação</option></select>
     <div class="prazos">
-      <input id="temp" type="number" min="1" placeholder="Temporada">
-      <input id="ep" type="number" min="1" placeholder="Episódio">
+      <input id="temp" type="number" min="1" placeholder="Temporada / Fase">
+      <input id="ep" type="number" min="1" placeholder="Episódio / Capítulo">
     </div>
-    <p class="nota">Temporada e episódio: só para séries. Use o mesmo Nome em todos os episódios.</p>
+    <p class="nota">Temporada e episódio: para séries e novelas. Use o mesmo Nome em todos os episódios/capítulos.</p>
     <textarea id="sinopse" rows="4" placeholder="Sinopse (opcional)"></textarea>
     <input id="trecho" type="url" placeholder="Link do trecho (opcional)">
     <div class="prazos">
       <button id="add" type="button">Adicionar filme</button>
       <button id="importar" class="sec" type="button">Importar filmes.json</button>
     </div>
-    <input id="filtroFilmes" type="search" placeholder="Filtrar filmes ou episódios…">
+    <input id="filtroFilmes" type="search" placeholder="Filtrar filmes, séries, novelas ou capítulos…">
     <ul id="itens"></ul>
   </section>
 </main>
@@ -195,10 +199,10 @@ const cfg = {
   appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"
 };
 
-const app = initializeApp(cfg,"painel_v13");
+const app = initializeApp(cfg,"painel_v14");
 const auth = getAuth(app);
 const db = getFirestore(app);
-const segundo = getAuth(initializeApp(cfg,"criar_v13"));
+const segundo = getAuth(initializeApp(cfg,"criar_v14"));
 
 const $ = s => document.querySelector(s);
 const aviso = t => $("#aviso").textContent = t;
@@ -220,22 +224,27 @@ document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>abrirAba(b.data
 
 async function renovar(ref,email,fim,n){
   const d=somar(fim>new Date()?fim:new Date(),n);
-  await setDoc(ref,{email,validade:Timestamp.fromDate(d)});
+  await setDoc(ref,{email:email||ADMIN_EMAIL,validade:Timestamp.fromDate(d)});
   await listar();
-  aviso(email+" liberado até "+d.toLocaleDateString("pt-BR")+".");
+  aviso((email||ADMIN_EMAIL)+" liberado até "+d.toLocaleDateString("pt-BR")+".");
+}
+
+function isAdminDoc(docSnap){
+  const x = docSnap.data() || {};
+  const email = (x.email || "").toLowerCase();
+  return docSnap.id === ADMIN_UID || email === ADMIN_EMAIL;
 }
 
 async function excluirCliente(docSnap){
-  const x = docSnap.data() || {};
-  const email = (x.email || "").toLowerCase();
-  if (docSnap.id === ADMIN_UID || email === ADMIN_EMAIL) {
+  if (isAdminDoc(docSnap)) {
     return aviso("Bloqueado: não é permitido excluir a conta principal do administrador.");
   }
+  const x = docSnap.data() || {};
   const rotulo = x.email || ("ID " + docSnap.id);
   if (!confirm("Excluir permanentemente o registro de " + rotulo + " em acessos?")) return;
   await deleteDoc(docSnap.ref);
   await listar();
-  aviso("Registro removido de acessos: " + rotulo + ". (Se precisar apagar o login, remova também em Authentication.)");
+  aviso("Registro removido de acessos: " + rotulo + ".");
 }
 
 function linha(titulo, sub, status, botoes){
@@ -284,6 +293,7 @@ function renderAcessos(){
   const pendentes = docs.filter(d=>d.data().pendente);
   const parados = docs.filter(d=>d.data().bloqueado);
   const bugados = docs.filter(d=>{
+    if (isAdminDoc(d)) return false;
     const x = d.data() || {};
     const fim = x.validade?.toDate ? x.validade.toDate() : null;
     return !x.email || (!x.pendente && !x.bloqueado && (!fim || Number.isNaN(fim.getTime()) || fim.getTime() === 0));
@@ -301,59 +311,68 @@ function renderAcessos(){
   });
 
   $("#total").textContent = filtrados.length
-    ? filtrados.length + " cliente(s) exibido(s) de " + ativos.length + " ativo(s)."
+    ? filtrados.length + " registro(s) exibido(s) de " + ativos.length + " ativo(s)."
     : "Nenhum cliente ativo encontrado.";
 
   $("#pend").replaceChildren(...pendentes.map(d=>{
     const x = d.data() || {};
-    return linha(x.email || "(sem e-mail)", "ID: " + d.id, {cls:"warn",text:"Pendente"}, [
+    const btns = [
       ["Liberar 30 dias",()=>renovar(d.ref,x.email,new Date(),30)],
-      ["Liberar 90 dias",()=>renovar(d.ref,x.email,new Date(),90)],
-      ["Excluir",()=>excluirCliente(d),"danger"]
-    ]);
+      ["Liberar 90 dias",()=>renovar(d.ref,x.email,new Date(),90)]
+    ];
+    if (!isAdminDoc(d)) btns.push(["Excluir",()=>excluirCliente(d),"danger"]);
+    return linha(x.email || "(sem e-mail)", "ID: " + d.id, {cls:"warn",text:"Pendente"}, btns);
   }));
 
   $("#bloq").replaceChildren(...parados.map(d=>{
     const x = d.data() || {};
-    return linha(x.email || "(sem e-mail)", "ID: " + d.id, {cls:"bad",text:"Bloqueado"}, [
+    const btns = [
       ["Desbloquear",async()=>{
         await setDoc(d.ref,{email:x.email,validade:x.antes||x.validade});
         await listar();abrirAba("clientes");
         aviso((x.email||d.id)+" desbloqueado.");
-      }],
-      ["Excluir",()=>excluirCliente(d),"danger"]
-    ]);
+      }]
+    ];
+    if (!isAdminDoc(d)) btns.push(["Excluir",()=>excluirCliente(d),"danger"]);
+    return linha(x.email || "(sem e-mail)", "ID: " + d.id, {cls:"bad",text:"Bloqueado"}, btns);
   }));
 
   $("#amigos").replaceChildren(...filtrados.map(d=>{
     const x = d.data() || {};
+    const adminDoc = isAdminDoc(d);
     const fim = x.validade?.toDate ? x.validade.toDate() : null;
     const valido = fim && !Number.isNaN(fim.getTime()) && fim.getTime() > 0;
     const vencido = valido && fim < new Date();
-    const status = !x.email || !valido
-      ? {cls:"bad",text:"Registro bugado"}
-      : vencido ? {cls:"warn",text:"Vencido"} : {cls:"ok",text:"Ativo"};
+    const status = adminDoc
+      ? {cls:"ok",text:"Conta Admin"}
+      : (!x.email || !valido)
+        ? {cls:"bad",text:"Registro bugado"}
+        : vencido ? {cls:"warn",text:"Vencido"} : {cls:"ok",text:"Ativo"};
+
+    const btns = [
+      ["+30 dias",()=>renovar(d.ref,x.email,valido?fim:new Date(),30)],
+      ["+90 dias",()=>renovar(d.ref,x.email,valido?fim:new Date(),90)],
+      ["Usar nova data",async()=>{
+        const v=validade();
+        if(!v)return aviso("Escolha a data em Vale até (aba Novo).");
+        await setDoc(d.ref,{email:x.email||ADMIN_EMAIL,validade:v});
+        await listar();
+      }]
+    ];
+    if (!adminDoc) {
+      btns.push(["Bloquear",async()=>{
+        if(!confirm("Bloquear "+(x.email||d.id)+"?"))return;
+        await setDoc(d.ref,{email:x.email,bloqueado:true,antes:x.validade,validade:Timestamp.fromMillis(0)});
+        await listar();aviso((x.email||d.id)+" bloqueado.");
+      }]);
+      btns.push(["Excluir",()=>excluirCliente(d),"danger"]);
+    }
 
     return linha(
-      x.email || "(sem e-mail)",
+      x.email || (adminDoc ? ADMIN_EMAIL : "(sem e-mail)"),
       "ID: " + d.id + (valido ? " · até " + fim.toLocaleDateString("pt-BR") : " · validade ausente"),
       status,
-      [
-        ["+30 dias",()=>renovar(d.ref,x.email,valido?fim:new Date(),30)],
-        ["+90 dias",()=>renovar(d.ref,x.email,valido?fim:new Date(),90)],
-        ["Usar nova data",async()=>{
-          const v=validade();
-          if(!v)return aviso("Escolha a data em Vale até (aba Novo).");
-          await setDoc(d.ref,{email:x.email,validade:v});
-          await listar();
-        }],
-        ["Bloquear",async()=>{
-          if(!confirm("Bloquear "+(x.email||d.id)+"?"))return;
-          await setDoc(d.ref,{email:x.email,bloqueado:true,antes:x.validade,validade:Timestamp.fromMillis(0)});
-          await listar();aviso((x.email||d.id)+" bloqueado.");
-        }],
-        ["Excluir",()=>excluirCliente(d),"danger"]
-      ]
+      btns
     );
   }));
 }
