@@ -370,16 +370,24 @@ nav button.on{
 }
 #adVideoTimer{font-size:13px;font-weight:800;color:var(--text)}
 #adVideoStage{
-  position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;
-  background:#05070c;border:1px solid var(--line);display:grid;place-items:center;
+  position:relative;min-height:180px;width:100%;border-radius:14px;overflow:hidden;
+  background:#05070c;border:1px solid var(--line);display:grid;place-items:center;padding:10px;
 }
 #adVideoPlayer{width:100%;height:100%;object-fit:cover;display:block}
 #adVideoFallback{
-  padding:16px;text-align:center;display:grid;gap:10px;place-items:center;
+  width:100%;padding:12px;text-align:center;display:grid;gap:10px;place-items:center;
 }
-#adVideoFallback p{font-size:13.5px;color:#d8d5cc}
+#adVideoFallback p{font-size:13px;color:#d8d5cc}
+#adBanner{width:100%;min-height:140px;display:grid;place-items:center;background:#0e1118;border-radius:12px;overflow:hidden}
 #adVideoActions{display:grid;gap:8px}
 #adVideoFechar:disabled{opacity:.45;cursor:not-allowed}
+
+#boxPublicidade{margin:28px 16px 8px}
+#slotPublicidade{
+  min-height:220px;border-radius:16px;background:var(--surface);
+  border:1px solid var(--line);padding:12px;display:grid;place-items:center;overflow:hidden;
+}
+#statusPublicidade{color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -410,11 +418,14 @@ Muito obrigado pela força e boa sessão! 🙌</div>
   <div id="adVideoBox">
     <div id="adVideoTop">
       <span id="adVideoBadge">Patrocinador • Assista para liberar</span>
-      <span id="adVideoTimer">Aguarde 15s</span>
+      <span id="adVideoTimer">Aguarde 30s</span>
     </div>
     <div id="adVideoStage">
       <video id="adVideoPlayer" playsinline muted autoplay preload="auto"></video>
-      <div id="adVideoFallback" hidden><p>Seu vídeo começa em instantes. Assine o VIP para assistir sem anúncios.</p><div id="adBanner"></div></div>
+      <div id="adVideoFallback" hidden>
+        <div id="adBanner"></div>
+        <a id="adVideoSponsorLink" class="bt p" href="https://directyp.org/4/ae93bb7725144473ff19bb8fa326d306" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Abrir patrocinador</a>
+      </div>
     </div>
     <div id="adVideoActions">
       <button id="adVideoFechar" type="button" class="bt p" disabled style="padding:12px">Aguarde o tempo acabar…</button>
@@ -516,10 +527,12 @@ Muito obrigado pela força e boa sessão! 🙌</div>
   <section id="hero"></section>
   <div id="filas"></div>
   <p id="vazio" hidden></p>
-<aside aria-label="Publicidade" style="margin:28px 16px 8px">
-<small style="opacity:.7">Publicidade</small>
-<iframe title="Publicidade" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:320px;border:0" srcdoc='<body style="margin:0;background:transparent"><script async data-cfasync="false" src="https://bancadeltempoidea.org/21/94e8524b622bc7950ab227fbcfb673a6"></script><div id="container-94e8524b622bc7950ab227fbcfb673a6"></div></body>'></iframe>
-</aside>
+  <aside id="boxPublicidade" aria-label="Publicidade" hidden>
+    <small style="opacity:.7;display:block;margin-bottom:6px">Publicidade</small>
+    <div id="slotPublicidade">
+      <div id="container-94e8524b622bc7950ab227fbcfb673a6"></div>
+    </div>
+  </aside>
 </main>
 
 <section id="mural" hidden style="padding:14px 16px">
@@ -546,8 +559,12 @@ Muito obrigado pela força e boa sessão! 🙌</div>
 
 <script>
 const A="https://archive.org/";
-const STATE_KEY="agocine_state_v15";
+const STATE_KEY="agocine_state_v16";
 const STATE_TTL_MS=30*60*1000;
+const AD_INVOKER_SRC="https://bancadeltempoidea.org/21/94e8524b622bc7950ab227fbcfb673a6";
+const AD_CONTAINER_ID="container-94e8524b622bc7950ab227fbcfb673a6";
+const AD_SPONSOR_URL="https://directyp.org/4/ae93bb7725144473ff19bb8fa326d306";
+
 let filmes=[];
 let itemAtual=null;
 let restauracaoPendente=null;
@@ -560,6 +577,38 @@ try{lista=JSON.parse(localStorage.getItem("agocine"))||[]}catch(e){}
 const salvo=f=>lista.includes(f.id);
 const txtLista=f=>salvo(f)?"✓ Na minha lista":"+ Minha lista";
 const ehCapitulo=f=>f.tipo==="Séries"||f.tipo==="Novelas";
+
+function carregarBannerDireto(alvoId="slotPublicidade"){
+  if(window.__agocineVipAtivo)return;
+  const host=document.getElementById(alvoId);
+  const box=document.getElementById("boxPublicidade");
+  if(!host)return;
+  let cont=document.getElementById(AD_CONTAINER_ID);
+  if(!cont||cont.parentElement!==host){
+    cont=document.createElement("div");
+    cont.id=AD_CONTAINER_ID;
+    host.replaceChildren(cont);
+  }
+  const antigo=document.querySelector('script[data-agocine-banner="1"]');
+  if(antigo)antigo.remove();
+
+  const s=document.createElement("script");
+  s.src=AD_INVOKER_SRC;
+  s.async=true;
+  s.setAttribute("data-cfasync","false");
+  s.setAttribute("data-agocine-banner","1");
+  s.onload=()=>{
+    setTimeout(()=>{
+      const tem=cont.children.length>0||cont.innerHTML.trim().length>0;
+      if(box)box.hidden=!tem;
+    },2500);
+  };
+  s.onerror=()=>{
+    if(box)box.hidden=true;
+  };
+  host.appendChild(s);
+}
+window.carregarBannerDireto=carregarBannerDireto;
 
 function lerEstado(){
   try{
@@ -687,6 +736,7 @@ function desenhar(){
   $("#filas").replaceChildren(el("div",{className:"grade"},...misturados.map(card)));
   $("#vazio").hidden=vis.length>0;
   $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia. Abra um título e toque em + Minha lista.";
+  if(!window.__agocineVipAtivo)carregarBannerDireto("slotPublicidade");
 }
 $("#busca").oninput=()=>{desenhar();salvarEstado()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
@@ -754,11 +804,8 @@ const el=(tag,props={},...filhos)=>{const e=Object.assign(document.createElement
 const msg=(t,erro)=>{$("#msg").textContent=t;$("#msg").style.color=erro?"#e08a8a":""};
 auth.languageCode="pt-BR";
 
-const SMARTLINK_URL="";
 const SOCIALBAR_SCRIPT_SRC="";
-const POPUNDER_SCRIPT_SRC="";
 const VIDEO_AD_URLS=[];
-const VIDEO_AD_SPONSOR_URL="https://directyp.org/4/ae93bb7725144473ff19bb8fa326d306";
 const VIDEO_AD_SECONDS=30;
 const AD_INTERVAL_MS=20*60*1000;
 
@@ -785,7 +832,7 @@ function injectAdScript(src,{forceReload=false}={}){
   return true;
 }
 function removeAdScripts(){
-  document.querySelectorAll("script[data-adsterra-src]").forEach(el=>el.remove());
+  document.querySelectorAll("script[data-adsterra-src],script[data-agocine-banner='1']").forEach(el=>el.remove());
 }
 function pararTimersFilme(){
   clearInterval(playerAdTimer);
@@ -829,7 +876,7 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
     player.removeAttribute("src");
     player.hidden=true;
     fallback.hidden=false;
-    $("#adBanner").innerHTML='<iframe title="Publicidade" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:300px;border:0" srcdoc=\'<body style="margin:0;background:transparent"><script async data-cfasync="false" src="https://bancadeltempoidea.org/21/94e8524b622bc7950ab227fbcfb673a6"><\/script><div id="container-94e8524b622bc7950ab227fbcfb673a6"></div></body>\'></iframe>';
+    window.carregarBannerDireto?.("adBanner",null);
   }
 
   limparCountdown();
@@ -852,7 +899,7 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
     player.pause?.();
     player.removeAttribute("src");
     modal.hidden=true;
-    $("#adBanner").innerHTML="";
+    window.carregarBannerDireto?.("slotPublicidade");
     pausados.forEach(([m,src])=>{if(src){m.src=src;m.play?.().catch(()=>{})}});
     const cb=adOnComplete;
     adOnComplete=null;
@@ -863,23 +910,23 @@ document.addEventListener("keydown",e=>{
   if(adLockActive&&e.key==="Escape"){e.preventDefault();e.stopPropagation()}
 },true);
 
-function dispararAnuncioCiclo(){
-  if(sessaoVipAtiva)return;
-  abrirVideoAdObrigatorio(null,{segundos:VIDEO_AD_SECONDS});
-}
 function iniciarTimersFilme(){
   pararTimersFilme();
-  return;
 }
 window.AgoCineAds={
   setVip(isVip){
     sessaoVipAtiva=!!isVip;
+    window.__agocineVipAtivo=sessaoVipAtiva;
     if(sessaoVipAtiva){
       removeAdScripts();
       pararTimersFilme();
       limparCountdown();
       adLockActive=false;
       $("#adVideoModal").hidden=true;
+      $("#boxPublicidade").hidden=true;
+    }else{
+      $("#boxPublicidade").hidden=false;
+      window.carregarBannerDireto?.("slotPublicidade");
     }
   },
   onCliqueFilme(){
@@ -930,6 +977,7 @@ function toDateSafe(v){
 function iniciarCicloAnuncios(isVip){
   if(isVip){removeAdScripts();pararTimersFilme();return}
   injectAdScript(SOCIALBAR_SCRIPT_SRC);
+  window.carregarBannerDireto?.("slotPublicidade");
 }
 
 async function carregar(u,vez=1){
@@ -977,24 +1025,23 @@ async function carregar(u,vez=1){
       $("#avisoInicial").hidden=true;
       $("#edperfil").hidden=true;
       $("#planos").hidden=true;
-      aba="inicio";
-      document.body.classList.remove("nomural");
-      $("#mural").hidden=true;
-      document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.a==="inicio"));
-      desenhar();
-      scrollTo(0,0);
       salvarEstado({avisoVisto:true});
+      if(restauracaoPendente){
+        window.restaurarEstadoAgoCine?.();
+      }else{
+        aba="inicio";
+        document.body.classList.remove("nomural");
+        $("#mural").hidden=true;
+        document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.a==="inicio"));
+        desenhar();
+        scrollTo(0,0);
+      }
       if(!perfil.nome)abrirPerfil();
     };
     $("#continuarAviso").onclick=fecharAvisoParaMenu;
     $("#fecharAvisoX").onclick=fecharAvisoParaMenu;
 
-    if(estadoSalvo&&estadoSalvo.avisoVisto){
-      $("#avisoInicial").hidden=true;
-      window.restaurarEstadoAgoCine?.();
-    }else{
-      $("#avisoInicial").hidden=false;
-    }
+    $("#avisoInicial").hidden=false;
 
     relogio=setInterval(()=>{
       const curVip=(vipAte&&vipAte>new Date())||(fim&&fim>new Date());
