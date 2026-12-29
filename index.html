@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080a0f">
 <meta name="monetag" content="e6bc9a755232bed2b6168ea628fde92d">
+<meta name="7dd4986d2e9b1624b3ae7a99543af31b89dde72f" content="7dd4986d2e9b1624b3ae7a99543af31b89dde72f" />
 <title>AgoCine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -352,6 +353,33 @@ nav button.on{
   background:rgba(8,10,15,.65);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
 }
 #acoesAviso{display:grid;gap:10px;margin-top:4px}
+
+#adVideoModal{
+  z-index:40;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;
+  background:rgba(4,6,10,.96);backdrop-filter:blur(14px);
+}
+#adVideoBox{
+  width:100%;max-width:440px;background:#0e1118;border:1px solid var(--line-gold);
+  border-radius:22px;padding:18px;display:grid;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.75);
+}
+#adVideoTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#adVideoBadge{
+  font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold-soft);background:rgba(216,184,120,.14);border:1px solid var(--line-gold);
+  padding:4px 10px;border-radius:999px;
+}
+#adVideoTimer{font-size:13px;font-weight:800;color:var(--text)}
+#adVideoStage{
+  position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;
+  background:#05070c;border:1px solid var(--line);display:grid;place-items:center;
+}
+#adVideoPlayer{width:100%;height:100%;object-fit:cover;display:block}
+#adVideoFallback{
+  padding:16px;text-align:center;display:grid;gap:10px;place-items:center;
+}
+#adVideoFallback p{font-size:13.5px;color:#d8d5cc}
+#adVideoActions{display:grid;gap:8px}
+#adVideoFechar:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -374,6 +402,25 @@ Muito obrigado pela força e boa sessão! 🙌</div>
     </div>
     <div id="acoesAviso">
       <button id="continuarAviso" type="button" class="bt p" style="padding:13px">Entendi, ir para o AgoCine</button>
+    </div>
+  </div>
+</div>
+
+<div id="adVideoModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Patrocinador">
+  <div id="adVideoBox">
+    <div id="adVideoTop">
+      <span id="adVideoBadge">Patrocinador • Assista para liberar</span>
+      <span id="adVideoTimer">Aguarde 15s</span>
+    </div>
+    <div id="adVideoStage">
+      <video id="adVideoPlayer" playsinline muted autoplay preload="auto"></video>
+      <div id="adVideoFallback" hidden>
+        <p>Carregando patrocinador… Toque abaixo para abrir o anúncio em nova aba ou aguarde o tempo acabar.</p>
+        <a id="adVideoSponsorLink" class="bt p" target="_blank" rel="noopener noreferrer">Abrir anúncio do patrocinador</a>
+      </div>
+    </div>
+    <div id="adVideoActions">
+      <button id="adVideoFechar" type="button" class="bt p" disabled style="padding:12px">Aguarde o tempo acabar…</button>
     </div>
   </div>
 </div>
@@ -606,11 +653,17 @@ auth.languageCode="pt-BR";
 const SMARTLINK_URL="";
 const SOCIALBAR_SCRIPT_SRC="https://bancadeltempoidea.org/14/7a6a8ba72d255766de974564146ac3b4";
 const POPUNDER_SCRIPT_SRC="";
+const VIDEO_AD_URLS=[]; // Opcional: coloque links diretos de .mp4 de patrocinador aqui
+const VIDEO_AD_SPONSOR_URL="https://directyp.org/4/ae93bb7725144473ff19bb8fa326d306";
+const VIDEO_AD_SECONDS=15;
 const AD_INTERVAL_MS=20*60*1000;
 
 let sessaoVipAtiva=false;
 let playerAdTimer=null;
+let countdownTimer=null;
 let ultimoCliqueAnuncio=0;
+let adLockActive=false;
+let adOnComplete=null;
 
 function injectAdScript(src,{forceReload=false}={}){
   if(!src||src.startsWith("COLE_AQUI_"))return false;
@@ -634,13 +687,82 @@ function pararTimersFilme(){
   clearInterval(playerAdTimer);
   playerAdTimer=null;
 }
+function limparCountdown(){
+  clearInterval(countdownTimer);
+  countdownTimer=null;
+}
+function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
+  if(sessaoVipAtiva){onDone?.();return}
+  const modal=$("#adVideoModal");
+  const player=$("#adVideoPlayer");
+  const fallback=$("#adVideoFallback");
+  const sponsorLink=$("#adVideoSponsorLink");
+  const timerEl=$("#adVideoTimer");
+  const btnFechar=$("#adVideoFechar");
+
+  adLockActive=true;
+  adOnComplete=onDone||null;
+  btnFechar.disabled=true;
+  btnFechar.textContent="Aguarde o tempo acabar…";
+  modal.hidden=false;
+
+  let restante=segundos;
+  timerEl.textContent="Aguarde "+restante+"s";
+
+  const mp4=Array.isArray(VIDEO_AD_URLS)&&VIDEO_AD_URLS.length
+    ?VIDEO_AD_URLS[Math.floor(Math.random()*VIDEO_AD_URLS.length)]
+    :"";
+
+  if(mp4){
+    fallback.hidden=true;
+    player.hidden=false;
+    player.src=mp4;
+    player.currentTime=0;
+    player.play?.().catch(()=>{});
+  }else{
+    player.pause?.();
+    player.removeAttribute("src");
+    player.hidden=true;
+    fallback.hidden=false;
+    sponsorLink.href=VIDEO_AD_SPONSOR_URL||"#";
+  }
+
+  limparCountdown();
+  countdownTimer=setInterval(()=>{
+    restante--;
+    if(restante>0){
+      timerEl.textContent="Aguarde "+restante+"s";
+    }else{
+      limparCountdown();
+      timerEl.textContent="Liberado";
+      btnFechar.disabled=false;
+      btnFechar.textContent="Continuar para o vídeo";
+    }
+  },1000);
+
+  btnFechar.onclick=()=>{
+    if(btnFechar.disabled)return;
+    adLockActive=false;
+    limparCountdown();
+    player.pause?.();
+    player.removeAttribute("src");
+    modal.hidden=true;
+    const cb=adOnComplete;
+    adOnComplete=null;
+    cb?.();
+  };
+}
+document.addEventListener("keydown",e=>{
+  if(adLockActive&&e.key==="Escape"){e.preventDefault();e.stopPropagation()}
+},true);
+
 function abrirSmartlinkNoClique(){
   if(sessaoVipAtiva)return false;
   return true;
 }
 function dispararAnuncioCiclo(){
   if(sessaoVipAtiva)return;
-  $("#avisoInicial").hidden=false;
+  abrirVideoAdObrigatorio(null,{segundos:VIDEO_AD_SECONDS});
 }
 function iniciarTimersFilme(){
   pararTimersFilme();
@@ -657,6 +779,9 @@ window.AgoCineAds={
     if(sessaoVipAtiva){
       removeAdScripts();
       pararTimersFilme();
+      limparCountdown();
+      adLockActive=false;
+      $("#adVideoModal").hidden=true;
     }
   },
   onCliqueFilme(){
@@ -664,7 +789,7 @@ window.AgoCineAds={
     const agora=Date.now();
     if(agora-ultimoCliqueAnuncio<1500)return;
     ultimoCliqueAnuncio=agora;
-    abrirSmartlinkNoClique();
+    abrirVideoAdObrigatorio(null,{segundos:VIDEO_AD_SECONDS});
   },
   onAbrirFilme(){
     iniciarTimersFilme();
@@ -736,7 +861,7 @@ async function carregar(u,vez=1){
       $("#renovar").hidden=dias>7;
       $("#renovar").textContent=dias<=7?"Seu VIP vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"Renove ou estenda seu plano";
     }else{
-      $("#vale").textContent="Acesso gratuito (aviso a cada 20 min)";
+      $("#vale").textContent="Acesso gratuito (vídeo a cada 20 min)";
       $("#renovar").hidden=false;
       $("#renovar").textContent="Assine o VIP para remover anúncios";
     }
