@@ -100,9 +100,9 @@ h1,#login h1{
 
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-#tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 8px}
+#tipos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px 16px 8px}
 #tipos button{
-  padding:9px 6px;font-size:13px;font-weight:700;letter-spacing:.02em;
+  padding:9px 6px;font-size:12.5px;font-weight:700;letter-spacing:.01em;
   border-radius:999px;background:var(--surface);color:var(--muted);
   border:1px solid var(--line);
 }
@@ -389,8 +389,8 @@ nav button.on{
     <button id="fecharAvisoX" type="button" aria-label="Fechar anúncio e ir para o menu principal">✕</button>
     <span class="selo">Aviso do Criador</span>
     <h2>Antes de entrar no AgoCine</h2>
-    <div class="texto-aviso">🎬 Os melhores filmes e séries na palma da sua mão! 🍿
-Adicionamos 3 filmes novos ou mais todos os dias para você curtir e maratonar à vontade. Nosso maior foco é levar alegria, diversão e entretenimento para o seu dia a dia! ✨
+    <div class="texto-aviso">🎬 Os melhores filmes, séries e novelas na palma da sua mão! 🍿
+Adicionamos 3 títulos novos ou mais todos os dias para você curtir e maratonar à vontade. Nosso maior foco é levar alegria, diversão e entretenimento para o seu dia a dia! ✨
 ❤️ Ajude a manter nosso projeto no ar!
 Para que o nosso site e aplicativo continuem funcionando e trazendo novidades diárias para você, contamos com a sua colaboração. Você pode nos apoiar doando qualquer valor!
 💠 Chave Pix para apoio:
@@ -497,7 +497,7 @@ Muito obrigado pela força e boa sessão! 🙌</div>
 
 <header>
   <h1>AGOCINE</h1>
-  <input id="busca" type="search" placeholder="Buscar filmes" aria-label="Buscar filmes">
+  <input id="busca" type="search" placeholder="Buscar filmes, séries e novelas" aria-label="Buscar filmes, séries e novelas">
   <button id="perfil" type="button" aria-label="Minha conta">A</button>
   <div id="menu" hidden>
     <b id="conta"></b>
@@ -546,13 +546,53 @@ Muito obrigado pela força e boa sessão! 🙌</div>
 
 <script>
 const A="https://archive.org/";
+const STATE_KEY="agocine_state_v15";
+const STATE_TTL_MS=30*60*1000;
 let filmes=[];
+let itemAtual=null;
+let restauracaoPendente=null;
+let restaurandoAgora=false;
+
 const $=s=>document.querySelector(s);
 const el=(tag,props={},...filhos)=>{const e=Object.assign(document.createElement(tag),props);e.append(...filhos);return e};
 let lista=[],aba="inicio";
 try{lista=JSON.parse(localStorage.getItem("agocine"))||[]}catch(e){}
 const salvo=f=>lista.includes(f.id);
 const txtLista=f=>salvo(f)?"✓ Na minha lista":"+ Minha lista";
+const ehCapitulo=f=>f.tipo==="Séries"||f.tipo==="Novelas";
+
+function lerEstado(){
+  try{
+    const raw=localStorage.getItem(STATE_KEY);
+    if(!raw)return null;
+    const st=JSON.parse(raw);
+    if(!st?.ts||(Date.now()-st.ts)>STATE_TTL_MS)return null;
+    return st;
+  }catch(_){return null}
+}
+function salvarEstado(extra={}){
+  if(restaurandoAgora)return;
+  try{
+    const atual=lerEstado()||{};
+    const v=document.querySelector("#midia video");
+    const vidTempo=(v&&Number.isFinite(v.currentTime)&&v.currentTime>2)?Math.floor(v.currentTime):(atual.vidTempo||0);
+    const vidId=(v&&itemAtual)?itemAtual.id:(atual.vidId||null);
+    const next={
+      ts:Date.now(),
+      aba,
+      tipo,
+      gen,
+      busca:$("#busca")?.value||"",
+      scrollY:Math.round(window.scrollY||0),
+      telaAberta:!$("#tela").hidden,
+      itemId:itemAtual?.id||null,
+      vidId,
+      vidTempo,
+      avisoVisto:extra.avisoVisto ?? atual.avisoVisto ?? false
+    };
+    localStorage.setItem(STATE_KEY,JSON.stringify(next));
+  }catch(_){}
+}
 
 function botaoLista(f){
   return el("button",{
@@ -565,17 +605,28 @@ function botaoLista(f){
     }
   });
 }
-const episodios=f=>filmes.filter(x=>x.tipo==="Séries"&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
+const episodios=f=>filmes.filter(x=>x.tipo===f.tipo&&ehCapitulo(x)&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
 function card(f){
   return el("button",{className:"card",type:"button",onclick:()=>abrir(f)},
     el("img",{src:f.capa,alt:"",loading:"lazy"}),f.nome,el("small",{textContent:f.info||""}));
 }
 
-function abrir(f,{push=true}={}){
-  window.AgoCineAds?.onCliqueFilme();
+function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
+  itemAtual=f;
+  window.__agocineItemAtual=f;
+  if(!ignorarAd)window.AgoCineAds?.onCliqueFilme();
   let m;
   if(f.video){
-    m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:true});
+    m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:!tempoSalvo});
+    if(tempoSalvo>2){
+      const aplicar=()=>{
+        if(m.duration&&tempoSalvo<m.duration-5)m.currentTime=tempoSalvo;
+        m.play?.().catch(()=>{});
+      };
+      if(m.readyState>=1)aplicar();
+      else m.addEventListener("loadedmetadata",aplicar,{once:true});
+    }
+    m.addEventListener("timeupdate",()=>salvarEstado(),{passive:true});
     m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
   }else{
     m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
@@ -584,7 +635,7 @@ function abrir(f,{push=true}={}){
   const abas=el("div",{className:"bts"});
   if(f.trecho){
     const trocar=(novo,b)=>{$("#midia").replaceChildren(novo);[...abas.children].forEach(x=>x.classList.toggle("p",x===b))};
-    const um=el("button",{className:"bt p",type:"button",textContent:"Filme",onclick:()=>trocar(m,um)});
+    const um=el("button",{className:"bt p",type:"button",textContent:"Principal",onclick:()=>trocar(m,um)});
     const dois=el("button",{className:"bt",type:"button",textContent:"Trecho",onclick:()=>{
       m.pause?.();
       trocar(f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:"Trecho"}),dois);
@@ -592,51 +643,103 @@ function abrir(f,{push=true}={}){
     abas.append(um,dois);
   }
   $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info||""}),el("p",{textContent:f.desc||""}),botaoLista(f));
-  if(f.tipo==="Séries"){
+  if(ehCapitulo(f)){
     const eps=episodios(f);let t=0;
+    const rotuloGrupo=f.tipo==="Novelas"?"Fase ":"Temporada ";
+    const rotuloItem=f.tipo==="Novelas"?"Capítulo ":"Episódio ";
     for(const x of eps){
-      if((x.temp||1)!==t){t=x.temp||1;$("#info").append(el("h3",{textContent:"Temporada "+t}))}
+      if((x.temp||1)!==t){t=x.temp||1;$("#info").append(el("h3",{textContent:rotuloGrupo+t}))}
       $("#info").append(el("button",{
         className:"bt"+(x.id===f.id?" p":""),type:"button",
-        textContent:x.ep?"Episódio "+x.ep:x.nome,
+        textContent:x.ep?rotuloItem+x.ep:x.nome,
         onclick:()=>abrir(x,{push:false})
       }));
     }
   }
   $("#tela").hidden=false;
+  salvarEstado();
   if(push)history.pushState({player:1},"");
-  window.AgoCineAds?.onAbrirFilme();
+  if(!ignorarAd)window.AgoCineAds?.onAbrirFilme();
 }
 function fechar(){
   window.AgoCineAds?.onFecharFilme();
+  itemAtual=null;
+  window.__agocineItemAtual=null;
   $("#tela").hidden=true;
   $("#midia").replaceChildren();
+  salvarEstado();
 }
 $("#voltar").onclick=()=>{fechar();if(history.state?.player)history.back()};
 window.addEventListener("popstate",()=>{if(!$("#tela").hidden)fechar()});
 
 let tipo="Tudo",gen="Todos";
 function chips(alvo,nomes,atual,escolher){
-  $(alvo).replaceChildren(...nomes.map(n=>el("button",{textContent:n,type:"button",className:n===atual?"on":"",onclick:()=>{escolher(n);desenhar()}})));
+  $(alvo).replaceChildren(...nomes.map(n=>el("button",{textContent:n,type:"button",className:n===atual?"on":"",onclick:()=>{escolher(n);desenhar();salvarEstado()}})));
 }
 function desenhar(){
-  chips("#tipos",["Tudo","Filmes","Séries"],tipo,n=>tipo=n);
+  chips("#tipos",["Tudo","Filmes","Séries","Novelas"],tipo,n=>tipo=n);
   chips("#generos",["Todos","Em Alta","Ficção Científica","Ação","Aventura","Comédia","Terror","Drama","Romance","Animação"].filter(g=>g==="Todos"||filmes.some(f=>f.gen?.includes(g))),gen,n=>gen=n);
   const q=$("#busca").value.trim().toLowerCase();
   const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen?.includes(gen)));
   $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
-  const unicos=vis.filter((f,i)=>f.tipo!=="Séries"||vis.findIndex(x=>x.tipo==="Séries"&&x.nome===f.nome)===i).map(f=>f.tipo==="Séries"?episodios(f)[0]:f);
+  const unicos=vis.filter((f,i)=>!ehCapitulo(f)||vis.findIndex(x=>x.tipo===f.tipo&&ehCapitulo(x)&&x.nome===f.nome)===i).map(f=>ehCapitulo(f)?(episodios(f)[0]||f):f);
   const misturados=[...unicos].sort(()=>Math.random()-.5);
   $("#filas").replaceChildren(el("div",{className:"grade"},...misturados.map(card)));
   $("#vazio").hidden=vis.length>0;
-  $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia. Abra um filme e toque em + Minha lista.";
+  $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia. Abra um título e toque em + Minha lista.";
 }
-$("#busca").oninput=desenhar;
+$("#busca").oninput=()=>{desenhar();salvarEstado()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   aba=b.dataset.a;
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
-  desenhar();scrollTo(0,0);
+  desenhar();scrollTo(0,0);salvarEstado();
 });
+
+window.restaurarEstadoAgoCine=function(){
+  const st=restauracaoPendente||lerEstado();
+  if(!st||!filmes.length)return;
+  restaurandoAgora=true;
+  aba=["inicio","lista","mural"].includes(st.aba)?st.aba:"inicio";
+  tipo=["Tudo","Filmes","Séries","Novelas"].includes(st.tipo)?st.tipo:"Tudo";
+  gen=st.gen||"Todos";
+  if(st.busca)$("#busca").value=st.busca;
+
+  const isMural=aba==="mural";
+  document.body.classList.toggle("nomural",isMural);
+  $("#mural").hidden=!isMural;
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.a===aba));
+  desenhar();
+
+  if(st.telaAberta&&st.itemId){
+    const alvo=filmes.find(x=>x.id===st.itemId);
+    if(alvo){
+      const tempo=(st.vidId===alvo.id)?(st.vidTempo||0):0;
+      abrir(alvo,{push:false,ignorarAd:true,tempoSalvo:tempo});
+    }
+  }
+
+  const y=Number(st.scrollY)||0;
+  if(!isMural&&$("#tela").hidden&&y>0){
+    [120,450,1000,1800].forEach(ms=>{
+      setTimeout(()=>{
+        if(Math.abs(window.scrollY-y)>45)window.scrollTo({top:y,behavior:"instant"});
+      },ms);
+    });
+  }
+  restauracaoPendente=null;
+  setTimeout(()=>{restaurandoAgora=false},1900);
+};
+
+let scrollTimer=null;
+window.addEventListener("scroll",()=>{
+  clearTimeout(scrollTimer);
+  scrollTimer=setTimeout(()=>salvarEstado(),180);
+},{passive:true});
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden")salvarEstado();
+  else if(filmes.length)window.restaurarEstadoAgoCine();
+});
+window.addEventListener("pagehide",()=>salvarEstado());
 </script>
 
 <script type="module">
@@ -654,7 +757,7 @@ auth.languageCode="pt-BR";
 const SMARTLINK_URL="";
 const SOCIALBAR_SCRIPT_SRC="";
 const POPUNDER_SCRIPT_SRC="";
-const VIDEO_AD_URLS=[]; // Opcional: coloque links diretos de .mp4 de patrocinador aqui
+const VIDEO_AD_URLS=[];
 const VIDEO_AD_SPONSOR_URL="https://directyp.org/4/ae93bb7725144473ff19bb8fa326d306";
 const VIDEO_AD_SECONDS=30;
 const AD_INTERVAL_MS=20*60*1000;
@@ -697,7 +800,6 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
   const modal=$("#adVideoModal");
   const player=$("#adVideoPlayer");
   const fallback=$("#adVideoFallback");
-  const sponsorLink=$("#adVideoSponsorLink");
   const timerEl=$("#adVideoTimer");
   const btnFechar=$("#adVideoFechar");
 
@@ -761,23 +863,13 @@ document.addEventListener("keydown",e=>{
   if(adLockActive&&e.key==="Escape"){e.preventDefault();e.stopPropagation()}
 },true);
 
-function abrirSmartlinkNoClique(){
-  if(sessaoVipAtiva)return false;
-  return true;
-}
 function dispararAnuncioCiclo(){
   if(sessaoVipAtiva)return;
   abrirVideoAdObrigatorio(null,{segundos:VIDEO_AD_SECONDS});
 }
 function iniciarTimersFilme(){
   pararTimersFilme();
-  return; // o anúncio aparece só antes do vídeo
-  if(sessaoVipAtiva)return;
-  playerAdTimer=setInterval(()=>{
-    if(!document.hidden&&!$("#tela").hidden){
-      dispararAnuncioCiclo();
-    }
-  },AD_INTERVAL_MS);
+  return;
 }
 window.AgoCineAds={
   setVip(isVip){
@@ -797,12 +889,8 @@ window.AgoCineAds={
     ultimoCliqueAnuncio=agora;
     abrirVideoAdObrigatorio(null,{segundos:VIDEO_AD_SECONDS});
   },
-  onAbrirFilme(){
-    iniciarTimersFilme();
-  },
-  onFecharFilme(){
-    pararTimersFilme();
-  }
+  onAbrirFilme(){iniciarTimersFilme()},
+  onFecharFilme(){pararTimersFilme()}
 };
 
 const explicar=e=>({
@@ -816,7 +904,7 @@ const explicar=e=>({
 
 $("#ver").onclick=()=>{const i=$("#senha"),m=i.type==="password";i.type=m?"text":"password";$("#ver").textContent=m?"Ocultar senha":"Mostrar senha"};
 $("#perfil").onclick=()=>$("#menu").hidden=!$("#menu").hidden;
-$("#sair").onclick=()=>{pararTimersFilme();sairDaConta(auth).then(()=>location.reload())};
+$("#sair").onclick=()=>{pararTimersFilme();localStorage.removeItem(STATE_KEY);sairDaConta(auth).then(()=>location.reload())};
 $("#entrar").onclick=()=>{
   if(auth.currentUser){msg("Entrando…");carregar(auth.currentUser);return}
   const email=$("#email").value.trim(),senha=$("#senha").value;
@@ -882,6 +970,9 @@ async function carregar(u,vez=1){
     mostrarPerfil(u);
     iniciarCicloAnuncios(vipAtivo);
 
+    const estadoSalvo=lerEstado();
+    restauracaoPendente=estadoSalvo;
+
     const fecharAvisoParaMenu=()=>{
       $("#avisoInicial").hidden=true;
       $("#edperfil").hidden=true;
@@ -892,11 +983,18 @@ async function carregar(u,vez=1){
       document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.a==="inicio"));
       desenhar();
       scrollTo(0,0);
+      salvarEstado({avisoVisto:true});
       if(!perfil.nome)abrirPerfil();
     };
-    $("#avisoInicial").hidden=false;
     $("#continuarAviso").onclick=fecharAvisoParaMenu;
     $("#fecharAvisoX").onclick=fecharAvisoParaMenu;
+
+    if(estadoSalvo&&estadoSalvo.avisoVisto){
+      $("#avisoInicial").hidden=true;
+      window.restaurarEstadoAgoCine?.();
+    }else{
+      $("#avisoInicial").hidden=false;
+    }
 
     relogio=setInterval(()=>{
       const curVip=(vipAte&&vipAte>new Date())||(fim&&fim>new Date());
