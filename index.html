@@ -257,6 +257,18 @@ nav button.on{
   background:linear-gradient(155deg,rgba(216,184,120,.14),var(--surface) 60%);
   box-shadow:0 16px 40px rgba(0,0,0,.45);
 }
+#pixGeradoBox{
+  background:var(--surface);border:1px solid var(--line-gold);
+  border-radius:20px;padding:18px;display:grid;gap:10px;
+}
+#pixQrImg{
+  width:210px;height:210px;object-fit:contain;justify-self:center;
+  background:#fff;padding:8px;border-radius:14px;
+}
+#pixCopiaCola{
+  user-select:all;word-break:break-all;font-size:12px;color:var(--gold-soft);
+  background:rgba(8,10,15,.75);border:1px solid var(--line);border-radius:12px;padding:12px;
+}
 #edperfil{z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px}
 #edperfil h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px}
 #login{
@@ -500,6 +512,7 @@ Muito obrigado pela força e boa sessão! 🙌</div>
       <li>✓ Zero anúncios e zero espera</li>
       <li>✓ Maratona contínua sem interrupções</li>
     </ul>
+    <button type="button" class="bt p" data-assinar-pix="mensal" style="margin-top:8px">Assinar Silver via Pix automático</button>
   </div>
   <div class="plano-card gold">
     <b style="letter-spacing:.08em;font-size:12px;color:var(--gold-soft);text-transform:uppercase">Gold • Mais escolhido • Economize R$ 5</b>
@@ -510,11 +523,21 @@ Muito obrigado pela força e boa sessão! 🙌</div>
       <li>✓ Maratona contínua sem interrupções</li>
       <li>✓ Melhor custo-benefício (sai mais barato que 3x Silver)</li>
     </ul>
+    <button type="button" class="bt p" data-assinar-pix="trimestral" style="margin-top:8px">Assinar Gold via Pix automático</button>
   </div>
-  <p style="font-size:13px;color:var(--muted);margin-top:4px">Chave Pix (aleatória):</p>
+
+  <p id="pixStatus" role="status" style="color:var(--gold-soft);font-size:13.5px;min-height:20px"></p>
+
+  <div id="pixGeradoBox" hidden>
+    <b style="color:var(--gold-soft);font-size:14px">Pague o Pix para ativar seu VIP na hora</b>
+    <img id="pixQrImg" alt="QR Code Pix" hidden>
+    <div id="pixCopiaCola"></div>
+    <button id="copiarPixGerado" type="button" class="bt p" style="padding:12px">Copiar Pix copia e cola</button>
+  </div>
+
+  <p style="font-size:13px;color:var(--muted);margin-top:4px">Chave Pix (aleatória — apoio/manual):</p>
   <p id="chave" style="user-select:all;word-break:break-all;background:var(--surface);border:1px solid var(--line);padding:13px 16px;border-radius:12px;font-size:13px">6025eb2c-9f6a-4b52-a38e-cdaad765631d</p>
-  <button id="copiar" type="button" class="bt p" style="padding:13px">Copiar chave Pix</button>
-  <p style="color:var(--muted);font-size:13px">Depois de pagar, envie o comprovante e o seu e-mail para o administrador. A liberação é feita manualmente.</p>
+  <button id="copiar" type="button" class="bt" style="padding:13px">Copiar chave Pix</button>
 </div>
 
 <div id="edperfil" class="modal" hidden>
@@ -633,6 +656,7 @@ const STATE_TTL_MS=30*60*1000;
 const AD_INVOKER_SRC="https://bancadeltempoidea.org/21/94e8524b622bc7950ab227fbcfb673a6";
 const AD_CONTAINER_ID="container-94e8524b622bc7950ab227fbcfb673a6";
 const AD_SPONSOR_URL="https://directyp.org/4/ae93bb7725144473ff19bb8fa326d306";
+const CRIAR_PIX_URL="https://pkcwhaiknefpqgwrzxhj.supabase.co/functions/v1/criar-pix";
 
 let filmes=[];
 let itemAtual=null;
@@ -927,6 +951,7 @@ let countdownTimer=null;
 let ultimoCliqueAnuncio=0;
 let adLockActive=false;
 let adOnComplete=null;
+let pixPollTimer=null;
 const AD_LOCK_KEY="agocine_ad_lock_v1";
 function salvarAdLock(restante,itemId=null){
   try{
@@ -974,6 +999,10 @@ function pararTimersFilme(){
 function limparCountdown(){
   clearInterval(countdownTimer);
   countdownTimer=null;
+}
+function pararPollingPix(){
+  clearInterval(pixPollTimer);
+  pixPollTimer=null;
 }
 function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
   if(sessaoVipAtiva){onDone?.();return}
@@ -1141,6 +1170,77 @@ window.AgoCineAds={
   }
 };
 
+function iniciarPollingPix(uid,inicioMs){
+  pararPollingPix();
+  let tentativas=0;
+  pixPollTimer=setInterval(async()=>{
+    tentativas++;
+    if(tentativas>120){pararPollingPix();return}
+    try{
+      const snap=await getDoc(doc(db,"acessos",uid));
+      if(!snap.exists())return;
+      const d=snap.data();
+      const atualizado=toDateSafe(d.atualizadoEm);
+      const expira=toDateSafe(d.expiraEm)||toDateSafe(d.vipAte)||toDateSafe(d.validade);
+      if(d.ativo===true&&expira&&expira>new Date()&&(!atualizado||atualizado.getTime()>=inicioMs-5000)){
+        pararPollingPix();
+        $("#pixStatus").textContent="Pagamento confirmado! VIP ativado na sua conta.";
+        window.AgoCineAds?.setVip(true);
+        if(auth.currentUser)carregar(auth.currentUser);
+      }
+    }catch(_){}
+  },5000);
+}
+
+document.querySelectorAll("[data-assinar-pix]").forEach(btn=>{
+  btn.onclick=async()=>{
+    const u=auth.currentUser;
+    if(!u){
+      $("#pixStatus").textContent="Faça login antes de gerar o Pix automático.";
+      $("#planos").hidden=true;
+      $("#login").hidden=false;
+      return;
+    }
+    const plano=btn.dataset.assinarPix||"mensal";
+    btn.disabled=true;
+    $("#pixStatus").textContent="Gerando QR Code Pix…";
+    try{
+      const resp=await fetch(CRIAR_PIX_URL,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({uid:u.uid,email:u.email||"",plano})
+      });
+      const data=await resp.json();
+      if(!resp.ok||!data?.qr_code){
+        throw new Error(data?.error||"Não foi possível gerar o Pix.");
+      }
+      $("#pixGeradoBox").hidden=false;
+      $("#pixCopiaCola").textContent=data.qr_code;
+      const img=$("#pixQrImg");
+      if(data.qr_code_base64){
+        img.src="data:image/png;base64,"+data.qr_code_base64;
+        img.hidden=false;
+      }else{
+        img.hidden=true;
+      }
+      $("#pixStatus").textContent="Pix gerado! Aguardando confirmação automática do pagamento…";
+      iniciarPollingPix(u.uid,Date.now());
+    }catch(err){
+      $("#pixStatus").textContent="Erro: "+(err?.message||"falha ao gerar Pix.");
+    }finally{
+      btn.disabled=false;
+    }
+  };
+});
+
+$("#copiarPixGerado").onclick=e=>{
+  const txt=$("#pixCopiaCola").textContent.trim();
+  if(!txt)return;
+  navigator.clipboard?.writeText(txt)
+    .then(()=>e.target.textContent="Pix copia e cola copiado ✓")
+    .catch(()=>e.target.textContent="Segure no código para copiar");
+};
+
 const explicar=e=>({
   "auth/invalid-credential":"E-mail ou senha incorretos.",
   "auth/wrong-password":"E-mail ou senha incorretos.",
@@ -1190,8 +1290,9 @@ async function carregar(u,vez=1){
     const dados=ac.exists()?ac.data():{};
     const fim=toDateSafe(dados.validade);
     const vipAte=toDateSafe(dados.vipAte);
+    const expiraEm=toDateSafe(dados.expiraEm);
     const agora=new Date();
-    const vipAtivo=(vipAte&&vipAte>agora)||(fim&&fim>agora);
+    const vipAtivo=(dados.ativo===true&&expiraEm&&expiraEm>agora)||(vipAte&&vipAte>agora)||(fim&&fim>agora);
     window.AgoCineAds?.setVip(vipAtivo);
 
     const q=await getDocs(collection(db,"filmes"));
