@@ -221,16 +221,26 @@ nav button.on{
   padding:8px 16px;background:var(--surface);border:1px solid var(--line);
   border-radius:999px;font-weight:600;font-size:13.5px;
 }
-#midia{position:relative;aspect-ratio:16/9;width:100%;background:#000;margin-top:58px}
-#midia>*{width:100%;height:100%;border:0}
+#midia{position:relative;aspect-ratio:16/9;width:100%;background:#000;margin-top:58px;overflow:hidden;color-scheme:dark}
+#midia>*{width:100%;height:100%;border:0;background:#000;display:block}
+#midia video{object-fit:contain}
+#midia.zoom-fill video{object-fit:cover}
 #midia>#dica{
   position:absolute;top:12px;left:50%;transform:translateX(-50%);
   width:auto;height:auto;background:rgba(8,10,15,.82);
   border:1px solid var(--line-gold);padding:7px 16px;border-radius:999px;
-  pointer-events:none;font-weight:700;font-size:13px;white-space:nowrap;
+  pointer-events:none;font-weight:700;font-size:13px;white-space:nowrap;z-index:5;
 }
-#midia:fullscreen{margin:0;width:100vw;height:100vh;aspect-ratio:auto}
-#midia:fullscreen video{touch-action:none}
+#midia:fullscreen,#midia:-webkit-full-screen{
+  margin:0;width:100vw;height:100vh;aspect-ratio:auto;background:#000;
+}
+#midia:fullscreen video,#midia:-webkit-full-screen video{
+  width:100vw;height:100vh;touch-action:none;background:#000;
+}
+#midia:fullscreen iframe,#midia:-webkit-full-screen iframe{
+  width:100vw;height:100vh;background:#000;
+}
+#midia::backdrop{background:#000}
 #info{padding:18px 16px;display:grid;gap:12px;justify-items:start}
 #info h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700}
 #info p{color:var(--muted)}
@@ -559,7 +569,10 @@ Muito obrigado pela força e boa sessão! 🙌</div>
 <div id="tela" hidden>
   <button id="voltar" type="button">‹ Voltar</button>
   <div id="midia"></div>
-  <button id="girar" type="button" class="bt" style="margin:12px 16px 0">⤢ Girar / tela cheia</button>
+  <div class="bts" style="margin:12px 16px 0;justify-content:flex-start">
+  <button id="girar" type="button" class="bt">⤢ Girar / tela cheia</button>
+  <button id="zoomTela" type="button" class="bt">⛶ Preencher tela</button>
+</div>
   <div id="info"></div>
 </div>
 
@@ -1380,8 +1393,25 @@ document.getElementById("copiar").onclick=e=>{
     d.textContent=t;clearTimeout(some);some=setTimeout(()=>d.remove(),900);
   };
   document.getElementById("girar").onclick=async()=>{
-    try{await caixa.requestFullscreen();await screen.orientation.lock("landscape")}
-    catch(e){if(!document.fullscreenElement)dica("Use o botão de tela cheia do player")}
+    const v=caixa.querySelector("video");
+    try{
+      if(caixa.requestFullscreen){await caixa.requestFullscreen()}
+      else if(caixa.webkitRequestFullscreen){caixa.webkitRequestFullscreen()}
+      else if(v?.webkitEnterFullscreen){v.webkitEnterFullscreen();return}
+      await screen.orientation?.lock?.("landscape");
+    }catch(e){
+      try{
+        if(v?.requestFullscreen){await v.requestFullscreen()}
+        else if(v?.webkitEnterFullscreen){v.webkitEnterFullscreen()}
+        else dica("Use o botão de tela cheia do player");
+      }catch(_){dica("Use o botão de tela cheia do player")}
+    }
+  };
+  document.getElementById("zoomTela").onclick=()=>{
+    caixa.classList.toggle("zoom-fill");
+    const ativo=caixa.classList.contains("zoom-fill");
+    document.getElementById("zoomTela").classList.toggle("p",ativo);
+    dica(ativo?"Tela cheia (preencher)":"Proporção original");
   };
   document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)try{screen.orientation.unlock()}catch(e){}});
   caixa.addEventListener("pointerdown",e=>{
