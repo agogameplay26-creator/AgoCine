@@ -556,8 +556,13 @@ function abrir(f,{push=true}={}){
   }
   $("#tela").hidden=false;
   if(push)history.pushState({player:1},"");
+  window.AgoCineAds?.onAbrirFilme();
 }
-function fechar(){$("#tela").hidden=true;$("#midia").replaceChildren()}
+function fechar(){
+  window.AgoCineAds?.onFecharFilme();
+  $("#tela").hidden=true;
+  $("#midia").replaceChildren();
+}
 $("#voltar").onclick=()=>{fechar();if(history.state?.player)history.back()};
 window.addEventListener("popstate",()=>{if(!$("#tela").hidden)fechar()});
 
@@ -602,9 +607,16 @@ const SOCIALBAR_SCRIPT_SRC="https://bancadeltempoidea.org/14/7a6a8ba72d255766de9
 const POPUNDER_SCRIPT_SRC="https://aarems.org/1/b2b1196377ad53afe11f47d3f0a76a9e";
 const AD_INTERVAL_MS=20*60*1000;
 
-function injectAdScript(src){
+let sessaoVipAtiva=false;
+let playerAdTimer=null;
+
+function injectAdScript(src,{forceReload=false}={}){
   if(!src||src.startsWith("COLE_AQUI_"))return false;
-  if(document.querySelector(`script[data-adsterra-src="${src}"]`))return true;
+  if(forceReload){
+    document.querySelectorAll(`script[data-adsterra-src="${src}"]`).forEach(el=>el.remove());
+  }else if(document.querySelector(`script[data-adsterra-src="${src}"]`)){
+    return true;
+  }
   const s=document.createElement("script");
   s.src=src;
   s.async=true;
@@ -616,6 +628,45 @@ function injectAdScript(src){
 function removeAdScripts(){
   document.querySelectorAll("script[data-adsterra-src]").forEach(el=>el.remove());
 }
+function pararTimersFilme(){
+  clearInterval(playerAdTimer);
+  playerAdTimer=null;
+}
+function dispararAnuncioFilme(){
+  if(sessaoVipAtiva)return;
+  const popOk=injectAdScript(POPUNDER_SCRIPT_SRC,{forceReload:true});
+  if(popOk)return;
+  if(SMARTLINK_URL&&!SMARTLINK_URL.startsWith("COLE_AQUI_")){
+    const win=window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
+    if(win)return;
+  }
+  $("#avisoInicial").hidden=false;
+}
+function iniciarTimersFilme(){
+  pararTimersFilme();
+  if(sessaoVipAtiva)return;
+  dispararAnuncioFilme();
+  playerAdTimer=setInterval(()=>{
+    if(!document.hidden&&!$("#tela").hidden){
+      dispararAnuncioFilme();
+    }
+  },AD_INTERVAL_MS);
+}
+window.AgoCineAds={
+  setVip(isVip){
+    sessaoVipAtiva=!!isVip;
+    if(sessaoVipAtiva){
+      removeAdScripts();
+      pararTimersFilme();
+    }
+  },
+  onAbrirFilme(){
+    iniciarTimersFilme();
+  },
+  onFecharFilme(){
+    pararTimersFilme();
+  }
+};
 
 const explicar=e=>({
   "auth/invalid-credential":"E-mail ou senha incorretos.",
@@ -628,7 +679,7 @@ const explicar=e=>({
 
 $("#ver").onclick=()=>{const i=$("#senha"),m=i.type==="password";i.type=m?"text":"password";$("#ver").textContent=m?"Ocultar senha":"Mostrar senha"};
 $("#perfil").onclick=()=>$("#menu").hidden=!$("#menu").hidden;
-$("#sair").onclick=()=>sairDaConta(auth).then(()=>location.reload());
+$("#sair").onclick=()=>{pararTimersFilme();sairDaConta(auth).then(()=>location.reload())};
 $("#entrar").onclick=()=>{
   if(auth.currentUser){msg("Entrando…");carregar(auth.currentUser);return}
   const email=$("#email").value.trim(),senha=$("#senha").value;
@@ -653,10 +704,10 @@ function toDateSafe(v){
 }
 function iniciarCicloAnuncios(isVip){
   clearInterval(adTimer);
-  if(isVip){removeAdScripts();return}
+  if(isVip){removeAdScripts();pararTimersFilme();return}
   injectAdScript(SOCIALBAR_SCRIPT_SRC);
   adTimer=setInterval(()=>{
-    const popOk=injectAdScript(POPUNDER_SCRIPT_SRC);
+    const popOk=injectAdScript(POPUNDER_SCRIPT_SRC,{forceReload:true});
     if(popOk)return;
     if(SMARTLINK_URL&&!SMARTLINK_URL.startsWith("COLE_AQUI_")){
       window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
@@ -668,7 +719,7 @@ function iniciarCicloAnuncios(isVip){
 
 async function carregar(u,vez=1){
   clearInterval(relogio);
-  if(!u){removeAdScripts();$("#login").hidden=false;return}
+  if(!u){removeAdScripts();pararTimersFilme();$("#login").hidden=false;return}
   try{
     const ac=await getDoc(doc(db,"acessos",u.uid));
     if(!ac.exists())await setDoc(doc(db,"acessos",u.uid),{email:u.email,validade:Timestamp.fromMillis(0),pendente:true},{merge:true});
@@ -677,6 +728,7 @@ async function carregar(u,vez=1){
     const vipAte=toDateSafe(dados.vipAte);
     const agora=new Date();
     const vipAtivo=(vipAte&&vipAte>agora)||(fim&&fim>agora);
+    window.AgoCineAds?.setVip(vipAtivo);
 
     const q=await getDocs(collection(db,"filmes"));
     $("#perfil").textContent=u.email[0].toUpperCase();
@@ -688,7 +740,7 @@ async function carregar(u,vez=1){
       $("#renovar").hidden=dias>7;
       $("#renovar").textContent=dias<=7?"Seu VIP vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"Renove ou estenda seu plano";
     }else{
-      $("#vale").textContent="Acesso gratuito (anúncios a cada 20 min)";
+      $("#vale").textContent="Acesso gratuito (anúncio no início e a cada 20 min)";
       $("#renovar").hidden=false;
       $("#renovar").textContent="Assine o VIP para remover anúncios";
     }
@@ -721,6 +773,7 @@ async function carregar(u,vez=1){
 
     relogio=setInterval(()=>{
       const curVip=(vipAte&&vipAte>new Date())||(fim&&fim>new Date());
+      window.AgoCineAds?.setVip(curVip);
       if(!curVip)iniciarCicloAnuncios(false);
     },60000);
   }catch(e){
