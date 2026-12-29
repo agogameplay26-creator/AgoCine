@@ -88,7 +88,7 @@ function linha(texto,botoes){
  for(const [t,fn] of botoes){const b=document.createElement("button");b.textContent=t;b.onclick=()=>fn().catch(falha);li.append(b)}
  return li;
 }
-const ADMIN="VJzH1YLiN1XAk74AcDABQoiVdoJ3";
+const ADMIN="5Q5xhZebzIgNOQ5THXXB4Pu6lMK2";
 function abrirAba(n){for(const x of ["novo","clientes","pendentes","bloqueados","mural","filmes"])$("#aba-"+x).hidden=x!==n}
 document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>abrirAba(b.dataset.aba));
 async function listar(){
