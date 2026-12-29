@@ -985,8 +985,8 @@ function injectAdScript(src,{forceReload=false}={}){
   const s=document.createElement("script");
   s.src=src;
   s.async=true;
-  s.dataset.cfasync="false";
-  s.dataset.adsterra-src=src;
+  s.setAttribute("data-cfasync","false");
+  s.setAttribute("data-adsterra-src",src);
   document.body.appendChild(s);
   return true;
 }
