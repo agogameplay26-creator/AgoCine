@@ -397,6 +397,16 @@ nav button.on{
   width:100%;padding:12px;text-align:center;display:grid;gap:10px;place-items:center;
 }
 #adVideoFallback p{font-size:13px;color:#d8d5cc}
+#adPromoCard{
+  position:relative;width:100%;max-width:520px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line-gold);background:#0c0f16;box-shadow:0 16px 38px rgba(0,0,0,.55);
+}
+#adPromoCard img{width:100%;max-height:320px;object-fit:cover;display:block}
+#adPromoBadge{
+  position:absolute;top:10px;right:10px;
+  background:rgba(8,10,15,.82);border:1px solid var(--line-gold);color:var(--gold-soft);
+  font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);
+}
 #adBanner{
   width:100%;min-height:220px;display:grid;place-items:center;
   background:var(--surface);border:1px solid var(--line);
@@ -461,6 +471,10 @@ Muito obrigado pela força e boa sessão! 🙌</div>
     <div id="adVideoStage">
       <video id="adVideoPlayer" playsinline muted autoplay preload="auto"></video>
       <div id="adVideoFallback" hidden>
+        <div id="adPromoCard" hidden>
+          <img id="adPromoImg" src="vip-promo.png" alt="AgoCine VIP — Assista sem limites">
+          <span id="adPromoBadge">Patrocinador ativo</span>
+        </div>
         <div id="adBanner"></div>
         <a id="adVideoSponsorLink" class="bt p" href="https://directyp.org/4/ae93bb7725144473ff19bb8fa326d306" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Abrir patrocinador</a>
       </div>
@@ -881,6 +895,7 @@ auth.languageCode="pt-BR";
 
 const SOCIALBAR_SCRIPT_SRC="";
 const VIDEO_AD_URLS=[];
+const VIP_PROMO_IMAGE="vip-promo.png";
 const VIDEO_AD_SECONDS=15;
 const AD_INTERVAL_MS=15*60*1000;
 const VAST_TAG_URL="COLE_AQUI_SUA_TAG_VAST";
@@ -980,6 +995,17 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
   salvarAdLock(restante,window.__agocineItemAtual?.id||null);
   timerEl.textContent="Aguarde "+restante+"s";
 
+  const promoCard=$("#adPromoCard");
+  const promoImg=$("#adPromoImg");
+  const promoBadge=$("#adPromoBadge");
+  const bannerBox=$("#adBanner");
+
+  const atualizarBadgePromo=(seg)=>{
+    if(promoBadge){
+      promoBadge.textContent=seg>0?("Patrocinador ativo • "+seg+"s"):"Patrocinador liberado";
+    }
+  };
+
   const aplicarMidia=(urlMidia)=>{
     if(!adLockActive)return;
     if(urlMidia){
@@ -993,7 +1019,25 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
       player.removeAttribute("src");
       player.hidden=true;
       fallback.hidden=false;
-      window.carregarBannerDireto?.("adBanner");
+      atualizarBadgePromo(restante);
+      if(promoImg&&VIP_PROMO_IMAGE){
+        promoCard.hidden=false;
+        bannerBox.hidden=true;
+        promoImg.onerror=()=>{
+          promoCard.hidden=true;
+          bannerBox.hidden=false;
+          window.carregarBannerDireto?.("adBanner");
+        };
+        promoImg.onload=()=>{
+          promoCard.hidden=false;
+          bannerBox.hidden=true;
+        };
+        promoImg.src=VIP_PROMO_IMAGE;
+      }else{
+        if(promoCard)promoCard.hidden=true;
+        bannerBox.hidden=false;
+        window.carregarBannerDireto?.("adBanner");
+      }
     }
   };
 
@@ -1018,6 +1062,7 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
     if(restante>0){
       salvarAdLock(restante,window.__agocineItemAtual?.id||null);
       timerEl.textContent="Aguarde "+restante+"s";
+      atualizarBadgePromo(restante);
     }else{
       salvarAdLock(0);
       limparCountdown();
