@@ -230,7 +230,7 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   <div id="adVideoBox">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <span style="font-size:11px;font-weight:800;color:var(--gold-soft)">PATROCINADOR</span>
-      <span id="adVideoTimer" style="font-size:13px;font-weight:800">Aguarde 15s</span>
+      <span id="adVideoTimer" style="font-size:13px;font-weight:800">Aguarde 30s</span>
     </div>
     <div id="adVideoStage">
       <video id="adVideoPlayer" playsinline muted autoplay preload="auto"></video>
@@ -544,7 +544,7 @@ const el=(tag,props={},...filhos)=>{const e=Object.assign(document.createElement
 const msg=(t,erro)=>{$("#msg").textContent=t;$("#msg").style.color=erro?"#e08a8a":""};
 auth.languageCode="pt-BR";
 
-const VIDEO_AD_SECONDS=15, AD_INTERVAL_MS=15*60*1000;
+const VIDEO_AD_SECONDS=30, AD_INTERVAL_MS=10*60*1000;
 let sessaoVipAtiva=false, playerAdTimer=null, countdownTimer=null, ultimoCliqueAnuncio=0, adLockActive=false, pixPollTimer=null, relogio=null, chavePerfil="", perfil={};
 
 const toDateSafe=v=>{if(!v)return null;if(typeof v.toDate==="function")return v.toDate();const d=new Date(v);return Number.isNaN(d.getTime())?null:d};
@@ -618,7 +618,7 @@ async function carregar(u,vez=1){
       $("#renovar").hidden=dias>7;
       $("#renovar").textContent=`Seu VIP vence em ${dias} dia${dias===1?"":"s"}. Renove agora`;
     }else{
-      $("#vale").textContent=vip.teveAntes?"VIP vencido • Acesso gratuito":"Acesso gratuito (vídeo a cada 15 min)";
+      $("#vale").textContent=vip.teveAntes?"VIP vencido • Acesso gratuito":"Acesso gratuito (vídeo de 30s a cada 10 min)";
       $("#renovar").hidden=false;
       $("#renovar").textContent="Assine o VIP para remover anúncios";
     }
