@@ -378,15 +378,21 @@ nav button.on{
   width:100%;padding:12px;text-align:center;display:grid;gap:10px;place-items:center;
 }
 #adVideoFallback p{font-size:13px;color:#d8d5cc}
-#adBanner{width:100%;min-height:140px;display:grid;place-items:center;background:#0e1118;border-radius:12px;overflow:hidden}
+#adBanner{
+  width:100%;min-height:220px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:12px;overflow:hidden;color-scheme:dark;
+}
+#adBanner iframe,#adBanner div{max-width:100%;background:transparent!important}
 #adVideoActions{display:grid;gap:8px}
 #adVideoFechar:disabled{opacity:.45;cursor:not-allowed}
 
 #boxPublicidade{margin:28px 16px 8px}
 #slotPublicidade{
   min-height:220px;border-radius:16px;background:var(--surface);
-  border:1px solid var(--line);padding:12px;display:grid;place-items:center;overflow:hidden;
+  border:1px solid var(--line);padding:12px;display:grid;place-items:center;overflow:hidden;color-scheme:dark;
 }
+#slotPublicidade iframe,#slotPublicidade div{max-width:100%;background:transparent!important}
 #statusPublicidade{color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px}
 </style>
 </head>
@@ -601,6 +607,9 @@ function carregarBannerDireto(alvoId="slotPublicidade"){
     setTimeout(()=>{
       const tem=cont.children.length>0||cont.innerHTML.trim().length>0;
       if(box)box.hidden=!tem;
+      if(host.id==="adBanner"&&!tem){
+        cont.innerHTML='<span style="color:var(--muted);font-size:13px">Patrocinador carregando…</span>';
+      }
     },2500);
   };
   s.onerror=()=>{
@@ -876,7 +885,7 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
     player.removeAttribute("src");
     player.hidden=true;
     fallback.hidden=false;
-    window.carregarBannerDireto?.("adBanner",null);
+    window.carregarBannerDireto?.("adBanner");
   }
 
   limparCountdown();
