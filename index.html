@@ -1072,6 +1072,7 @@ async function carregar(u,vez=1){
     const q=await getDocs(collection(db,"filmes"));
     $("#perfil").textContent=u.email[0].toUpperCase();
     $("#conta").textContent=u.email;
+    const teveVipAntes=!!(vipAte||fim);
     if(vipAtivo){
       const refData=vipAte&&vipAte>agora?vipAte:fim;
       const dias=Math.max(1,Math.ceil((refData-agora)/864e5));
@@ -1079,9 +1080,13 @@ async function carregar(u,vez=1){
       $("#renovar").hidden=dias>7;
       $("#renovar").textContent=dias<=7?"Seu VIP vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"Renove ou estenda seu plano";
     }else{
-      $("#vale").textContent="Acesso gratuito (vídeo a cada 10 min)";
+      $("#vale").textContent=teveVipAntes
+        ?"VIP vencido • Acesso gratuito (vídeo a cada 10 min)"
+        :"Acesso gratuito (vídeo a cada 10 min)";
       $("#renovar").hidden=false;
-      $("#renovar").textContent="Assine o VIP para remover anúncios";
+      $("#renovar").textContent=teveVipAntes
+        ?"Seu VIP está em atraso — acesso liberado com anúncios. Renove aqui"
+        :"Assine o VIP para remover anúncios";
     }
 
     window.filmes=filmes=q.docs.map(d=>d.data()).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
@@ -1124,9 +1129,19 @@ async function carregar(u,vez=1){
     $("#avisoInicial").hidden=false;
 
     relogio=setInterval(()=>{
-      const curVip=(vipAte&&vipAte>new Date())||(fim&&fim>new Date());
+      const now=new Date();
+      const curVip=(vipAte&&vipAte>now)||(fim&&fim>now);
       window.AgoCineAds?.setVip(curVip);
-      if(!curVip)iniciarCicloAnuncios(false);
+      if(!curVip){
+        $("#vale").textContent=teveVipAntes
+          ?"VIP vencido • Acesso gratuito (vídeo a cada 10 min)"
+          :"Acesso gratuito (vídeo a cada 10 min)";
+        $("#renovar").hidden=false;
+        $("#renovar").textContent=teveVipAntes
+          ?"Seu VIP está em atraso — acesso liberado com anúncios. Renove aqui"
+          :"Assine o VIP para remover anúncios";
+        iniciarCicloAnuncios(false);
+      }
     },60000);
   }catch(e){
     console.error(e);
