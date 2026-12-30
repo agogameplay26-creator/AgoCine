@@ -249,6 +249,17 @@ nav button{border-radius:15px;padding:9px 8px}nav button.on{background:linear-gr
 @media(min-width:900px){#tipos{display:flex;gap:10px}#tipos button{padding:10px 18px}#generos{display:flex;flex-wrap:wrap;gap:8px}#generos button{width:auto;padding:7px 14px}.slide{flex-basis:88%}}
 @media(max-width:640px){header{gap:10px;padding-left:14px;padding-right:14px}header h1{font-size:24px;letter-spacing:.1em}#busca{font-size:12px;padding:10px 12px}#perfil{width:34px;height:34px}#tipos{grid-template-columns:repeat(4,minmax(0,1fr));padding-left:12px;padding-right:12px}#generos{grid-template-columns:repeat(3,minmax(0,1fr));padding-left:12px;padding-right:12px}.slide{height:410px;min-height:410px;flex-basis:94%;padding:25px 22px}.slide h2{font-size:38px}.slide p{font-size:12px}.catalog-row{padding:0 13px}.catalog-track{gap:11px}.catalog-track .card{flex-basis:132px}h3{font-size:16px}nav{bottom:6px}.detail-backdrop{min-height:440px;height:66vh;padding:24px 20px}.detail-content h2{font-size:42px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* AgoCine 2.1 — fileiras reais geradas pelo catálogo */
+#filas{display:grid;gap:25px;padding:4px 0 34px}
+.catalog-row{display:block;min-width:0;padding:0 20px}
+.catalog-row h3{margin:12px 0 14px;font-size:clamp(18px,2vw,22px);letter-spacing:-.025em}
+.catalog-track{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(223,193,127,.45) transparent}
+.catalog-track .card{flex:0 0 clamp(132px,16vw,190px);width:clamp(132px,16vw,190px);scroll-snap-align:start;transition:transform .2s ease,filter .2s ease}
+.catalog-track .card:active{transform:scale(.97)}
+.catalog-track .card img{aspect-ratio:2/3;object-fit:cover}
+@media(hover:hover){.catalog-track .card:hover{transform:translateY(-6px);filter:brightness(1.1)}}
+@media(max-width:640px){.catalog-row{padding:0 13px}.catalog-track{gap:11px}.catalog-track .card{flex-basis: min(39vw,156px);width:min(39vw,156px)}#filas{gap:17px}}
 </style>
 </head>
 <body>
@@ -539,7 +550,15 @@ function desenhar(){
   const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen?.includes(gen)));
   $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
   const unicos=vis.filter((f,i)=>!ehCapitulo(f)||vis.findIndex(x=>x.tipo===f.tipo&&ehCapitulo(x)&&x.nome===f.nome)===i).map(f=>ehCapitulo(f)?(episodios(f)[0]||f):f);
-  $("#filas").replaceChildren(el("div",{className:"grade"},...unicos.map(card)));
+  // Catálogo em fileiras horizontais por categoria (mantém os mesmos dados e ações originais).
+  const grupos = (aba === "lista" || q || tipo !== "Tudo" || gen !== "Todos")
+    ? [{titulo: aba === "lista" ? "Minha lista" : "Resultados", itens: unicos}]
+    : ["Filmes","Séries","Novelas"].map(t => ({titulo:t, itens:unicos.filter(f=>f.tipo===t)})).filter(g=>g.itens.length);
+  const secoes = grupos.map(g => el("section", {className:"catalog-row"},
+    el("h3", {textContent:g.titulo}),
+    el("div", {className:"catalog-track"}, ...g.itens.map(card))
+  ));
+  $("#filas").replaceChildren(...secoes);
   $("#vazio").hidden=vis.length>0;
   $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia.";
   if(!window.__agocineVipAtivo)carregarBannerDireto("slotPublicidade");
