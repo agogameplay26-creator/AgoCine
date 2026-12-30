@@ -224,7 +224,7 @@ document.querySelectorAll("[data-d]").forEach(b=>{
   b.onclick=()=>{const d=somar(new Date(),+b.dataset.d);$("#data").value=dia(d);aviso("Vale até "+d.toLocaleDateString("pt-BR")+".")};
 });
 
-function abrirAba(n){ $("maisMenu").hidden=true; window.scrollTo(0,0);
+function abrirAba(n){ $("#maisMenu").hidden=true; window.scrollTo(0,0);
   for(const x of ["dashboard","novo","clientes","pendentes","bloqueados","mural","filmes"]) $("#aba-"+x).hidden = x!==n;
   document.querySelectorAll("[data-aba]").forEach(b=>b.classList.toggle("on", b.dataset.aba===n));
 }
@@ -541,7 +541,7 @@ const semCapa="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w
 let editando=null;
 
 function editar(d){
-  const f=d.data(); editando=d; $("catalogForm").hidden=false; for(const k of ["classificacao","ano","duracao","avisosConteudo"]) $(""+k).value=f[k]||"";
+  const f=d.data(); editando=d; $("#catalogForm").hidden=false; for(const k of ["classificacao","ano","duracao","avisosConteudo"]) $("#"+k).value=f[k]||"";
   $("#link").value=""; $("#link").disabled=true; $("#link").placeholder="O vídeo continua o mesmo";
   $("#capa").value=(f.capa||"").startsWith("https")?f.capa:"";
   $("#nome").value=f.nome||""; $("#sinopse").value=f.desc||"";
@@ -607,9 +607,9 @@ $("#tipoFiltro").onchange=renderFilmes;$("#ordemFiltro").onchange=renderFilmes;
 $("#cancelEdit").onclick=()=>{editando=null;$("#link").disabled=false;$("#link").placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4";$("#add").textContent="Adicionar filme";$("#cancelEdit").hidden=true;["temp","ep","link","capa","nome","sinopse","trecho","classificacao","ano","duracao","avisosConteudo"].forEach(i=>$("#"+i).value="");aviso("Edição cancelada.");};
 $("#senha").addEventListener("keydown",e=>{if(e.key==="Enter")$("#entrar").click();});
 
-$("maisBtn").onclick=()=>{$("maisMenu").hidden=!$("maisMenu").hidden};
-$("toggleForm").onclick=()=>{$("catalogForm").hidden=!$("catalogForm").hidden};
-$("novoConteudo").onclick=()=>{abrirAba("filmes");$("catalogForm").hidden=false;};
+$("#maisBtn").onclick=()=>{$("#maisMenu").hidden=!$("#maisMenu").hidden};
+$("#toggleForm").onclick=()=>{$("#catalogForm").hidden=!$("#catalogForm").hidden};
+$("#novoConteudo").onclick=()=>{abrirAba("filmes");$("#catalogForm").hidden=false;};
 </script>
 </body>
 </html>
