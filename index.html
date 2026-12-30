@@ -292,7 +292,17 @@ nav button:focus-visible { outline:2px solid #e9c77c; outline-offset:-2px; }
 <style>
 #midia>.ag-ui{padding:clamp(8px,2.5vw,28px);background:linear-gradient(#000b,transparent 40%,transparent 55%,#000c)}
 .ag-ui .ag-top{justify-content:flex-start;gap:12px}.ag-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white;font:600 clamp(13px,2.2vw,24px) system-ui}.ag-ui .ag-top>button{background:transparent;font-size:25px}.ag-ui .ag-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);gap:clamp(18px,6vw,75px)}.ag-ui .ag-center button{border:0;background:transparent;font-size:32px;position:relative;min-width:44px;padding:0}.ag-center small{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font-size:10px}.ag-ui .ag-center .ag-play{background:#ffffff25;border-radius:50%;width:clamp(44px,8vw,80px);height:clamp(44px,8vw,80px);font-size:30px}.ag-ui input{accent-color:#e9c77c}.ag-bottom{margin-top:auto}.ag-actions{justify-content:flex-start;gap:clamp(3px,2vw,22px);margin-top:8px}.ag-ui .ag-actions button{background:transparent;border:0;padding:4px;font-size:clamp(10px,1.6vw,16px);white-space:nowrap}.ag-actions [data-act=episode]{margin-left:auto}.ag-actions [hidden]{display:none!important}.ag-ui.ag-locked .ag-top,.ag-ui.ag-locked .ag-center,.ag-ui.ag-locked .ag-bottom>.ag-row:first-child,.ag-ui.ag-locked .ag-actions button:not([data-act=lock]){visibility:hidden}.ag-ui.ag-locked{background:transparent!important}
-</style></head>
+</style><style>
+/* Blue & Gold 2.0 — presentation only */
+body{background:radial-gradient(ellipse at top,#172b45 0,#081422 42%,#050d18 100%);color:#f5f7fb}
+header{background:#091625!important;border-bottom:1px solid #d9bd8120}header h1{letter-spacing:.15em;color:#e8cc91!important}
+#hero{background:transparent!important;padding:8px 14px!important}#trilho{position:relative;gap:12px!important;border-radius:22px;scrollbar-width:none} .slide{height:clamp(390px,112vw,540px)!important;border-radius:22px!important;padding:24px!important;align-items:center!important;text-align:center!important;background-position:center 24%!important;border:1px solid #e8cc9130!important;overflow:hidden} .slide h2{font-size:clamp(25px,6vw,38px)!important;max-width:100%!important;margin:8px 0!important} .slide .bts{justify-content:center;width:100%} .slide .bt{min-height:44px;border-radius:12px!important;padding:10px 20px!important} .slide .tag{color:#f0d49a!important;border-color:#e8cc9150!important} .bt.p{background:#e8cc91!important;color:#101a28!important} #pontos i.on{background:#e8cc91!important}
+#tipos,#generos{background:transparent!important}#tipos button.on:after{background:#e8cc91!important}#generos button{border-radius:20px!important}#generos button.on{color:#e8cc91!important;border-color:#e8cc9160!important}
+.grade{gap:18px 12px!important}.card{text-align:left!important;font-weight:600!important}.card img{border-radius:12px!important;border:1px solid #ffffff16!important;box-shadow:0 6px 18px #0004}.rated-poster{display:block;position:relative}.card small{color:#a8b5c6!important}#recomendados{font-size:20px!important;font-weight:750!important}nav{background:#091625f5!important;backdrop-filter:blur(18px)}
+#info{margin:0 auto;max-width:850px;padding:24px 20px!important;background:linear-gradient(180deg,#15263b,#081422);border-radius:0 0 22px 22px}#info h2{font-size:clamp(25px,6vw,36px)!important;color:#f5f7fb}#info p{line-height:1.65;color:#bfcbd9}#info .bt{border-radius:12px!important;margin:5px 4px 5px 0}#tela{background:#081422!important}
+@media(min-width:700px){.slide{height:480px!important}.grade{gap:24px 18px!important}}
+</style>
+</head>
 <body>
 
 <div id="avisoInicial" class="modal" hidden>
@@ -414,15 +424,8 @@ Novos títulos adicionados com frequência para maratonar à vontade.
 <main>
   <button type="button" data-planos id="renovar" class="promo" hidden></button>
   <section id="hero"></section>
-  <section id="servicos" aria-label="Plataformas de streaming">
-    <h3>Streaming</h3>
-    <div class="service-track">
-      <div class="service-tile">NETFLIX</div>
-      <div class="service-tile">Disney+</div>
-      <div class="service-tile">globoplay</div>
-      <div class="service-tile">prime video</div>
-    </div>
-  </section>
+  <section id="servicos" hidden></section>
+
   <aside id="boxPublicidade" hidden>
     <small style="opacity:.7;display:block;margin-bottom:6px">Publicidade</small>
     <div id="slotPublicidade"><div id="container-94e8524b622bc7950ab227fbcfb673a6"></div></div>
@@ -921,7 +924,7 @@ function montarCarrossel(){
       el("p",{textContent:f.info||""}),
       el("div",{className:"bts"},el("button",{className:"bt p",type:"button",textContent:"▶ Assistir",onclick:()=>abrir(f)}),botaoLista(f))
     );
-    c.style.backgroundImage=`linear-gradient(rgba(8,10,15,.18),rgba(8,10,15,.48) 45%,rgba(8,10,15,.94)),url("${window.safeCssUrl(f.capa)}")`;
+    c.style.backgroundImage=`linear-gradient(180deg,rgba(8,14,24,.06) 15%,rgba(8,14,24,.20) 45%,rgba(8,14,24,.98) 96%),url("${window.safeCssUrl(f.capa)}")`;
     return c;
   }));
   const pontos=el("div",{id:"pontos"},...listaHero.map(()=>el("i")));
