@@ -86,7 +86,7 @@ li{
 <body>
 
 <header class="topbar">
-  <h1>AgoCine Admin <span class="badge">v14</span></h1>
+  <h1>AgoCine Admin <span class="badge">v15</span></h1>
   <p id="aviso" role="status"></p>
 </header>
 
@@ -201,10 +201,10 @@ const cfg = {
   appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"
 };
 
-const app = initializeApp(cfg,"painel_v14");
+const app = initializeApp(cfg,"painel_v15");
 const auth = getAuth(app);
 const db = getFirestore(app);
-const segundo = getAuth(initializeApp(cfg,"criar_v14"));
+const segundo = getAuth(initializeApp(cfg,"criar_v15"));
 
 const $ = s => document.querySelector(s);
 const aviso = t => $("#aviso").textContent = t;
@@ -226,9 +226,37 @@ document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>abrirAba(b.data
 
 async function renovar(ref,email,fim,n){
   const d=somar(fim>new Date()?fim:new Date(),n);
-  await setDoc(ref,{email:email||ADMIN_EMAIL,validade:Timestamp.fromDate(d)});
+  await setDoc(ref,{
+    email:email||ADMIN_EMAIL,
+    validade:Timestamp.fromDate(d),
+    vipAte:Timestamp.fromDate(d),
+    expiraEm:Timestamp.fromDate(d),
+    ativo:true,
+    bloqueado:false,
+    pendente:false
+  },{merge:true});
   await listar();
   aviso((email||ADMIN_EMAIL)+" liberado até "+d.toLocaleDateString("pt-BR")+".");
+}
+
+async function tirarVip(docSnap){
+  if (isAdminDoc(docSnap)) {
+    return aviso("Bloqueado: não é permitido remover VIP da conta principal do administrador.");
+  }
+  const x = docSnap.data() || {};
+  const ontem = new Date();
+  ontem.setDate(ontem.getDate()-1);
+  ontem.setHours(23,59,59,0);
+  await setDoc(docSnap.ref,{
+    email:x.email||"",
+    ativo:false,
+    pendente:false,
+    validade:Timestamp.fromMillis(0),
+    vipAte:Timestamp.fromDate(ontem),
+    expiraEm:Timestamp.fromDate(ontem)
+  },{merge:true});
+  await listar();
+  aviso("VIP removido de "+(x.email||docSnap.id)+" (acesso gratuito).");
 }
 
 function isAdminDoc(docSnap){
@@ -364,11 +392,12 @@ function renderAcessos(){
       }]
     ];
     if (!adminDoc) {
+      btns.push(["Tirar VIP",()=>tirarVip(d),"warn"]);
       btns.push(["Vencer agora (teste)",async()=>{
         const ontem=new Date();
         ontem.setDate(ontem.getDate()-1);
         ontem.setHours(23,59,59,0);
-        await setDoc(d.ref,{email:x.email||ADMIN_EMAIL,validade:Timestamp.fromDate(ontem)});
+        await setDoc(d.ref,{email:x.email||ADMIN_EMAIL,ativo:false,validade:Timestamp.fromDate(ontem),vipAte:Timestamp.fromDate(ontem),expiraEm:Timestamp.fromDate(ontem)},{merge:true});
         await listar();
         aviso((x.email||d.id)+" definido como vencido ("+ontem.toLocaleDateString("pt-BR")+") para teste.");
       },"warn"]);
