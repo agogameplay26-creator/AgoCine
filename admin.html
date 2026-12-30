@@ -557,6 +557,7 @@ function extras(){
   return {
     temp:+$("#temp").value||0, ep:+$("#ep").value||0,
     desc:$("#sinopse").value.trim(), trechoLink:link,
+    classificacao:$("#classificacao").value, ano:$("#ano").value.trim(), duracao:$("#duracao").value.trim(), avisosConteudo:$("#avisosConteudo").value.trim(),
     trecho:t?{video:t.video||"",embed:t.embed||(t.video?"":"https://archive.org/embed/"+t.id)}:null
   };
 }
