@@ -206,8 +206,6 @@ nav button.on{background:rgba(216,184,120,.14);border:1px solid var(--line-gold)
 #adVideoPlayer{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000}
 #boxPublicidade{margin:28px 16px 8px}
 #slotPublicidade{min-height:220px;border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:12px;display:grid;place-items:center}
-
-
 /* AgoCine 2.0 — camada visual e navegação cinematográfica */
 :root{--gold:#dfc17f;--gold-soft:#f7e8bf;--bg:#07080c;--surface:#11141c;--surface-2:#1a1e29}
 body{background:radial-gradient(ellipse at 75% -15%,rgba(216,184,120,.13),transparent 38%),linear-gradient(180deg,#090b11 0%,#07080c 48%,#090b10 100%)}
@@ -251,7 +249,6 @@ nav button{border-radius:15px;padding:9px 8px}nav button.on{background:linear-gr
 @media(min-width:900px){#tipos{display:flex;gap:10px}#tipos button{padding:10px 18px}#generos{display:flex;flex-wrap:wrap;gap:8px}#generos button{width:auto;padding:7px 14px}.slide{flex-basis:88%}}
 @media(max-width:640px){header{gap:10px;padding-left:14px;padding-right:14px}header h1{font-size:24px;letter-spacing:.1em}#busca{font-size:12px;padding:10px 12px}#perfil{width:34px;height:34px}#tipos{grid-template-columns:repeat(4,minmax(0,1fr));padding-left:12px;padding-right:12px}#generos{grid-template-columns:repeat(3,minmax(0,1fr));padding-left:12px;padding-right:12px}.slide{height:410px;min-height:410px;flex-basis:94%;padding:25px 22px}.slide h2{font-size:38px}.slide p{font-size:12px}.catalog-row{padding:0 13px}.catalog-track{gap:11px}.catalog-track .card{flex-basis:132px}h3{font-size:16px}nav{bottom:6px}.detail-backdrop{min-height:440px;height:66vh;padding:24px 20px}.detail-content h2{font-size:42px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-
 </style>
 </head>
 <body>
@@ -397,14 +394,6 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   <button data-a="mural" type="button"><i>💬</i>Mural</button>
 </nav>
 
-<div id="detalhes" class="modal" hidden aria-label="Detalhes do título">
-  <button id="fecharDetalhes" class="detail-close" type="button">‹ Voltar</button>
-  <div id="detailBackdrop" class="detail-backdrop">
-    <div class="detail-content"><span id="detailMeta" class="detail-meta"></span><h2 id="detailTitle"></h2><p id="detailInfo"></p><div class="detail-actions"><button id="detailPlay" class="bt p" type="button">▶ Assistir agora</button><button id="detailList" class="bt" type="button">＋ Minha lista</button></div></div>
-  </div>
-  <div class="detail-body"><p id="detailDesc" style="color:var(--muted)"></p><div><b style="display:block;margin-bottom:6px">Sua avaliação</b><div id="detailStars" class="stars" aria-label="Avaliar título"></div></div><div id="detailEpisodes"></div></div>
-</div>
-
 <div id="tela" hidden>
   <button id="voltar" type="button">‹ Voltar</button>
   <div id="midia"></div>
@@ -495,41 +484,10 @@ function botaoLista(f){
     }
   });
 }
-const PROGRESS_KEY="agocine_progress_v1", RATINGS_KEY="agocine_ratings_v1";
-function readMap(key){try{return JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(_){return{}}}
-function saveMap(key,obj){try{localStorage.setItem(key,JSON.stringify(obj))}catch(_){}}
-function progresso(){return readMap(PROGRESS_KEY)}
-function avaliacao(id){return Number(readMap(RATINGS_KEY)[id]||0)}
-function card(f,modo="poster"){
-  const img=el("img",{src:f.capa,alt:f.nome,loading:"lazy"});
-  img.onerror=()=>{img.onerror=null;img.src="https://placehold.co/400x600/11141c/dfc17f?text="+encodeURIComponent(f.nome||"AgoCine")};
-  const bits=[img,f.nome,el("small",{textContent:f.info||""})];
-  const rating=avaliacao(f.id);if(rating)bits.push(el("small",{className:"card-rating",textContent:"★ "+rating+"/5"}));
-  if(modo==="continue"){
-    const pr=progresso()[f.id]||{};const pct=Math.max(2,Math.min(100,Number(pr.pct)||0));
-    const wrap=el("div",{className:"continue-thumb"},img,el("i",{style:`width:${pct}%`}));bits[0]=wrap;
-    bits.push(el("small",{textContent:"Continuar assistindo · "+Math.round(pct)+"%"}));
-  }
-  return el("button",{className:"card",type:"button",onclick:()=>mostrarDetalhes(f)},...bits);
+function card(f){
+  return el("button",{className:"card",type:"button",onclick:()=>abrir(f)},
+    el("img",{src:f.capa,alt:f.nome,loading:"lazy"}),f.nome,el("small",{textContent:f.info||""}));
 }
-function mostrarDetalhes(f){
-  itemDetalhe=f;
-  const back=$("#detailBackdrop");
-  back.style.backgroundImage=`url("${window.safeCssUrl(f.capa)}")`;
-  $("#detailTitle").textContent=f.nome;
-  $("#detailMeta").textContent=[f.tipo,f.info].filter(Boolean).join(" • ")||"AGOCINE ORIGINAL";
-  $("#detailInfo").textContent=f.desc||f.info||"Escolha assistir para começar.";
-  $("#detailDesc").textContent=f.desc||"";
-  $("#detailList").textContent=txtLista(f);
-  $("#detailPlay").onclick=()=>{$("#detalhes").hidden=true;abrir(f)};
-  $("#detailList").onclick=()=>{lista=salvo(f)?lista.filter(i=>i!==f.id):[...lista,f.id];try{localStorage.setItem("agocine",JSON.stringify(lista))}catch(_){};$("#detailList").textContent=txtLista(f);desenhar()};
-  const stars=$("#detailStars");stars.replaceChildren(...[1,2,3,4,5].map(n=>el("button",{type:"button",textContent:"★",className:n<=avaliacao(f.id)?"selected":"","aria-label":"Avaliar com "+n+" estrelas",onclick:()=>{const r=readMap(RATINGS_KEY);r[f.id]=n;saveMap(RATINGS_KEY,r);mostrarDetalhes(f)}})));
-  const eps=episodios(f);const area=$("#detailEpisodes");area.replaceChildren();
-  if(ehCapitulo(f)&&eps.length>1){area.append(el("h3",{textContent:"Episódios disponíveis"}),...eps.map(x=>el("button",{className:"bt",type:"button",textContent:(x.temp?"T"+x.temp+" · ":"")+(x.ep?"Episódio "+x.ep:x.nome),onclick:()=>{$("#detalhes").hidden=true;abrir(x)}})))}
-  $("#detalhes").hidden=false;
-}
-let itemDetalhe=null;
-$("#fecharDetalhes").onclick=()=>{$("#detalhes").hidden=true;itemDetalhe=null};
 
 function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
   itemAtual=f;
@@ -540,16 +498,11 @@ function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
     const bloqueado=!!window.__agocineAdLockActive;
     m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,muted:bloqueado,preload:"metadata"});
     if(bloqueado){m.volume=0;m.dataset.prevMuted="0";m.dataset.prevVolume="1"}
-    const pr=progresso()[f.id];
-    const ponto=tempoSalvo>2?tempoSalvo:Number(pr?.time||0);
-    if(ponto>2){
-      const aplicar=()=>{if(m.duration&&ponto<m.duration-5)m.currentTime=ponto};
+    if(tempoSalvo>2){
+      const aplicar=()=>{if(m.duration&&tempoSalvo<m.duration-5)m.currentTime=tempoSalvo};
       m.readyState>=1?aplicar():m.addEventListener("loadedmetadata",aplicar,{once:true});
     }
-    m.addEventListener("timeupdate",()=>{
-      salvarEstado();
-      if(Number.isFinite(m.duration)&&m.duration>0){const map=progresso();map[f.id]={time:Math.floor(m.currentTime),pct:Math.min(100,Math.round(m.currentTime/m.duration*100)),updatedAt:Date.now()};saveMap(PROGRESS_KEY,map)}
-    },{passive:true});
+    m.addEventListener("timeupdate",()=>salvarEstado(),{passive:true});
   }else{
     m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
   }
@@ -562,7 +515,6 @@ function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
       $("#info").append(el("button",{className:"bt"+(x.id===f.id?" p":""),type:"button",textContent:x.ep?"Episódio "+x.ep:x.nome,onclick:()=>abrir(x,{push:false})}));
     }
   }
-  $("#detalhes").hidden=true;
   $("#tela").hidden=false;
   salvarEstado();
   if(push)history.pushState({player:1},"");
@@ -587,19 +539,7 @@ function desenhar(){
   const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen?.includes(gen)));
   $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
   const unicos=vis.filter((f,i)=>!ehCapitulo(f)||vis.findIndex(x=>x.tipo===f.tipo&&ehCapitulo(x)&&x.nome===f.nome)===i).map(f=>ehCapitulo(f)?(episodios(f)[0]||f):f);
-  const filas=[];
-  const addRow=(titulo,itens,modo="poster")=>{if(!itens.length)return;filas.push(el("section",{className:"catalog-row"},el("h3",{textContent:titulo}),el("div",{className:"catalog-track"},...itens.map(f=>card(f,modo)))))};
-  if(aba==="inicio"&&!q&&tipo==="Tudo"&&gen==="Todos"){
-    const mapa=progresso();
-    const emAndamento=Object.entries(mapa).filter(([id,v])=>Number(v.pct)>1&&Number(v.pct)<96).map(([id])=>filmes.find(f=>f.id===id)).filter(Boolean).slice(0,12);
-    addRow("▶ Continue assistindo",emAndamento,"continue");
-    addRow("✦ Destaques para você",unicos.filter(f=>f.destaque).slice(0,14));
-    addRow("🎬 Filmes",unicos.filter(f=>f.tipo==="Filmes"));
-    addRow("📺 Séries",unicos.filter(f=>f.tipo==="Séries"));
-    addRow("✨ Novelas",unicos.filter(f=>f.tipo==="Novelas"));
-    if(filas.length===0)addRow("Catálogo",unicos);
-  }else addRow(aba==="lista"?"Minha lista":"Resultados",unicos);
-  $("#filas").replaceChildren(...filas);
+  $("#filas").replaceChildren(el("div",{className:"grade"},...unicos.map(card)));
   $("#vazio").hidden=vis.length>0;
   $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia.";
   if(!window.__agocineVipAtivo)carregarBannerDireto("slotPublicidade");
@@ -815,4 +755,267 @@ async function carregar(u,vez=1){
   try{
     let dados={};
     try{
-      con
+      const acRef=doc(db,"acessos",u.uid);
+      const ac=await getDoc(acRef);
+      if(!ac.exists()){
+        try{
+          await setDoc(acRef,{email:u.email,validade:Timestamp.fromMillis(0),ativo:false,pendente:false,bloqueado:false},{merge:true});
+        }catch(_){}
+      }
+      dados=(await getDoc(acRef)).data()||{};
+    }catch(_){
+      dados={};
+    }
+    const vip=calcularVip(dados);
+    window.AgoCineAds?.setVip(vip.ativo);
+
+    const q=await getDocs(collection(db,"filmes"));
+    $("#perfil").textContent=u.email[0].toUpperCase();
+    $("#conta").textContent=u.email;
+    if(vip.ativo){
+      const dias=Math.max(1,Math.ceil((vip.refData-new Date())/864e5));
+      $("#vale").textContent=`VIP ativo até ${vip.refData.toLocaleDateString("pt-BR")} (${dias} dia${dias===1?"":"s"})`;
+      $("#renovar").hidden=dias>7;
+      $("#renovar").textContent=`Seu VIP vence em ${dias} dia${dias===1?"":"s"}. Renove agora`;
+    }else{
+      $("#vale").textContent=vip.teveAntes?"VIP vencido • Acesso gratuito":"Acesso gratuito (vídeo de 30s a cada 10 min)";
+      $("#renovar").hidden=false;
+      $("#renovar").textContent="Assine o VIP para remover anúncios";
+    }
+
+    window.filmes=filmes=q.docs.map(d=>d.data()).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+    filmes.forEach(f=>f.capa=f.capa||"https://archive.org/services/img/"+f.id);
+    montarCarrossel();
+    desenhar();
+    msg("");
+    if($("#entrar"))$("#entrar").disabled=false;
+    $("#login").hidden=true;
+    chavePerfil="perfil-"+u.uid;
+    mostrarPerfil(u);
+    restauracaoPendente=lerEstado();
+    $("#avisoInicial").hidden=false;
+
+    const fecharAviso=()=>{
+      $("#avisoInicial").hidden=true;
+      salvarEstado({avisoVisto:true});
+      if(restauracaoPendente)window.restaurarEstadoAgoCine?.();
+      if(window.__agocineAdLockActive){
+        document.querySelectorAll("#midia video").forEach(v=>{try{v.pause()}catch(_){}});
+      }
+      if(!perfil.nome)abrirPerfil();
+    };
+    $("#continuarAviso").onclick=fecharAviso;
+    $("#fecharAvisoX").onclick=fecharAviso;
+
+    relogio=setInterval(async()=>{
+      try{
+        const snap=await getDoc(acRef);
+        const cur=calcularVip(snap.data()||{});
+        window.AgoCineAds?.setVip(cur.ativo);
+      }catch(_){}
+    },60000);
+  }catch(e){
+    if(vez<4){msg("Carregando, aguarde…");setTimeout(()=>{if(auth.currentUser===u)carregar(u,vez+1)},2000*vez);return}
+    if($("#entrar"))$("#entrar").disabled=false;
+    msg("Não consegui carregar ("+(e.code||e.message)+").",true);
+  }
+}
+
+let giro;
+function montarCarrossel(){
+  let listaHero=filmes.filter(f=>f.destaque);
+  if(!listaHero.length)listaHero=filmes.slice(0,5);
+  const hero=$("#hero");
+  const trilho=el("div",{id:"trilho"},...listaHero.map(f=>{
+    const c=el("div",{className:"slide"},
+      el("span",{className:"tag",textContent:"EM DESTAQUE"}),
+      el("h2",{textContent:f.nome}),
+      el("p",{textContent:f.info||""}),
+      el("div",{className:"bts"},el("button",{className:"bt p",type:"button",textContent:"▶ Assistir",onclick:()=>abrir(f)}),botaoLista(f))
+    );
+    c.style.backgroundImage=`linear-gradient(rgba(8,10,15,.18),rgba(8,10,15,.48) 45%,rgba(8,10,15,.94)),url("${window.safeCssUrl(f.capa)}")`;
+    return c;
+  }));
+  const pontos=el("div",{id:"pontos"},...listaHero.map(()=>el("i")));
+  hero.replaceChildren(trilho,pontos);
+  let atual=0;
+  const marcar=()=>{
+    const meio=trilho.scrollLeft+trilho.clientWidth/2;
+    const dist=[...trilho.children].map(c=>Math.abs(c.offsetLeft+c.clientWidth/2-meio));
+    atual=dist.indexOf(Math.min(...dist));
+    [...trilho.children].forEach((c,k)=>c.classList.toggle("meio",k===atual));
+    [...pontos.children].forEach((p,k)=>p.classList.toggle("on",k===atual));
+  };
+  trilho.onscroll=marcar;
+  requestAnimationFrame(marcar);
+  clearInterval(giro);
+  giro=setInterval(()=>{
+    if(document.hidden||listaHero.length<2||hero.hidden||!$("#tela").hidden)return;
+    atual=(atual+1)%listaHero.length;
+    const c=trilho.children[atual];
+    if(c)trilho.scrollTo({left:c.offsetLeft-(trilho.clientWidth-c.clientWidth)/2,behavior:"smooth"});
+  },4500);
+}
+
+const lerPerfil=()=>{try{return JSON.parse(localStorage.getItem(chavePerfil))||{}}catch(_){return{}}};
+function pintar(alvo,p,letra){
+  alvo.style.backgroundImage=p.foto?`url("${window.safeCssUrl(p.foto)}")`:"";
+  alvo.style.backgroundSize="cover";
+  alvo.textContent=p.foto?"":(p.nome||letra||"?")[0].toUpperCase();
+}
+function mostrarPerfil(u){perfil=lerPerfil();pintar($("#perfil"),perfil,u.email);$("#conta").textContent=perfil.nome||u.email}
+function abrirPerfil(){perfil=lerPerfil();$("#apelido").value=perfil.nome||"";pintar($("#previa"),perfil,auth.currentUser.email);$("#menu").hidden=true;$("#edperfil").hidden=false}
+$("#editar").onclick=abrirPerfil; $("#pular").onclick=()=>$("#edperfil").hidden=true;
+$("#foto").onchange=e=>{
+  const arq=e.target.files[0];if(!arq)return;
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement("canvas");c.width=c.height=160;
+    const l=Math.min(img.width,img.height);
+    c.getContext("2d").drawImage(img,(img.width-l)/2,(img.height-l)/2,l,l,0,0,160,160);
+    perfil.foto=c.toDataURL("image/jpeg",.72);
+    pintar($("#previa"),perfil);URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(arq);
+};
+$("#salvarPerfil").onclick=()=>{
+  perfil.nome=$("#apelido").value.trim();
+  try{localStorage.setItem(chavePerfil,JSON.stringify(perfil))}catch(_){}
+  mostrarPerfil(auth.currentUser);$("#edperfil").hidden=true;
+};
+
+document.querySelectorAll("[data-assinar-pix]").forEach(btn=>{
+  btn.onclick=async()=>{
+    const u=auth.currentUser;
+    if(!u){$("#pixStatus").textContent="Faça login antes de gerar o Pix.";$("#planos").hidden=true;$("#login").hidden=false;return}
+    btn.disabled=true;$("#pixStatus").textContent="Gerando QR Code Pix…";
+    try{
+      const resp=await fetch(CRIAR_PIX_URL,{
+        method:"POST",
+        headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},
+        body:JSON.stringify({uid:u.uid,email:u.email||"",plano:btn.dataset.assinarPix||"mensal"})
+      });
+      const data=await resp.json().catch(()=>null);
+      if(!resp.ok||!data?.qr_code)throw new Error(data?.error||`HTTP ${resp.status}`);
+      $("#pixGeradoBox").hidden=false;
+      $("#pixCopiaCola").textContent=data.qr_code;
+      if(data.qr_code_base64){$("#pixQrImg").src="data:image/png;base64,"+data.qr_code_base64;$("#pixQrImg").hidden=false}
+      $("#pixStatus").textContent="Pix gerado! Aguardando confirmação…";
+      clearInterval(pixPollTimer);
+      pixPollTimer=setInterval(async()=>{
+        const snap=await getDoc(doc(db,"acessos",u.uid));
+        if(snap.exists()&&calcularVip(snap.data()).ativo){
+          clearInterval(pixPollTimer);
+          $("#pixStatus").textContent="Pagamento confirmado! VIP ativado.";
+          window.AgoCineAds?.setVip(true);carregar(u);
+        }
+      },5000);
+    }catch(err){$("#pixStatus").textContent="Erro: "+err.message}
+    finally{btn.disabled=false}
+  };
+});
+
+$("#ver").onclick=()=>{const i=$("#senha"),m=i.type==="password";i.type=m?"text":"password";$("#ver").textContent=m?"Ocultar senha":"Mostrar senha"};
+$("#perfil").onclick=()=>$("#menu").hidden=!$("#menu").hidden;
+$("#sair").onclick=()=>{pararTimersFilme();localStorage.removeItem(STATE_KEY);localStorage.removeItem(AD_STATE_KEY);sairDaConta(auth).then(()=>location.reload())};
+$("#entrar").onclick=async()=>{
+  const email=$("#email").value.trim(),senha=$("#senha").value;
+  if(!email||!senha)return msg("Preencha e-mail e senha.",true);
+  const btn=$("#entrar");
+  btn.disabled=true;
+  msg("Entrando…");
+  const timer=setTimeout(()=>{
+    btn.disabled=false;
+    msg("Demorou para responder. Verifique a internet ou tente de novo.",true);
+  },12000);
+  try{
+    await signInWithEmailAndPassword(auth,email,senha);
+    clearTimeout(timer);
+  }catch(e){
+    clearTimeout(timer);
+    btn.disabled=false;
+    const code=e?.code||"";
+    if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found"){
+      msg("E-mail ou senha incorretos.",true);
+    }else if(code==="auth/too-many-requests"){
+      msg("Muitas tentativas. Aguarde um pouco e tente de novo.",true);
+    }else{
+      msg("Erro ao entrar: "+(code||e?.message||"falha de rede"),true);
+    }
+  }
+};
+$("#esqueci").onclick=()=>{const email=$("#email").value.trim();if(!email)return msg("Digite seu e-mail.",true);sendPasswordResetEmail(auth,email).then(()=>msg("Link enviado (veja o spam)."))};
+$("#abrirCadastro").onclick=()=>{$("#login").hidden=true;$("#cadastro").hidden=false};
+$("#voltarLogin").onclick=()=>{$("#cadastro").hidden=true;$("#login").hidden=false};
+$("#cadastrar").onclick=async()=>{
+  const contato=$("#cadContato").value.trim(),senha=$("#cadSenha").value;
+  if(!contato.includes("@")||senha.length<6)return $("#msgCad").textContent="Use um e-mail válido e senha com 6+ caracteres.";
+  try{
+    const cred=await createUserWithEmailAndPassword(auth,contato,senha);
+    try{
+      await setDoc(doc(db,"acessos",cred.user.uid),{
+        email:cred.user.email,
+        validade:Timestamp.fromMillis(0),
+        ativo:false,
+        pendente:false,
+        bloqueado:false
+      },{merge:true});
+    }catch(_){}
+    try{await sendEmailVerification(cred.user)}catch(_){}
+    $("#msgCad").textContent="Conta criada! Entrando no AgoCine…";
+    $("#cadastro").hidden=true;
+    await carregar(cred.user);
+  }catch(e){$("#msgCad").textContent=e.message}
+};
+
+async function verMural(){
+  try{
+    const q=await getDocs(collection(db,"mural")),eu=auth.currentUser.uid;
+    const itens=q.docs.map(d=>({ref:d.ref,...d.data()})).sort((a,b)=>(b.votos?.length||0)-(a.votos?.length||0));
+    $("#ideias").replaceChildren(...itens.map(x=>{
+      const votos=x.votos||[], votei=votos.includes(eu);
+      const b=el("button",{className:"bt"+(votei?" p":""),type:"button",textContent:"👍 "+votos.length,onclick:async()=>{b.disabled=true;await updateDoc(x.ref,{votos:votei?arrayRemove(eu):arrayUnion(eu)});verMural()}});
+      const cx=el("div",{style:"flex:1;font-size:13.5px"},el("b",{textContent:x.texto}),el("p",{textContent:"por "+x.nome}));
+      return el("div",{style:"display:flex;gap:12px;align-items:center;background:#10131b;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px 16px;margin-bottom:10px"},cx,b);
+    }));
+  }catch(_){$("#msgMural").textContent="Não foi possível abrir o mural."}
+}
+$("#enviar").onclick=async()=>{
+  const texto=$("#sugestao").value.trim();if(!texto)return;
+  await addDoc(collection(db,"mural"),{texto,nome:(perfil.nome||"Cliente").slice(0,20),uid:auth.currentUser.uid,votos:[]});
+  $("#sugestao").value="";$("#msgMural").textContent="Sugestão enviada!";verMural();
+};
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+  const m=b.dataset.a==="mural";
+  document.body.classList.toggle("nomural",m);$("#mural").hidden=!m;
+  if(m)verMural();
+}));
+onAuthStateChanged(auth,carregar);
+</script>
+
+<script>
+document.querySelectorAll("[data-planos]").forEach(b=>b.onclick=()=>{document.getElementById("planos").hidden=false});
+document.getElementById("fecharPlanos").onclick=()=>{document.getElementById("planos").hidden=true};
+const copiarTxt=(id,btn)=>navigator.clipboard?.writeText(document.getElementById(id).textContent.trim()).then(()=>btn.textContent="Copiado ✓").catch(()=>{});
+document.getElementById("copiar").onclick=e=>copiarTxt("chave",e.target);
+document.getElementById("copiarAvisoPix").onclick=e=>copiarTxt("pixAvisoChave",e.target);
+document.getElementById("copiarPixGerado").onclick=e=>copiarTxt("pixCopiaCola",e.target);
+
+(()=>{
+  const caixa=document.getElementById("midia");
+  document.getElementById("girar").onclick=async()=>{
+    const v=caixa.querySelector("video");
+    try{
+      if(caixa.requestFullscreen)await caixa.requestFullscreen();
+      else if(v?.webkitEnterFullscreen)v.webkitEnterFullscreen();
+      await screen.orientation?.lock?.("landscape");
+    }catch(_){}
+  };
+  document.getElementById("zoomTela").onclick=()=>{
+    caixa.classList.toggle("zoom-fill");
+    document.getElementById("zoomTela").classList.toggle("p",caixa.classList.contains("zoom-fill"));
+  };
+})();
+</script>
+</body>
+</html>
