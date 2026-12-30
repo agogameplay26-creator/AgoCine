@@ -122,7 +122,7 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
   </div>
 
   <section id="aba-dashboard" class="card-box">
-<p class="eyebrow">AGOCINE / ADMINISTRAÇÃO</p><h2 class="dash-title">Visão geral</h2><p class="nota">Resumo dos registros carregados do seu catálogo e das contas.</p>
+<p class="eyebrow">AGOCINE / ADMINISTRAÇÃO</p><h2 class="dash-title">Visão geral</h2><p class="nota">Estatísticas dos registros em acessos (sem a conta administrativa) e do catálogo. Não inclui contas existentes somente no Authentication ou cadastros somente em cadastros_pendentes. Pendentes e bloqueados podem coincidir.</p>
 <div class="dash-grid" id="dashStats"></div><div class="dash-actions"><button type="button" class="sec" data-go="filmes">＋ Gerenciar catálogo</button><button type="button" class="sec" data-go="novo">＋ Liberar acesso</button><button type="button" class="sec" data-go="pendentes">Ver pagamentos pendentes</button></div>
 <p class="nota" id="dashUpdated" role="status"></p><button type="button" class="sec" id="dashRefresh">Atualizar dados</button>
 </section>
@@ -600,9 +600,12 @@ $("#importar").onclick = async () => {
 };
 
 function renderDashboard(){
- const a=cacheAcessos.map(d=>d.data()), f=cacheFilmes.map(d=>d.data()), now=Date.now();
- const valid=a.filter(x=>!x.bloqueado&&!x.pendente&&x.validade?.toMillis?.()>now).length;
- const cards=[["Registros de clientes",a.length],["Acessos com validade futura",valid],["Pendentes",a.filter(x=>x.pendente).length],["Bloqueados",a.filter(x=>x.bloqueado).length],["Filmes",f.filter(x=>x.tipo==="Filmes").length],["Episódios / registros de séries",f.filter(x=>x.tipo==="Séries").length],["Capítulos / registros de novelas",f.filter(x=>x.tipo==="Novelas").length],["Destaques",f.filter(x=>x.destaque).length],["Total no catálogo",f.length]];
+ const a=cacheAcessos.filter(d=>d.id!==ADMIN_UID).map(d=>d.data()), f=cacheFilmes.map(d=>d.data()), now=Date.now();
+ const eligible=a.filter(x=>!x.bloqueado&&!x.pendente);
+ const valid=eligible.filter(x=>x.validade?.toMillis?.()>now).length;
+ const expired=eligible.filter(x=>{const t=x.validade?.toMillis?.();return Number.isFinite(t)&&t>0&&t<=now;}).length;
+ const noVip=eligible.length-valid-expired;
+ const cards=[["Clientes registrados",a.length],["VIP ativos",valid],["VIP vencidos",expired],["Cadastros pendentes (acessos)",a.filter(x=>x.pendente).length],["Clientes bloqueados",a.filter(x=>x.bloqueado).length],["Sem VIP ou validade válida",noVip],["Percentual VIP ativo",a.length?(100*valid/a.length).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"0%"],["Filmes",f.filter(x=>x.tipo==="Filmes").length],["Episódios / registros de séries",f.filter(x=>x.tipo==="Séries").length],["Capítulos / registros de novelas",f.filter(x=>x.tipo==="Novelas").length],["Destaques",f.filter(x=>x.destaque).length],["Total no catálogo",f.length]];
  $("#dashStats").replaceChildren(...cards.map(([label,n])=>{const el=document.createElement("div");el.className="stat";const b=document.createElement("b"), t=document.createElement("small");b.textContent=n;t.textContent=label;el.append(b,t);return el;}));
  $("#dashUpdated").textContent="Atualizado em "+new Date().toLocaleString("pt-BR");
 }
