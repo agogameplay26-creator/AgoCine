@@ -170,15 +170,25 @@ nav button.on{background:rgba(216,184,120,.14);border:1px solid var(--line-gold)
   position:absolute;top:calc(10px + env(safe-area-inset-top));left:14px;
   padding:8px 16px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13.5px;
 }
-#midia{position:relative;aspect-ratio:16/9;width:100%;background:#000;margin-top:58px;overflow:hidden}
+#midia{position:relative;aspect-ratio:16/9;width:100%;background:#000;margin-top:58px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #midia>*{width:100%;height:100%;border:0;background:#000;display:block}
-#midia video{object-fit:contain}
+#midia video{object-fit:contain;touch-action:none}
 #midia.zoom-fill video{object-fit:cover}
-#midia>#dica{
+#midia>#dica,.gesto-hud{
   position:absolute;top:12px;left:50%;transform:translateX(-50%);width:auto;height:auto;
-  background:rgba(8,10,15,.82);border:1px solid var(--line-gold);padding:7px 16px;border-radius:999px;
-  pointer-events:none;font-weight:700;font-size:13px;white-space:nowrap;z-index:5;
+  background:rgba(8,10,15,.86);border:1px solid var(--line-gold);padding:7px 16px;border-radius:999px;
+  pointer-events:none;font-weight:700;font-size:13px;white-space:nowrap;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.55);
 }
+.gesto-hud{top:auto;bottom:14px;color:var(--gold-soft);opacity:0;transition:opacity .18s ease}
+.gesto-hud.on{opacity:1}
+.gesto-tap-zone{
+  position:absolute;top:0;bottom:48px;width:32%;z-index:4;pointer-events:auto;
+  display:flex;align-items:center;justify-content:center;color:var(--gold-soft);
+  font-weight:800;font-size:13px;opacity:0;transition:opacity .18s ease;background:transparent;
+}
+.gesto-tap-zone.left{left:0;border-radius:0 24px 24px 0}
+.gesto-tap-zone.right{right:0;border-radius:24px 0 0 24px}
+.gesto-tap-zone.flash{opacity:1;background:rgba(216,184,120,.14)}
 #info{padding:18px 16px;display:grid;gap:12px;justify-items:start}
 #info h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700}
 #info p{color:var(--muted)}
@@ -357,6 +367,7 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   <div class="bts" style="margin:12px 16px 0;justify-content:flex-start">
     <button id="girar" type="button" class="bt">⤢ Girar / tela cheia</button>
     <button id="zoomTela" type="button" class="bt">⛶ Preencher tela</button>
+    <button id="castTv" type="button" class="bt" hidden>📺 Transmitir na TV</button>
   </div>
   <div id="info"></div>
 </div>
@@ -454,6 +465,7 @@ function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
   if(f.video){
     const bloqueado=!!window.__agocineAdLockActive;
     m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,muted:bloqueado,preload:"metadata"});
+    try{m.setAttribute("x-webkit-airplay","allow");m.disableRemotePlayback=false;}catch(_){}
     if(bloqueado){m.volume=0;m.dataset.prevMuted="0";m.dataset.prevVolume="1"}
     if(tempoSalvo>2){
       const aplicar=()=>{if(m.duration&&tempoSalvo<m.duration-5)m.currentTime=tempoSalvo};
@@ -473,6 +485,7 @@ function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
     }
   }
   $("#tela").hidden=false;
+  window.AgoCineCast?.syncButton?.();
   salvarEstado();
   if(push)history.pushState({player:1},"");
   if(!ignorarAd)window.AgoCineAds?.onAbrirFilme();
@@ -679,6 +692,7 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
       }catch(_){}
     });
     window.carregarBannerDireto?.("slotPublicidade");
+    window.AgoCineCast?.syncButton?.();
     onDone?.();
   };
 }
@@ -971,6 +985,192 @@ document.getElementById("copiarPixGerado").onclick=e=>copiarTxt("pixCopiaCola",e
   document.getElementById("zoomTela").onclick=()=>{
     caixa.classList.toggle("zoom-fill");
     document.getElementById("zoomTela").classList.toggle("p",caixa.classList.contains("zoom-fill"));
+  };
+
+  const castBtn=document.getElementById("castTv");
+  let remoteObj=null;
+  function getVideo(){return caixa.querySelector("video");}
+  async function syncCastButton(){
+    if(!castBtn)return;
+    const v=getVideo();
+    if(!v||window.__agocineAdLockActive){castBtn.hidden=true;return;}
+    try{
+      if(v.remote)remoteObj=v.remote;
+    }catch(_){}
+    castBtn.hidden=false;
+  }
+  if(castBtn){
+    castBtn.onclick=async()=>{
+      const v=getVideo();
+      if(!v)return;
+      try{
+        if(v.remote && typeof v.remote.prompt==="function"){
+          await v.remote.prompt();
+          return;
+        }
+      }catch(_){}
+      try{
+        if(typeof v.webkitShowPlaybackTargetPicker==="function"){
+          v.webkitShowPlaybackTargetPicker();
+          return;
+        }
+      }catch(_){}
+      try{
+        if("PresentationRequest" in window && v.currentSrc){
+          const req=new PresentationRequest([v.currentSrc]);
+          const conn=await req.start();
+          if(conn)return;
+        }
+      }catch(_){}
+      const url=v.currentSrc||v.src||"";
+      if(navigator.clipboard && url){
+        try{await navigator.clipboard.writeText(url);}catch(_){}
+      }
+      alert("Se a TV não apareceu no menu nativo, use o espelhamento de tela (Smart View / Cast / AirPlay). Se quiser abrir em app de TV/DLNA (como VLC/Web Video Caster), o link MP4 foi copiado.");
+    };
+  }
+  window.AgoCineCast={syncButton:syncCastButton};
+
+  // Gestos de dedo no player (<video>) sem quebrar os controles nativos
+  let hudEl=null, hudTimer=null, leftZone=null, rightZone=null;
+  let touchState=null, lastTapTime=0, lastTapSide=null, brightnessLevel=1;
+
+  function ensureGestureUi(){
+    const v=getVideo();
+    if(!v)return;
+    if(!hudEl||hudEl.parentElement!==caixa){
+      hudEl=document.createElement("div");
+      hudEl.className="gesto-hud";
+      caixa.appendChild(hudEl);
+    }
+    if(!leftZone||leftZone.parentElement!==caixa){
+      leftZone=document.createElement("div");
+      leftZone.className="gesto-tap-zone left";
+      leftZone.textContent="⏪ -10s";
+      caixa.appendChild(leftZone);
+    }
+    if(!rightZone||rightZone.parentElement!==caixa){
+      rightZone=document.createElement("div");
+      rightZone.className="gesto-tap-zone right";
+      rightZone.textContent="+10s ⏩";
+      caixa.appendChild(rightZone);
+    }
+  }
+  function showHud(txt,ms=900){
+    ensureGestureUi();
+    if(!hudEl)return;
+    hudEl.textContent=txt;
+    hudEl.classList.add("on");
+    clearTimeout(hudTimer);
+    hudTimer=setTimeout(()=>hudEl?.classList.remove("on"),ms);
+  }
+  function flashZone(elZone,txt){
+    if(!elZone)return;
+    elZone.textContent=txt;
+    elZone.classList.add("flash");
+    setTimeout(()=>elZone.classList.remove("flash"),320);
+  }
+  function fmtTempo(sec){
+    const s=Math.max(0,Math.floor(sec||0));
+    const m=Math.floor(s/60);
+    const r=s%60;
+    return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");
+  }
+
+  caixa.addEventListener("touchstart",e=>{
+    if(window.__agocineAdLockActive)return;
+    const v=getVideo();
+    if(!v||e.touches.length!==1)return;
+    ensureGestureUi();
+    const t=e.touches[0];
+    const rect=caixa.getBoundingClientRect();
+    const relX=(t.clientX-rect.left)/Math.max(1,rect.width);
+    touchState={
+      startX:t.clientX,
+      startY:t.clientY,
+      startTime:Number.isFinite(v.currentTime)?v.currentTime:0,
+      startVol:Number.isFinite(v.volume)?v.volume:1,
+      startBright:brightnessLevel,
+      relX,
+      mode:null,
+      targetTime:null,
+      moved:false
+    };
+  },{passive:true});
+
+  caixa.addEventListener("touchmove",e=>{
+    if(window.__agocineAdLockActive||!touchState||e.touches.length!==1)return;
+    const v=getVideo();
+    if(!v)return;
+    const t=e.touches[0];
+    const dx=t.clientX-touchState.startX;
+    const dy=t.clientY-touchState.startY;
+    if(!touchState.mode){
+      if(Math.abs(dx)<14&&Math.abs(dy)<14)return;
+      touchState.mode=Math.abs(dx)>Math.abs(dy)*1.25?"seek":"vertical";
+      touchState.moved=true;
+    }
+    if(touchState.mode==="seek"){
+      const dur=Number.isFinite(v.duration)&&v.duration>0?v.duration:0;
+      const deltaSec=dx*0.35;
+      const nextTime=dur?Math.max(0,Math.min(dur,touchState.startTime+deltaSec)):Math.max(0,touchState.startTime+deltaSec);
+      touchState.targetTime=nextTime;
+      const sinal=deltaSec>=0?"+":"";
+      showHud(`${sinal}${Math.round(deltaSec)}s  •  ${fmtTempo(nextTime)}`,1200);
+    }else if(touchState.mode==="vertical"){
+      const deltaPct=(-dy)/180;
+      if(touchState.relX>=0.5){
+        const nextVol=Math.max(0,Math.min(1,touchState.startVol+deltaPct));
+        v.muted=nextVol===0;
+        v.volume=nextVol;
+        showHud(`🔊 Volume ${Math.round(nextVol*100)}%`,900);
+      }else{
+        const nextB=Math.max(0.45,Math.min(1.35,touchState.startBright+deltaPct*0.6));
+        brightnessLevel=nextB;
+        v.style.filter=`brightness(${nextB.toFixed(2)})`;
+        showHud(`☀️ Brilho ${Math.round(nextB*100)}%`,900);
+      }
+    }
+  },{passive:true});
+
+  caixa.addEventListener("touchend",e=>{
+    if(window.__agocineAdLockActive||!touchState)return;
+    const v=getVideo();
+    const st=touchState;
+    touchState=null;
+    if(!v)return;
+    if(st.mode==="seek"&&typeof st.targetTime==="number"){
+      try{v.currentTime=st.targetTime;}catch(_){}
+      showHud(`Ir para ${fmtTempo(st.targetTime)}`,850);
+      return;
+    }
+    if(!st.moved){
+      const now=Date.now();
+      const side=st.relX<0.35?"left":(st.relX>0.65?"right":"center");
+      if(side!=="center"&&now-lastTapTime<320&&lastTapSide===side){
+        const dur=Number.isFinite(v.duration)&&v.duration>0?v.duration:Infinity;
+        if(side==="left"){
+          v.currentTime=Math.max(0,(v.currentTime||0)-10);
+          flashZone(leftZone,"⏪ -10s");
+          showHud(`-10s  •  ${fmtTempo(v.currentTime)}`,800);
+        }else{
+          v.currentTime=Math.min(dur,(v.currentTime||0)+10);
+          flashZone(rightZone,"+10s ⏩");
+          showHud(`+10s  •  ${fmtTempo(v.currentTime)}`,800);
+        }
+        lastTapTime=0;
+        lastTapSide=null;
+      }else{
+        lastTapTime=now;
+        lastTapSide=side;
+      }
+    }
+  },{passive:true});
+
+  const origSyncCast=window.AgoCineCast.syncButton;
+  window.AgoCineCast.syncButton=async()=>{
+    await origSyncCast?.();
+    ensureGestureUi();
   };
 })();
 </script>
