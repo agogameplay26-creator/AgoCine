@@ -170,25 +170,18 @@ nav button.on{background:rgba(216,184,120,.14);border:1px solid var(--line-gold)
   position:absolute;top:calc(10px + env(safe-area-inset-top));left:14px;
   padding:8px 16px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13.5px;
 }
-#midia{position:relative;aspect-ratio:16/9;width:100%;background:#000;margin-top:58px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#midia{position:relative;aspect-ratio:16/9;width:100%;background:#000;margin-top:58px;overflow:hidden}
 #midia>*{width:100%;height:100%;border:0;background:#000;display:block}
-#midia video{object-fit:contain;touch-action:none}
+#midia video{object-fit:contain;background:#000}
 #midia.zoom-fill video{object-fit:cover}
-#midia>#dica,.gesto-hud{
+#midia:fullscreen,#midia:-webkit-full-screen{width:100vw!important;height:100dvh!important;margin:0!important;background:#000!important}
+#midia:fullscreen video,#midia:-webkit-full-screen video{width:100%!important;height:100%!important;background:#000!important}
+#adVideoModal,#adVideoModal:fullscreen,#adVideoModal:-webkit-full-screen{background:#000!important}
+#midia>#dica{
   position:absolute;top:12px;left:50%;transform:translateX(-50%);width:auto;height:auto;
-  background:rgba(8,10,15,.86);border:1px solid var(--line-gold);padding:7px 16px;border-radius:999px;
-  pointer-events:none;font-weight:700;font-size:13px;white-space:nowrap;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.55);
+  background:rgba(8,10,15,.82);border:1px solid var(--line-gold);padding:7px 16px;border-radius:999px;
+  pointer-events:none;font-weight:700;font-size:13px;white-space:nowrap;z-index:5;
 }
-.gesto-hud{top:auto;bottom:14px;color:var(--gold-soft);opacity:0;transition:opacity .18s ease}
-.gesto-hud.on{opacity:1}
-.gesto-tap-zone{
-  position:absolute;top:0;bottom:48px;width:32%;z-index:4;pointer-events:auto;
-  display:flex;align-items:center;justify-content:center;color:var(--gold-soft);
-  font-weight:800;font-size:13px;opacity:0;transition:opacity .18s ease;background:transparent;
-}
-.gesto-tap-zone.left{left:0;border-radius:0 24px 24px 0}
-.gesto-tap-zone.right{right:0;border-radius:24px 0 0 24px}
-.gesto-tap-zone.flash{opacity:1;background:rgba(216,184,120,.14)}
 #info{padding:18px 16px;display:grid;gap:12px;justify-items:start}
 #info h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700}
 #info p{color:var(--muted)}
@@ -210,7 +203,7 @@ nav button.on{background:rgba(216,184,120,.14);border:1px solid var(--line-gold)
 #avisoInicial{z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px}
 #caixaAviso{position:relative;width:100%;max-width:440px;background:rgba(16,19,27,.94);border:1px solid var(--line-gold);border-radius:24px;padding:26px 22px;display:grid;gap:14px}
 #fecharAvisoX{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
-#adVideoModal{z-index:40;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;background:#000}
+#adVideoModal{z-index:2147483647;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;background:#000}
 #adVideoBox{width:100vw;height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto 1fr auto;gap:12px}
 #adVideoStage{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;background:#000;display:grid;place-items:center}
 #adVideoPlayer{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000}
@@ -365,6 +358,8 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   <button id="voltar" type="button">‹ Voltar</button>
   <div id="midia"></div>
   <div class="bts" style="margin:12px 16px 0;justify-content:flex-start">
+    <button id="voltar10" type="button" class="bt">⏪ -10s</button>
+    <button id="avancar10" type="button" class="bt">+10s ⏩</button>
     <button id="girar" type="button" class="bt">⤢ Girar / tela cheia</button>
     <button id="zoomTela" type="button" class="bt">⛶ Preencher tela</button>
     <button id="castTv" type="button" class="bt" hidden>📺 Transmitir na TV</button>
@@ -466,7 +461,7 @@ function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
     const bloqueado=!!window.__agocineAdLockActive;
     m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,muted:bloqueado,preload:"metadata"});
     try{m.setAttribute("x-webkit-airplay","allow");m.disableRemotePlayback=false;}catch(_){}
-    if(bloqueado){m.volume=0;m.dataset.prevMuted="0";m.dataset.prevVolume="1"}
+    if(bloqueado){m.volume=0;m.muted=true;m.autoplay=false;m.dataset.prevMuted="0";m.dataset.prevVolume="1";try{m.pause()}catch(_){}}
     if(tempoSalvo>2){
       const aplicar=()=>{if(m.duration&&tempoSalvo<m.duration-5)m.currentTime=tempoSalvo};
       m.readyState>=1?aplicar():m.addEventListener("loadedmetadata",aplicar,{once:true});
@@ -584,6 +579,10 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
   const player=$("#adVideoPlayer"), fallback=$("#adVideoFallback");
   adLockActive=true; window.__agocineAdLockActive=true;
   try{
+    if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}
+    else if(document.webkitFullscreenElement){document.webkitExitFullscreen?.();}
+  }catch(_){}
+  try{
     const cur=JSON.parse(localStorage.getItem(AD_STATE_KEY)||"null")||{};
     if(!cur.pendingUntil||cur.pendingUntil<=Date.now()){
       localStorage.setItem(AD_STATE_KEY,JSON.stringify({pendingUntil:Date.now()+segundos*1000,lastCompletedAt:cur.lastCompletedAt||0}));
@@ -620,11 +619,14 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
     pausarMidiaFilme();
     if(!window.__agocineAdPlayGuard){
       window.__agocineAdPlayGuard=true;
-      document.addEventListener("play",ev=>{
-        if(window.__agocineAdLockActive&&ev.target&&ev.target.id!=="adVideoPlayer"){
-          try{ev.target.muted=true;ev.target.volume=0;ev.target.pause()}catch(_){}
+      const forcarPausaFilme=ev=>{
+        const t=ev?.target;
+        if(window.__agocineAdLockActive&&t&&t.tagName==="VIDEO"&&t.id!=="adVideoPlayer"){
+          try{t.muted=true;t.volume=0;t.pause()}catch(_){}
         }
-      },true);
+      };
+      document.addEventListener("play",forcarPausaFilme,true);
+      document.addEventListener("playing",forcarPausaFilme,true);
       document.addEventListener("volumechange",ev=>{
         if(window.__agocineAdLockActive&&ev.target&&ev.target.id!=="adVideoPlayer"){
           try{if(!ev.target.muted){ev.target.muted=true;ev.target.volume=0}}catch(_){}
@@ -771,7 +773,7 @@ async function carregar(u,vez=1){
       salvarEstado({avisoVisto:true});
       if(restauracaoPendente)window.restaurarEstadoAgoCine?.();
       if(window.__agocineAdLockActive){
-        document.querySelectorAll("#midia video").forEach(v=>{try{v.pause()}catch(_){}});
+        document.querySelectorAll("#midia video").forEach(v=>{try{v.muted=true;v.volume=0;v.pause()}catch(_){}});
       }
       if(!perfil.nome)abrirPerfil();
     };
@@ -977,10 +979,28 @@ document.getElementById("copiarPixGerado").onclick=e=>copiarTxt("pixCopiaCola",e
   document.getElementById("girar").onclick=async()=>{
     const v=caixa.querySelector("video");
     try{
-      if(caixa.requestFullscreen)await caixa.requestFullscreen();
-      else if(v?.webkitEnterFullscreen)v.webkitEnterFullscreen();
-      await screen.orientation?.lock?.("landscape");
-    }catch(_){}
+      if(document.fullscreenElement){
+        await document.exitFullscreen?.();
+        return;
+      }
+      if(caixa.requestFullscreen){
+        await caixa.requestFullscreen();
+      }else if(caixa.webkitRequestFullscreen){
+        caixa.webkitRequestFullscreen();
+      }else if(v?.webkitEnterFullscreen){
+        v.webkitEnterFullscreen();
+      }
+    }catch(_){
+      try{v?.webkitEnterFullscreen?.();}catch(__){}
+    }
+  };
+  document.getElementById("voltar10").onclick=()=>{
+    const v=caixa.querySelector("video");
+    if(v)try{v.currentTime=Math.max(0,(v.currentTime||0)-10)}catch(_){}
+  };
+  document.getElementById("avancar10").onclick=()=>{
+    const v=caixa.querySelector("video");
+    if(v){const d=Number.isFinite(v.duration)&&v.duration>0?v.duration:Infinity;try{v.currentTime=Math.min(d,(v.currentTime||0)+10)}catch(_){}}
   };
   document.getElementById("zoomTela").onclick=()=>{
     caixa.classList.toggle("zoom-fill");
@@ -1030,148 +1050,6 @@ document.getElementById("copiarPixGerado").onclick=e=>copiarTxt("pixCopiaCola",e
     };
   }
   window.AgoCineCast={syncButton:syncCastButton};
-
-  // Gestos de dedo no player (<video>) sem quebrar os controles nativos
-  let hudEl=null, hudTimer=null, leftZone=null, rightZone=null;
-  let touchState=null, lastTapTime=0, lastTapSide=null, brightnessLevel=1;
-
-  function ensureGestureUi(){
-    const v=getVideo();
-    if(!v)return;
-    if(!hudEl||hudEl.parentElement!==caixa){
-      hudEl=document.createElement("div");
-      hudEl.className="gesto-hud";
-      caixa.appendChild(hudEl);
-    }
-    if(!leftZone||leftZone.parentElement!==caixa){
-      leftZone=document.createElement("div");
-      leftZone.className="gesto-tap-zone left";
-      leftZone.textContent="⏪ -10s";
-      caixa.appendChild(leftZone);
-    }
-    if(!rightZone||rightZone.parentElement!==caixa){
-      rightZone=document.createElement("div");
-      rightZone.className="gesto-tap-zone right";
-      rightZone.textContent="+10s ⏩";
-      caixa.appendChild(rightZone);
-    }
-  }
-  function showHud(txt,ms=900){
-    ensureGestureUi();
-    if(!hudEl)return;
-    hudEl.textContent=txt;
-    hudEl.classList.add("on");
-    clearTimeout(hudTimer);
-    hudTimer=setTimeout(()=>hudEl?.classList.remove("on"),ms);
-  }
-  function flashZone(elZone,txt){
-    if(!elZone)return;
-    elZone.textContent=txt;
-    elZone.classList.add("flash");
-    setTimeout(()=>elZone.classList.remove("flash"),320);
-  }
-  function fmtTempo(sec){
-    const s=Math.max(0,Math.floor(sec||0));
-    const m=Math.floor(s/60);
-    const r=s%60;
-    return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");
-  }
-
-  caixa.addEventListener("touchstart",e=>{
-    if(window.__agocineAdLockActive)return;
-    const v=getVideo();
-    if(!v||e.touches.length!==1)return;
-    ensureGestureUi();
-    const t=e.touches[0];
-    const rect=caixa.getBoundingClientRect();
-    const relX=(t.clientX-rect.left)/Math.max(1,rect.width);
-    touchState={
-      startX:t.clientX,
-      startY:t.clientY,
-      startTime:Number.isFinite(v.currentTime)?v.currentTime:0,
-      startVol:Number.isFinite(v.volume)?v.volume:1,
-      startBright:brightnessLevel,
-      relX,
-      mode:null,
-      targetTime:null,
-      moved:false
-    };
-  },{passive:true});
-
-  caixa.addEventListener("touchmove",e=>{
-    if(window.__agocineAdLockActive||!touchState||e.touches.length!==1)return;
-    const v=getVideo();
-    if(!v)return;
-    const t=e.touches[0];
-    const dx=t.clientX-touchState.startX;
-    const dy=t.clientY-touchState.startY;
-    if(!touchState.mode){
-      if(Math.abs(dx)<14&&Math.abs(dy)<14)return;
-      touchState.mode=Math.abs(dx)>Math.abs(dy)*1.25?"seek":"vertical";
-      touchState.moved=true;
-    }
-    if(touchState.mode==="seek"){
-      const dur=Number.isFinite(v.duration)&&v.duration>0?v.duration:0;
-      const deltaSec=dx*0.35;
-      const nextTime=dur?Math.max(0,Math.min(dur,touchState.startTime+deltaSec)):Math.max(0,touchState.startTime+deltaSec);
-      touchState.targetTime=nextTime;
-      const sinal=deltaSec>=0?"+":"";
-      showHud(`${sinal}${Math.round(deltaSec)}s  •  ${fmtTempo(nextTime)}`,1200);
-    }else if(touchState.mode==="vertical"){
-      const deltaPct=(-dy)/180;
-      if(touchState.relX>=0.5){
-        const nextVol=Math.max(0,Math.min(1,touchState.startVol+deltaPct));
-        v.muted=nextVol===0;
-        v.volume=nextVol;
-        showHud(`🔊 Volume ${Math.round(nextVol*100)}%`,900);
-      }else{
-        const nextB=Math.max(0.45,Math.min(1.35,touchState.startBright+deltaPct*0.6));
-        brightnessLevel=nextB;
-        v.style.filter=`brightness(${nextB.toFixed(2)})`;
-        showHud(`☀️ Brilho ${Math.round(nextB*100)}%`,900);
-      }
-    }
-  },{passive:true});
-
-  caixa.addEventListener("touchend",e=>{
-    if(window.__agocineAdLockActive||!touchState)return;
-    const v=getVideo();
-    const st=touchState;
-    touchState=null;
-    if(!v)return;
-    if(st.mode==="seek"&&typeof st.targetTime==="number"){
-      try{v.currentTime=st.targetTime;}catch(_){}
-      showHud(`Ir para ${fmtTempo(st.targetTime)}`,850);
-      return;
-    }
-    if(!st.moved){
-      const now=Date.now();
-      const side=st.relX<0.35?"left":(st.relX>0.65?"right":"center");
-      if(side!=="center"&&now-lastTapTime<320&&lastTapSide===side){
-        const dur=Number.isFinite(v.duration)&&v.duration>0?v.duration:Infinity;
-        if(side==="left"){
-          v.currentTime=Math.max(0,(v.currentTime||0)-10);
-          flashZone(leftZone,"⏪ -10s");
-          showHud(`-10s  •  ${fmtTempo(v.currentTime)}`,800);
-        }else{
-          v.currentTime=Math.min(dur,(v.currentTime||0)+10);
-          flashZone(rightZone,"+10s ⏩");
-          showHud(`+10s  •  ${fmtTempo(v.currentTime)}`,800);
-        }
-        lastTapTime=0;
-        lastTapSide=null;
-      }else{
-        lastTapTime=now;
-        lastTapSide=side;
-      }
-    }
-  },{passive:true});
-
-  const origSyncCast=window.AgoCineCast.syncButton;
-  window.AgoCineCast.syncButton=async()=>{
-    await origSyncCast?.();
-    ensureGestureUi();
-  };
 })();
 </script>
 </body>
