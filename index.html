@@ -276,7 +276,17 @@ nav button.on i{filter:brightness(1.4)}
 #midia>.ag-ui[hidden]{display:none!important}.ag-ui button,.ag-ui input{pointer-events:auto}.ag-ui button{background:#0009;color:white;border:1px solid #ffffff40;border-radius:20px;padding:6px 10px;font:600 13px system-ui;min-height:32px}.ag-row{display:flex;align-items:center;gap:8px;justify-content:space-between}.ag-center{justify-content:center}.ag-ui input{flex:1;min-width:0;accent-color:#fff}.ag-time{font:11px system-ui;color:white}.ag-ui .ag-play{font-size:22px;min-width:44px}.ag-feedback{position:absolute!important;inset:0!important;margin:auto;width:max-content!important;height:max-content!important;padding:9px 15px;border-radius:12px;background:#000b!important;color:white;pointer-events:none;z-index:3;font:600 15px system-ui}.ag-feedback[hidden]{display:none!important}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
-<style>#login,#cadastro{overflow-y:auto;justify-content:safe center;background:radial-gradient(ellipse at top,#192d50,#080f1e 65%)}#caixa,#caixaCadastro{background:#111c30;border:1px solid #34435c;box-shadow:0 18px 60px #0006;max-width:420px}#entrar,#cadastrar{background:#2563eb;color:white;border-radius:12px}.authGoogle{background:#fff;color:#182234;border-radius:12px;padding:13px;font-weight:800}.authSep{text-align:center;color:#aab8ce;font-size:13px}#caixa input,#caixaCadastro input{font-size:16px}#login button:disabled,#cadastro button:disabled{opacity:.5}</style><style>.rated-poster{position:relative;display:block}.rated-poster .age-rating{position:absolute;bottom:5px;left:5px}.age-rating{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 4px;border:1px solid #fff;border-radius:4px;color:white;font-weight:800;font-size:14px}.rating-details{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}#midia{position:relative}.rating-notice{position:absolute;top:10px;left:10px;right:10px;z-index:5;display:flex;align-items:center;gap:8px;background:#000c;color:white;padding:10px;border-radius:6px;pointer-events:none;font-size:13px}.rating-notice[hidden]{display:none!important}</style></head>
+<style>#login,#cadastro{overflow-y:auto;justify-content:safe center;background:radial-gradient(ellipse at top,#192d50,#080f1e 65%)}#caixa,#caixaCadastro{background:#111c30;border:1px solid #34435c;box-shadow:0 18px 60px #0006;max-width:420px}#entrar,#cadastrar{background:#2563eb;color:white;border-radius:12px}.authGoogle{background:#fff;color:#182234;border-radius:12px;padding:13px;font-weight:800}.authSep{text-align:center;color:#aab8ce;font-size:13px}#caixa input,#caixaCadastro input{font-size:16px}#login button:disabled,#cadastro button:disabled{opacity:.5}</style><style>.rated-poster{position:relative;display:block}.rated-poster .age-rating{position:absolute;bottom:5px;left:5px}.age-rating{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 4px;border:1px solid #fff;border-radius:4px;color:white;font-weight:800;font-size:14px}.rating-details{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}#midia{position:relative}.rating-notice{position:absolute;top:10px;left:10px;right:10px;z-index:5;display:flex;align-items:center;gap:8px;background:#000c;color:white;padding:10px;border-radius:6px;pointer-events:none;font-size:13px}.rating-notice[hidden]{display:none!important}</style><style id="agocine-blue-gold-nav">
+nav { background:#101e2e; border-top:1px solid #35475b; gap:4px; padding:7px 10px calc(7px + env(safe-area-inset-bottom)); }
+nav button, nav button.on { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:58px; padding:5px 3px 10px; border:0; border-radius:9px; background:transparent; box-shadow:none; font-size:11px; line-height:1.2; font-weight:600; color:#94a3b8; transition:color .18s, background .18s; }
+nav button i, nav button.on i { display:flex; align-items:center; justify-content:center; margin:0; filter:none; }
+nav button i svg { width:24px; height:24px; display:block; }
+nav button.on { color:#e9c77c; }
+nav button.on::after { content:""; position:absolute; bottom:3px; left:50%; transform:translateX(-50%); width:25px; height:3px; border-radius:3px; background:#e9c77c; }
+nav button:focus-visible { outline:2px solid #e9c77c; outline-offset:-2px; }
+@media(prefers-reduced-motion:reduce){nav button{transition:none}}
+</style>
+</head>
 <body>
 
 <div id="avisoInicial" class="modal" hidden>
@@ -426,9 +436,9 @@ Novos títulos adicionados com frequência para maratonar à vontade.
 </section>
 
 <nav>
-  <button class="on" data-a="inicio" type="button"><i>🏠</i>Início</button>
-  <button data-a="lista" type="button"><i>🔖</i>Minha lista</button>
-  <button data-a="mural" type="button"><i>💬</i>Mural</button>
+  <button class="on" data-a="inicio" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></i>Início</button>
+  <button data-a="lista" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></i>Minha lista</button>
+  <button data-a="mural" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a8.5 8.5 0 1 1 16.1-4z"/></svg></i>Mural</button>
 </nav>
 
 <div id="tela" hidden>
