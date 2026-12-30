@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AgoCine Admin</title>
+<title>AgoCine Admin Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -88,11 +88,13 @@ li{
 body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{background:#0c1826;border-radius:12px;padding:18px 20px}h1{font-size:23px;letter-spacing:-.7px}.badge{background:#1c3554;border-color:#34547b;color:#b9d6ff}.card-box{border-radius:16px;padding:24px;box-shadow:0 8px 30px #0002}h2{font-size:20px}button{border-radius:9px;min-height:42px}button.sm{min-height:36px}input,select,textarea{border-radius:9px;min-height:44px}input:focus,select:focus,textarea:focus{border-color:#83b4ff;outline:2px solid #83b4ff33}button:focus-visible{outline:2px solid #a8ceff;outline-offset:2px}.abas{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.abas button{border-radius:9px;padding:12px 6px}.abas button.on{background:#2563eb;color:white}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{padding:18px;background:#142438}.stat b{font-size:28px}.stat small{font-size:12px}.meta{flex:1 1 220px}.acoes{gap:7px}.acoes button{border-radius:8px}li{padding:15px;background:#142235}.dash-title{font-size:28px;margin:0 0 5px;letter-spacing:-.7px}.eyebrow{font-size:11px;letter-spacing:2px;color:#8dbbff;font-weight:800;margin:0 0 10px}.dash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.dash-grid .stat b{color:#fff}.dash-grid .stat small{display:block}.dash-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dash-actions button{text-align:left;padding:14px}.poster-mini{width:54px;height:78px;object-fit:cover;border-radius:7px;background:#24364b;flex:none}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar>*{flex:1 1 140px}.empty{color:var(--muted);padding:20px;text-align:center;display:block}.field-label{display:block;font-size:12px;color:var(--muted);margin-top:10px}.catalog-count{color:var(--muted);font-size:12px}#login{margin:9vh auto;max-width:440px}#login h2{font-size:24px}#aviso:not(:empty){padding:8px 12px;background:#1b3048;border-radius:8px}#aviso{color:#c5dcff} .stat:nth-child(2) b{color:#65d6a2}.stat:nth-child(3) b{color:#f8c66a}
 @media(max-width:700px){body{padding:10px 12px 36px}.topbar{padding:12px;position:static}.card-box{padding:15px}.abas{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}.abas button{flex:0 0 auto;padding:10px 14px}.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px}.dash-actions{grid-template-columns:1fr}.acoes{width:100%}.acoes button{flex:1 1 auto}.dash-title{font-size:24px}.meta{flex-basis:180px}h1{font-size:20px}}
 </style>
-</head>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel-2:#172338;--line:#29384f;--gold:#a5b4fc;--red:#635bdf}body{max-width:1440px}.topbar{border:0;background:#111a2b;border-bottom:2px solid #7770ed}.card-box{box-shadow:none}.abas button.on{background:#635bdf}.dash-grid .stat{border-top:3px solid #7770ed;background:linear-gradient(135deg,#1d2942,#141e30)}.dash-grid .stat b{font-size:34px}.dash-grid .stat small{font-size:13px}.acoes button.warn{color:#fcd68b}.acoes button:disabled{opacity:.45;cursor:wait}#aviso:not(:empty){position:fixed;bottom:12px;left:12px;right:12px;z-index:100;background:#243454;border:1px solid #6575a2;box-shadow:0 8px 24px #0008;max-height:25vh;overflow:auto}.tag-status{font-size:12px}.dash-title{font-size:32px}.meta small{word-break:break-word} @media(min-width:900px){#painel{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}#painel>.card-box:first-child{position:sticky;top:95px}.abas{display:flex;flex-direction:column}.abas button{text-align:left;padding:13px}.card-box{margin-top:0}.dash-grid{grid-template-columns:repeat(3,minmax(0,1fr))}} @media(max-width:700px){.abas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.abas button{white-space:normal}.dash-grid .stat b{font-size:27px}.dash-title{font-size:26px}body{padding-bottom:100px}}
+</style></head>
 <body>
 
 <header class="topbar">
-  <h1>AgoCine Admin <span class="badge">v16</span></h1>
+  <h1>AgoCine Admin Pro <span class="badge">v18</span></h1>
   <p id="aviso" role="status"></p>
 </header>
 
@@ -150,8 +152,8 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
       <div class="stat"><b id="stBloq">0</b><small>Bloqueados</small></div>
       <div class="stat"><b id="stBug">0</b><small>Com falha / sem e-mail</small></div>
     </div>
-    <input id="filtroClientes" type="search" placeholder="Buscar cliente por e-mail ou ID do documento…">
-    <p id="total" class="nota"></p>
+    <select id="filtroVip"><option value="">Todos os clientes não bloqueados</option><option value="vip">VIP ativo</option><option value="free">Gratuito / vencido</option><option value="admin">Conta administrativa</option></select><input id="filtroClientes" type="search" placeholder="Buscar cliente por e-mail ou ID do documento…">
+    <button id="adminFree" class="warn" type="button">Remover VIP da minha conta administrativa</button><p class="nota">Não remove sua autorização de administrador.</p><p id="total" class="nota"></p>
     <ul id="amigos"></ul>
   </section>
 
@@ -239,7 +241,7 @@ document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>abrirAba(b.data
 async function renovar(ref,email,fim,n){
   const d=somar(fim>new Date()?fim:new Date(),n);
   await setDoc(ref,{
-    email:email||ADMIN_EMAIL,
+    ...(email?{email}:{}),
     validade:Timestamp.fromDate(d),
     vipAte:Timestamp.fromDate(d),
     expiraEm:Timestamp.fromDate(d),
@@ -252,15 +254,12 @@ async function renovar(ref,email,fim,n){
 }
 
 async function tirarVip(docSnap){
-  if (isAdminDoc(docSnap)) {
-    return aviso("Bloqueado: não é permitido remover VIP da conta principal do administrador.");
-  }
+  if (!confirm("Remover VIP de "+(docSnap.data().email||docSnap.id)+"? A conta e a permissão administrativa serão preservadas.")) return;
   const x = docSnap.data() || {};
   const ontem = new Date();
   ontem.setDate(ontem.getDate()-1);
   ontem.setHours(23,59,59,0);
   await setDoc(docSnap.ref,{
-    email:x.email||"",
     ativo:false,
     pendente:false,
     validade:Timestamp.fromMillis(0),
@@ -274,7 +273,7 @@ async function tirarVip(docSnap){
 function isAdminDoc(docSnap){
   const x = docSnap.data() || {};
   const email = (x.email || "").toLowerCase();
-  return docSnap.id === ADMIN_UID || email === ADMIN_EMAIL;
+  return docSnap.id === ADMIN_UID;
 }
 
 async function excluirCliente(docSnap){
@@ -317,7 +316,7 @@ function linha(titulo, sub, status, botoes){
     b.type = "button";
     b.className = "sm " + (cls || "sec");
     b.textContent = t;
-    b.onclick = () => fn().catch(falha);
+    b.onclick = async () => { const buttons=[...acoes.querySelectorAll("button")]; buttons.forEach(v=>v.disabled=true); try{await fn()}catch(e){falha(e)}finally{buttons.forEach(v=>v.disabled=false)} };
     acoes.append(b);
   }
   li.append(meta, acoes);
@@ -327,6 +326,7 @@ function linha(titulo, sub, status, botoes){
 let cacheAcessos = [];
 let cacheFilmes = [];
 
+function vipFim(x){const dates=[x.validade,x.vipAte,x.ativo!==false?x.expiraEm:null].map(v=>{try{const d=v?.toDate?v.toDate():v?new Date(v):null;return d&&!isNaN(d.getTime())?d:null}catch{return null}}).filter(Boolean);return dates.sort((a,b)=>b-a)[0]||null;}
 function renderAcessos(){
   const q = ($("#filtroClientes").value || "").trim().toLowerCase();
   const docs = cacheAcessos;
@@ -337,8 +337,8 @@ function renderAcessos(){
   const bugados = docs.filter(d=>{
     if (isAdminDoc(d)) return false;
     const x = d.data() || {};
-    const fim = x.validade?.toDate ? x.validade.toDate() : null;
-    return !x.email || (!x.pendente && !x.bloqueado && (!fim || Number.isNaN(fim.getTime()) || fim.getTime() === 0));
+    const fim = vipFim(x);
+    return !x.email;
   });
 
   $("#stAtivos").textContent = ativos.length;
@@ -347,6 +347,7 @@ function renderAcessos(){
   $("#stBug").textContent = bugados.length;
 
   const filtrados = ativos.filter(d=>{
+    const mode=$("#filtroVip").value, vip=vipFim(d.data())>new Date(); if(mode==="vip"&&!vip||mode==="free"&&vip||mode==="admin"&&!isAdminDoc(d))return false;
     if (!q) return true;
     const email = (d.data().email || "").toLowerCase();
     return email.includes(q) || d.id.toLowerCase().includes(q);
@@ -370,7 +371,7 @@ function renderAcessos(){
     const x = d.data() || {};
     const btns = [
       ["Desbloquear",async()=>{
-        await setDoc(d.ref,{email:x.email,validade:x.antes||x.validade});
+        await setDoc(d.ref,{bloqueado:false,validade:x.antes||Timestamp.fromMillis(0),vipAte:x.antes||Timestamp.fromMillis(0),expiraEm:x.antes||Timestamp.fromMillis(0),ativo:!!(x.antes?.toMillis?.()>Date.now())},{merge:true});
         await listar();abrirAba("clientes");
         aviso((x.email||d.id)+" desbloqueado.");
       }]
@@ -382,14 +383,10 @@ function renderAcessos(){
   $("#amigos").replaceChildren(...filtrados.map(d=>{
     const x = d.data() || {};
     const adminDoc = isAdminDoc(d);
-    const fim = x.validade?.toDate ? x.validade.toDate() : null;
+    const fim = vipFim(x);
     const valido = fim && !Number.isNaN(fim.getTime()) && fim.getTime() > 0;
     const vencido = valido && fim < new Date();
-    const status = adminDoc
-      ? {cls:"ok",text:"Conta Admin"}
-      : (!x.email || !valido)
-        ? {cls:"bad",text:"Registro bugado"}
-        : vencido ? {cls:"warn",text:"Vencido"} : {cls:"ok",text:"Ativo"};
+    const status = {cls:valido&&!vencido?"ok":"warn",text:(adminDoc?"Admin · ":"")+(valido&&!vencido?"VIP ativo":"Gratuito / vencido")};
 
     const btns = [
       ["+30 dias",()=>renovar(d.ref,x.email,valido?fim:new Date(),30)],
@@ -397,19 +394,19 @@ function renderAcessos(){
       ["Usar nova data",async()=>{
         const v=validade();
         if(!v)return aviso("Escolha a data em Vale até (aba Novo).");
-        await setDoc(d.ref,{email:x.email||ADMIN_EMAIL,validade:v});
+        await setDoc(d.ref,{validade:v,vipAte:v,expiraEm:v,ativo:v.toMillis()>Date.now(),pendente:false},{merge:true});
         await listar();
         const dataEscolhida=v.toDate();
         aviso((x.email||d.id)+" atualizado para "+dataEscolhida.toLocaleDateString("pt-BR")+(dataEscolhida<new Date()?" (vencido).":"."));
       }]
     ];
-    if (!adminDoc) {
-      btns.push(["Tirar VIP",()=>tirarVip(d),"warn"]);
+    {
+      btns.push(["Remover VIP",()=>tirarVip(d),"warn"]);
       btns.push(["Vencer agora (teste)",async()=>{
         const ontem=new Date();
         ontem.setDate(ontem.getDate()-1);
         ontem.setHours(23,59,59,0);
-        await setDoc(d.ref,{email:x.email||ADMIN_EMAIL,ativo:false,validade:Timestamp.fromDate(ontem),vipAte:Timestamp.fromDate(ontem),expiraEm:Timestamp.fromDate(ontem)},{merge:true});
+        await setDoc(d.ref,{ativo:false,validade:Timestamp.fromDate(ontem),vipAte:Timestamp.fromDate(ontem),expiraEm:Timestamp.fromDate(ontem)},{merge:true});
         await listar();
         aviso((x.email||d.id)+" definido como vencido ("+ontem.toLocaleDateString("pt-BR")+") para teste.");
       },"warn"]);
@@ -417,7 +414,7 @@ function renderAcessos(){
     if (!adminDoc) {
       btns.push(["Bloquear",async()=>{
         if(!confirm("Bloquear "+(x.email||d.id)+"?"))return;
-        await setDoc(d.ref,{email:x.email,bloqueado:true,antes:x.validade,validade:Timestamp.fromMillis(0)});
+        await setDoc(d.ref,{bloqueado:true,antes:Timestamp.fromDate(fim||new Date(0)),validade:Timestamp.fromMillis(0),vipAte:Timestamp.fromMillis(0),expiraEm:Timestamp.fromMillis(0),ativo:false},{merge:true});
         await listar();aviso((x.email||d.id)+" bloqueado.");
       }]);
       btns.push(["Excluir",()=>excluirCliente(d),"danger"]);
@@ -491,6 +488,8 @@ async function listar(){
 }
 
 $("#filtroClientes").oninput = renderAcessos;
+$("#filtroVip").onchange = renderAcessos;
+$("#adminFree").onclick=async()=>{if(auth.currentUser?.uid!==ADMIN_UID||!confirm("Remover somente o VIP da sua conta administrativa?"))return;const b=$("#adminFree");b.disabled=true;try{const zero=Timestamp.fromMillis(0);await setDoc(doc(db,"acessos",ADMIN_UID),{email:auth.currentUser.email,validade:zero,vipAte:zero,expiraEm:zero,ativo:false,pendente:false},{merge:true});await listar();aviso("VIP da conta administrativa removido. Reabra o aplicativo principal.")}catch(e){falha(e)}finally{b.disabled=false}};
 $("#filtroFilmes").oninput = renderFilmes;
 $("#atualizarLista").onclick = () => listar().then(()=>aviso("Lista atualizada.")).catch(falha);
 
@@ -503,6 +502,7 @@ $("#sair").onclick = () => signOut(auth).then(()=>location.reload());
 onAuthStateChanged(auth, async u => {
   if(!u) return;
   const isAdmin = u.uid === ADMIN_UID;
+  if(!isAdmin){await signOut(auth);return aviso("Conta sem autorização administrativa.");}
   $("#quem").textContent = "Conectado: " + u.email + (isAdmin ? " (ADMIN OK)" : " (UID: " + u.uid + ")");
   try{
     await listar();
@@ -527,7 +527,7 @@ $("#criar").onclick = async () => {
       if(e.code!=="auth/email-already-in-use") throw e;
       c = await signInWithEmailAndPassword(segundo,email,senha);
     }
-    await setDoc(doc(db,"acessos",c.user.uid),{email,validade:v});
+    await setDoc(doc(db,"acessos",c.user.uid),{email,validade:v,vipAte:v,expiraEm:v,ativo:v.toMillis()>Date.now(),pendente:false,bloqueado:false},{merge:true});
     await signOut(segundo);
     await listar();
     aviso("Acesso liberado para "+email+".");
@@ -602,8 +602,8 @@ $("#importar").onclick = async () => {
 function renderDashboard(){
  const a=cacheAcessos.filter(d=>d.id!==ADMIN_UID).map(d=>d.data()), f=cacheFilmes.map(d=>d.data()), now=Date.now();
  const eligible=a.filter(x=>!x.bloqueado&&!x.pendente);
- const valid=eligible.filter(x=>x.validade?.toMillis?.()>now).length;
- const expired=eligible.filter(x=>{const t=x.validade?.toMillis?.();return Number.isFinite(t)&&t>0&&t<=now;}).length;
+ const valid=eligible.filter(x=>vipFim(x)?.getTime()>now).length;
+ const expired=eligible.filter(x=>{const t=vipFim(x)?.getTime();return Number.isFinite(t)&&t>0&&t<=now;}).length;
  const noVip=eligible.length-valid-expired;
  const cards=[["Clientes registrados",a.length],["VIP ativos",valid],["VIP vencidos",expired],["Cadastros pendentes (acessos)",a.filter(x=>x.pendente).length],["Clientes bloqueados",a.filter(x=>x.bloqueado).length],["Sem VIP ou validade válida",noVip],["Percentual VIP ativo",a.length?(100*valid/a.length).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"0%"],["Filmes",f.filter(x=>x.tipo==="Filmes").length],["Episódios / registros de séries",f.filter(x=>x.tipo==="Séries").length],["Capítulos / registros de novelas",f.filter(x=>x.tipo==="Novelas").length],["Destaques",f.filter(x=>x.destaque).length],["Total no catálogo",f.length]];
  $("#dashStats").replaceChildren(...cards.map(([label,n])=>{const el=document.createElement("div");el.className="stat";const b=document.createElement("b"), t=document.createElement("small");b.textContent=n;t.textContent=label;el.append(b,t);return el;}));
