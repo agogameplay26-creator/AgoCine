@@ -712,7 +712,7 @@ async function carregar(u,vez=1){
   try{
     const acRef=doc(db,"acessos",u.uid);
     const ac=await getDoc(acRef);
-    if(!ac.exists())await setDoc(acRef,{email:u.email,validade:Timestamp.fromMillis(0),pendente:true},{merge:true});
+    if(!ac.exists())await setDoc(acRef,{email:u.email,validade:Timestamp.fromMillis(0),ativo:false,pendente:false,bloqueado:false},{merge:true});
     const dados=(await getDoc(acRef)).data()||{};
     const vip=calcularVip(dados);
     window.AgoCineAds?.setVip(vip.ativo);
@@ -878,10 +878,17 @@ $("#cadastrar").onclick=async()=>{
   if(!contato.includes("@")||senha.length<6)return $("#msgCad").textContent="Use um e-mail válido e senha com 6+ caracteres.";
   try{
     const cred=await createUserWithEmailAndPassword(auth,contato,senha);
-    await setDoc(doc(db,"acessos",cred.user.uid),{email:cred.user.email,validade:Timestamp.fromMillis(0),pendente:true},{merge:true});
+    await setDoc(doc(db,"acessos",cred.user.uid),{
+      email:cred.user.email,
+      validade:Timestamp.fromMillis(0),
+      ativo:false,
+      pendente:false,
+      bloqueado:false
+    },{merge:true});
     try{await sendEmailVerification(cred.user)}catch(_){}
-    await signOut(auth);
-    $("#msgCad").textContent="Conta criada! Confirme no e-mail e faça login.";
+    $("#msgCad").textContent="Conta criada! Entrando no AgoCine…";
+    $("#cadastro").hidden=true;
+    await carregar(cred.user);
   }catch(e){$("#msgCad").textContent=e.message}
 };
 
