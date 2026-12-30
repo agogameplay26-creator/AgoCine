@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080a0f">
+<meta name="theme-color" content="#131521">
 <meta name="monetag" content="e6bc9a755232bed2b6168ea628fde92d">
 <meta name="7dd4986d2e9b1624b3ae7a99543af31b89dde72f" content="7dd4986d2e9b1624b3ae7a99543af31b89dde72f" />
 <title>AgoCine</title>
@@ -302,6 +302,124 @@ header{background:#091625!important;border-bottom:1px solid #d9bd8120}header h1{
 #info{margin:0 auto;max-width:850px;padding:24px 20px!important;background:linear-gradient(180deg,#15263b,#081422);border-radius:0 0 22px 22px}#info h2{font-size:clamp(25px,6vw,36px)!important;color:#f5f7fb}#info p{line-height:1.65;color:#bfcbd9}#info .bt{border-radius:12px!important;margin:5px 4px 5px 0}#tela{background:#081422!important}
 @media(min-width:700px){.slide{height:480px!important}.grade{gap:24px 18px!important}}
 </style>
+<style id="agocine-cinema-refresh">
+/* AgoCine Cinema — original dark cinema design, separate from the source reference. */
+:root{--gold:#ff765b;--gold-soft:#ffbaa9;--gold-ink:#15141c;--bg:#131521;--surface:#202332;--surface-2:#2b2e40;--line:#ffffff16;--line-gold:#ff765b55;--text:#f6f5f8;--muted:#a9acbd;--danger:#ff9387;--accent:#ff765b}
+html{background:#131521}
+body{background:linear-gradient(160deg,#101119 0,#131521 45%,#171a29 100%);font-family:'Manrope',system-ui,sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom));min-height:100dvh;overflow-x:hidden}
+body:has(#detalhes:not([hidden])),body:has(#tela:not([hidden])){overflow:hidden}
+header{display:grid!important;grid-template-columns:1fr 44px 44px!important;align-items:center;gap:10px!important;background:#101119ed!important;border-bottom:1px solid #ffffff0e!important;backdrop-filter:blur(18px);padding:calc(12px + env(safe-area-inset-top)) 18px 12px!important;z-index:3}
+header h1.ago-brand{grid-row:1!important;grid-column:1!important;display:flex;align-items:center;gap:0;letter-spacing:-.065em;font-family:system-ui,sans-serif;font-size:30px!important;font-weight:850;color:#fff!important;white-space:nowrap}
+.ago-brand>span:last-child{color:var(--accent)}
+.ago-mark{position:relative;width:28px;height:28px;display:inline-block;margin-right:8px;border:2px solid var(--accent);border-radius:9px;transform:rotate(-8deg)}
+.ago-mark::after{content:"";position:absolute;left:9px;top:6px;border-left:10px solid var(--accent);border-top:6px solid transparent;border-bottom:6px solid transparent}
+#abrirBusca{grid-row:1;grid-column:2;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#ffffff08}
+.search-icon{width:17px;height:17px;border:2px solid currentColor;display:block;border-radius:100%;position:relative;margin-right:4px;margin-bottom:4px}
+.search-icon:after{content:"";position:absolute;width:9px;height:2px;right:-6px;bottom:-3px;background:currentColor;transform:rotate(45deg);border-radius:4px}
+#perfil{grid-column:3!important;grid-row:1!important;width:44px;height:44px;border-radius:14px;background:#292c3b;color:white;border:1px solid #ffffff16}
+#buscaArea{grid-column:1/-1;grid-row:2;display:flex}
+#busca{border:1px solid #ffffff18;background:#232636;border-radius:12px;padding:12px 15px;width:100%;font-size:16px!important}
+#menu{right:14px;background:#252838f7;border-color:#ffffff20;z-index:4}
+main{max-width:1180px;margin:0 auto}
+#hero{padding:0!important;background:transparent!important}
+#trilho{gap:0!important;padding:0!important;border-radius:0!important;position:relative;scroll-snap-type:x mandatory}
+.slide,.slide.meio{position:relative;flex:0 0 100%;isolation:isolate;height:auto!important;min-height:0!important;max-width:none;border:none!important;border-radius:0!important;padding:26px 20px 18px!important;display:flex;align-items:center!important;justify-content:flex-start;gap:18px;text-align:left!important;overflow:hidden;box-shadow:none!important;background:#131521!important;scroll-snap-align:center}
+.hero-art{position:absolute;inset:0;z-index:-2;background-position:center 35%;background-size:cover;filter:blur(24px);transform:scale(1.12);opacity:.34;pointer-events:none}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1011193b 0%,#131521af 48%,#131521 100%);z-index:-1;pointer-events:none}
+.rated-poster{position:relative;display:block;border-radius:13px;overflow:hidden;aspect-ratio:2/3;background:linear-gradient(145deg,#343449,#202231)}
+.rated-poster img{width:100%;height:100%;aspect-ratio:2/3;display:block;object-fit:cover;margin:0!important;border:none!important;border-radius:0!important;box-shadow:none!important}
+.rated-poster .age-rating{bottom:6px;left:6px;min-width:23px;height:23px;font-size:12px;z-index:1}
+.hero-poster{width:min(55vw,235px);aspect-ratio:2/3;border:1px solid #ffffff29;border-radius:18px;box-shadow:0 20px 50px #0009;flex:none}
+.hero-poster .age-rating{bottom:10px;left:10px}
+.hero-copy{width:min(100%,440px);display:grid;gap:8px;padding:0 2px}
+.hero-kicker{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:.17em}
+.slide .hero-copy h2{font-family:system-ui,sans-serif;font-size:clamp(26px,7vw,39px)!important;font-weight:750;line-height:1.12;letter-spacing:-.045em;color:white;margin:0!important;text-shadow:none;overflow-wrap:anywhere}
+.slide .hero-copy p{font-size:13px;color:#c5c7d5;line-height:1.4;text-shadow:none;min-height:0;margin:0}
+.slide .bts{display:grid;grid-template-columns:1.2fr 1fr;gap:9px;margin-top:7px}
+.slide .bt,.bt{border-radius:12px!important;background:#282b3c;border:1px solid #ffffff18;color:white;box-shadow:none!important;min-height:42px}
+.slide .bt{padding:11px 8px!important;font-size:14px;white-space:nowrap}
+.bt.p,.slide .bt.p{background:#ff765b!important;color:#16131a!important;border-color:#ff765b!important;font-weight:800}
+.slide .hero-more{background:#292c3e!important}
+#pontos{display:flex;justify-content:center;gap:4px;padding:0 0 11px}
+#pontos button{height:20px;width:13px;padding:0;display:grid;place-items:center;flex:0 0 auto}
+#pontos button::after{content:"";width:6px;height:6px;background:#82859680;border-radius:8px;transition:width .2s,background .2s}
+#pontos button.on{width:26px}
+#pontos button.on::after{background:var(--accent);width:23px}
+main>.promo{width:calc(100% - 36px);margin:2px 18px 16px;padding:13px 15px;background:linear-gradient(115deg,#7b3e42,#422a3a)!important;border:1px solid #ff765b55!important;box-shadow:none!important;border-radius:13px;color:#fff!important;text-align:left!important;display:flex;align-items:center;justify-content:space-between;font-size:13.5px}
+main>.promo::before{content:"✦";color:#ffb8a9;margin-right:10px;font-size:18px}
+main>.promo::after{content:"›";color:#fff;margin-left:auto;padding-left:14px;font-size:22px}
+#tipos,#generos{max-width:100%;display:flex;overflow:auto;white-space:nowrap;padding:3px 18px 11px;gap:8px!important;scrollbar-width:none;background:transparent!important}
+#tipos button,#generos button{flex:0 0 auto;background:#242735!important;border:1px solid #ffffff12!important;color:#c4c7d6;padding:9px 16px!important;min-height:37px;width:auto;font-size:13px;font-weight:650;border-radius:999px!important;box-shadow:none}
+#tipos button.on,#generos button.on{background:#ff765b!important;color:#17131a!important;border-color:#ff765b!important}
+#tipos button.on:after{display:none!important}
+#generos button{font-size:12px;padding:6px 13px!important;min-height:31px;background:transparent!important}
+#generos button.on{color:#ffb7a7!important;background:#ff765b17!important;border-color:#ff765b65!important}
+#recomendados,.shelf h3{font-family:system-ui,sans-serif;font-size:19px!important;font-weight:750!important;color:var(--text);letter-spacing:-.025em;margin:0!important;gap:8px;line-height:1.2}
+#recomendados{margin:17px 18px 5px!important}
+.shelf h3::before,#recomendados::before,#conteudoDetalhes h3::before{background:var(--accent);height:17px;width:4px;border-radius:4px;flex:none}
+#filas{padding:3px 0 18px}
+.shelf{margin:14px 0 26px}
+.shelf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 18px 11px}
+.shelf-all{font-size:12px;color:#ff9e89;font-weight:750;white-space:nowrap;padding:5px 0 5px 7px}
+.shelf-track{display:flex;gap:12px;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 18px 6px;overscroll-behavior-x:contain}
+.shelf-track::-webkit-scrollbar{display:none}
+.shelf-track .card{flex:0 0 clamp(112px,30vw,170px);scroll-snap-align:start}
+.grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 11px!important;padding:12px 18px}
+.card{display:flex;flex-direction:column;gap:5px;text-align:left!important;min-width:0;width:100%;font-size:12.5px;font-weight:700!important;color:#f3f2f7;line-height:1.35}
+.card .rated-poster{width:100%;border:1px solid #ffffff1a;box-shadow:0 5px 14px #0003}
+.card-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 1px;min-height:17px}
+.card small{color:#aaaebe!important;font-size:11px;margin:0;padding:0 1px}
+.poster-lang{position:absolute;top:7px;left:7px;right:auto;max-width:calc(100% - 14px);padding:4px 7px;border-radius:7px;background:#161821e6;border:1px solid #ffffff25;color:white;font-size:9px;font-weight:800;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.poster-new{position:absolute;bottom:0;left:0;right:0;background:#ff765b;color:#17131a;text-align:right;padding:6px 7px;font-size:10px;font-weight:850}
+.card .rated-poster:has(.poster-new) .age-rating{bottom:25px}
+nav{display:flex!important;gap:6px;background:#171a28f5!important;border-top:1px solid #ffffff12;padding:6px 15px calc(6px + env(safe-area-inset-bottom))!important;backdrop-filter:blur(18px)}
+nav button,nav button.on{min-height:58px;border:1px solid transparent;border-radius:13px;background:transparent;font-size:11px;color:#a1a5b6;gap:4px}
+nav button.on{border-color:#ff765b42;background:#ff765b13;color:#ff997f}
+nav button.on::after{display:none}
+nav button i svg{width:23px;height:23px}
+#detalhes{position:fixed;inset:0;z-index:4;overflow:auto;background:#131521;padding-bottom:calc(28px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+#voltarDetalhes{position:absolute;top:calc(14px + env(safe-area-inset-top));left:18px;width:47px;height:47px;background:#101119cf;border:1px solid #ffffff24;border-radius:16px;color:#fff;font-size:38px;line-height:1;z-index:2}
+#arteDetalhes{height:clamp(220px,69vw,430px);background-size:cover;background-position:center 25%;background-color:#252737}
+#conteudoDetalhes{position:relative;max-width:850px;margin:-78px auto 0;padding:0 20px 28px;display:flex;flex-direction:column;gap:15px}
+.detail-overview{display:grid;grid-template-columns:clamp(92px,28vw,166px) minmax(0,1fr);align-items:end;gap:15px}
+.detail-poster{width:100%;border:1px solid #ffffff25;box-shadow:0 12px 32px #0007}
+.detail-heading{display:grid;gap:7px;min-width:0}
+.detail-type{color:#ff997f;text-transform:uppercase;font-size:10px;letter-spacing:.15em;font-weight:800}
+.detail-heading h2{font-family:system-ui,sans-serif;line-height:1.1;font-size:clamp(22px,6.2vw,36px);letter-spacing:-.04em;overflow-wrap:anywhere}
+.detail-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:#d1d2dd}
+.detail-meta .age-rating{min-width:23px;height:23px;font-size:12px}
+.detail-score{color:#ffd77c}
+.detail-chips{display:flex;gap:5px;flex-wrap:wrap}
+.detail-chips span{border:1px solid #ffffff24;border-radius:999px;font-size:10px;padding:4px 8px;color:#d2d4df}
+.detail-actions{display:grid;gap:9px;grid-template-columns:1fr}
+.detail-watch{min-height:54px;font-size:16px}
+.detail-save{min-height:48px;background:#26293a!important;font-size:14px}
+#conteudoDetalhes h3{margin:8px 0 -5px;font-size:17px;color:#f5f5f8}
+.detail-desc{color:#c8cad8;font-size:15px;line-height:1.7;white-space:pre-line}
+.detail-advisory{color:#b0b2c2;font-size:12px}
+.detail-episode{display:flex;align-items:center;text-align:left;padding:13px 15px;background:#222535;border:1px solid #ffffff15;border-radius:11px;font-weight:650;min-height:44px}
+#tela{background:#131521!important}
+#info{background:linear-gradient(180deg,#202332,#131521)!important;border-radius:0!important}
+#info h2,#planos h2,#login h1,#cadastro h1,#mural h2,#edperfil h2,#caixa h2,#caixaCadastro h2,#caixaAviso h2{font-family:system-ui,sans-serif!important;letter-spacing:-.035em}
+#login,#cadastro{background:radial-gradient(ellipse at 50% 0,#463040,#131521 62%)!important}
+#login h1,#cadastro h1{letter-spacing:.06em}
+#caixa,#caixaCadastro,#caixaAviso{background:#202332f0;border:1px solid #ffffff1c}
+#entrar,#cadastrar{background:#ff765b;color:#17131a}
+#slotPublicidade{background:#212433;border-color:#ffffff13}
+@media(min-width:700px){
+ header{padding-left:max(24px,calc((100vw - 1180px)/2))!important;padding-right:max(24px,calc((100vw - 1180px)/2))!important}
+ .slide,.slide.meio{display:grid;grid-template-columns:minmax(180px,290px) minmax(0,460px);justify-content:center;align-items:center!important;gap:54px;padding:40px 42px!important;min-height:410px!important}
+ .hero-poster{width:100%;max-width:255px;justify-self:center}
+ .hero-copy{width:100%}
+ .hero-copy h2{font-size:44px!important}
+ .shelf-track .card{flex-basis:165px}
+ .grade{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 16px!important}
+ .detail-actions{grid-template-columns:1.45fr 1fr}
+ nav{justify-content:center}nav button{max-width:210px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
 </head>
 <body>
 
@@ -406,9 +524,10 @@ Novos títulos adicionados com frequência para maratonar à vontade.
 </div>
 
 <header>
-  <h1>AGOCINE</h1>
-  <input id="busca" type="search" placeholder="Buscar filmes, séries e novelas">
+  <h1 class="ago-brand"><span class="ago-mark" aria-hidden="true"></span>Ago<span>Cine</span></h1>
+  <button id="abrirBusca" type="button" aria-label="Abrir pesquisa" aria-expanded="false"><span class="search-icon" aria-hidden="true"></span></button>
   <button id="perfil" type="button" aria-label="Minha conta">A</button>
+  <div id="buscaArea" hidden><input id="busca" type="search" placeholder="Buscar filmes, séries e novelas" aria-label="Pesquisar no catálogo"></div>
   <div id="menu" hidden>
     <b id="conta"></b>
     <span id="vale"></span>
@@ -418,19 +537,18 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   </div>
 </header>
 
-<div class="chips" id="tipos"></div>
-<div class="chips" id="generos"></div>
-
 <main>
+  <section id="hero" aria-label="Destaques do catálogo"></section>
   <button type="button" data-planos id="renovar" class="promo" hidden></button>
-  <section id="hero"></section>
+  <div class="chips" id="tipos" aria-label="Tipo de conteúdo"></div>
+  <div class="chips" id="generos" aria-label="Gêneros"></div>
   <section id="servicos" hidden></section>
 
   <aside id="boxPublicidade" hidden>
     <small style="opacity:.7;display:block;margin-bottom:6px">Publicidade</small>
     <div id="slotPublicidade"><div id="container-94e8524b622bc7950ab227fbcfb673a6"></div></div>
   </aside>
-  <h3 id="recomendados">Recomendados para você</h3>
+  <h3 id="recomendados" hidden>Recomendados para você</h3>
   <div id="filas"></div>
   <p id="vazio" hidden></p>
 
@@ -449,6 +567,12 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   <button data-a="lista" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></i>Minha lista</button>
   <button data-a="mural" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a8.5 8.5 0 1 1 16.1-4z"/></svg></i>Mural</button>
 </nav>
+
+<section id="detalhes" hidden aria-label="Detalhes do título">
+  <button id="voltarDetalhes" type="button" aria-label="Voltar">‹</button>
+  <div id="arteDetalhes"></div>
+  <div id="conteudoDetalhes"></div>
+</section>
 
 <div id="tela" hidden>
   <button id="voltar" type="button">‹ Voltar</button>
@@ -538,10 +662,71 @@ function botaoLista(f){
 }
 const ratingColors={L:'#008c45',10:'#008aca',12:'#c5a000',14:'#e77d19',16:'#d52229',18:'#111'};
 function rating(f){const v=String(f.classificacao||'');const b=el('span',{className:'age-rating',textContent:ratingColors[v]?v:'?',title:ratingColors[v]?(v==='L'?'Livre':'Não recomendado para menores de '+v+' anos'):'Classificação não informada'});b.style.background=ratingColors[v]||'#475569';return b;}
-function card(f){
-  return el("button",{className:"card",type:"button",onclick:()=>abrir(f)},
-    el("span",{className:"rated-poster"},el("img",{src:f.capa,alt:f.nome,loading:"lazy"}),rating(f)),f.nome,el("small",{textContent:f.info||""}));
+function destaqueLancamento(f){
+  return f.lancamento===true || (Array.isArray(f.gen)&&f.gen.includes("Lançamentos")) || /\blan[çc]amento\b/i.test(String(f.info||""));
 }
+function idioma(f){
+  const info=[f.idioma,f.audio,f.info].filter(x=>typeof x==="string").join(" ");
+  if(/\bdublado\b/i.test(info))return "Dublado";
+  if(/\blegendado\b/i.test(info))return "Legendado";
+  return typeof f.idioma==="string"?f.idioma:"";
+}
+function poster(f,cls=""){
+  const img=el("img",{src:f.capa,alt:f.nome||"Capa",loading:"lazy",decoding:"async"});
+  img.onerror=()=>{img.hidden=true;img.parentElement?.classList.add("sem-capa")};
+  return el("span",{className:"rated-poster "+cls},img,rating(f));
+}
+function card(f){
+  const capa=poster(f);
+  const lang=idioma(f);
+  if(lang)capa.append(el("span",{className:"poster-lang",textContent:lang}));
+  if(destaqueLancamento(f))capa.append(el("span",{className:"poster-new",textContent:"Lançamento"}));
+  return el("button",{className:"card",type:"button",onclick:()=>verDetalhes(f)},
+    capa,el("span",{className:"card-title",textContent:f.nome}),el("small",{textContent:f.ano||f.tipo||""}));
+}
+
+let detalheAtual=null;
+function arteDe(f){return [f.backdrop,f.banner,f.capa].find(x=>typeof x==="string"&&x.trim())||""}
+function fecharDetalhes(){
+  $("#detalhes").hidden=true;
+  detalheAtual=null;
+}
+function verDetalhes(f,{push=true}={}){
+  detalheAtual=f;
+  const hero=$("#arteDetalhes");
+  hero.style.backgroundImage='linear-gradient(180deg,rgba(13,15,23,.13),rgba(13,15,23,.24) 24%,#131521 100%),url("'+safeCssUrl(arteDe(f))+'")';
+  const box=$("#conteudoDetalhes");
+  const generos=Array.isArray(f.gen)?f.gen.filter(x=>typeof x==="string"&&x!=="Todos"):[];
+  const metadados=[f.ano,f.duracao?String(f.duracao)+(/\D/.test(String(f.duracao))?"":" min"):"",f.info].filter(Boolean).join(" · ");
+  const nota=[f.nota,f.avaliacao].find(v=>v!==undefined&&v!==null&&String(v).trim()!==""&&Number.isFinite(Number(v)));
+  const meta=el("div",{className:"detail-meta"},rating(f));
+  if(metadados)meta.append(el("span",{textContent:metadados}));
+  if(nota!==undefined)meta.append(el("span",{className:"detail-score",textContent:"★ "+nota}));
+  const chips=el("div",{className:"detail-chips"});
+  [...new Set([idioma(f),...generos].filter(Boolean))].forEach(g=>chips.append(el("span",{textContent:g})));
+  const summary=el("div",{className:"detail-overview"},poster(f,"detail-poster"),el("div",{className:"detail-heading"},
+    el("span",{className:"detail-type",textContent:f.tipo||"Catálogo"}),el("h2",{textContent:f.nome}),meta,chips));
+  const watch=el("button",{className:"bt p detail-watch",type:"button",textContent:"▶  Assistir"+(idioma(f)?" · "+idioma(f):""),onclick:()=>abrir(f)});
+  const saved=botaoLista(f);saved.classList.add("detail-save");
+  box.replaceChildren(summary,el("div",{className:"detail-actions"},watch,saved));
+  if(f.avisosConteudo)box.append(el("p",{className:"detail-advisory",textContent:f.avisosConteudo}));
+  if(f.desc)box.append(el("h3",{textContent:"Sinopse"}),el("p",{className:"detail-desc",textContent:f.desc}));
+  if(ehCapitulo(f)){
+    const eps=episodios(f);let temp=null;
+    for(const x of eps){
+      if((x.temp||1)!==temp){temp=x.temp||1;box.append(el("h3",{textContent:(f.tipo==="Novelas"?"Fase ":"Temporada ")+temp}))}
+      const b=el("button",{className:"detail-episode",type:"button",textContent:(x.ep?"Episódio "+x.ep:x.nome)+"  ›",onclick:()=>abrir(x)});
+      box.append(b);
+    }
+  }
+  $("#detalhes").hidden=false;
+  $("#detalhes").scrollTop=0;
+  if(push)history.pushState({detalhes:1},"");
+}
+$("#voltarDetalhes").onclick=()=>{
+  fecharDetalhes();
+  if(history.state?.detalhes)history.back();
+};
 
 function bunnyHls(f){
   for(const raw of [f.video,f.embed]){
@@ -621,7 +806,10 @@ function fechar(){
   salvarEstado();
 }
 $("#voltar").onclick=()=>{fechar();if(history.state?.player)history.back()};
-window.addEventListener("popstate",()=>{if(!$("#tela").hidden)fechar()});
+window.addEventListener("popstate",e=>{
+  if(!$("#tela").hidden)fechar();
+  if(!e.state?.detalhes&&!$("#detalhes").hidden)fecharDetalhes();
+});
 
 function chips(alvo,nomes,atual,escolher){
   $(alvo).replaceChildren(...nomes.map(n=>el("button",{textContent:n,type:"button",className:n===atual?"on":"",onclick:()=>{escolher(n);desenhar();salvarEstado()}})));
@@ -633,12 +821,42 @@ function desenhar(){
   const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen?.includes(gen)));
   $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
   const unicos=vis.filter((f,i)=>!ehCapitulo(f)||vis.findIndex(x=>x.tipo===f.tipo&&ehCapitulo(x)&&x.nome===f.nome)===i).map(f=>ehCapitulo(f)?(episodios(f)[0]||f):f);
-  $("#filas").replaceChildren(el("div",{className:"grade"},...unicos.map(card)));
+  const home=aba==="inicio"&&!q&&tipo==="Tudo"&&gen==="Todos";
+  const filas=$("#filas");
+  $("#recomendados").hidden=home||aba==="mural";
+  $("#recomendados").textContent=aba==="lista"?"Minha lista":q?"Resultados da pesquisa":tipo==="Tudo"?(gen==="Todos"?"Catálogo":gen):tipo;
+  if(home){
+    filas.replaceChildren();
+    const shelf=(title,items,allType)=>{
+      if(!items.length)return;
+      const head=el("div",{className:"shelf-head"},el("h3",{textContent:title}));
+      if(allType)head.append(el("button",{className:"shelf-all",type:"button",textContent:"Ver tudo ›",onclick:()=>{tipo=allType;gen="Todos";desenhar();salvarEstado();scrollTo({top:0,behavior:"smooth"})}}));
+      const row=el("div",{className:"shelf-track"},...items.map(card));
+      filas.append(el("section",{className:"shelf"},head,row));
+    };
+    const lanc=unicos.filter(destaqueLancamento);
+    const featured=unicos.filter(f=>f.destaque);
+    shelf(lanc.length?"Lançamentos":"Em destaque",lanc.length?lanc:(featured.length?featured:unicos).slice(0,10));
+    shelf("Séries para maratonar",unicos.filter(f=>f.tipo==="Séries"),"Séries");
+    shelf("Filmes para explorar",unicos.filter(f=>f.tipo==="Filmes"),"Filmes");
+    shelf("Novelas",unicos.filter(f=>f.tipo==="Novelas"),"Novelas");
+    const outros=unicos.filter(f=>!["Séries","Filmes","Novelas"].includes(f.tipo));
+    shelf("Outros títulos",outros);
+  }else filas.replaceChildren(el("div",{className:"grade"},...unicos.map(card)));
+  if(q)$("#buscaArea").hidden=false;
+  $("#abrirBusca").setAttribute("aria-expanded",String(!$("#buscaArea").hidden));
   $("#vazio").hidden=vis.length>0;
-  $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia.";
+  $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":aba==="lista"?"Sua lista está vazia.":"Nenhum título disponível ainda.";
   if(window.__agocineVipAtivo===false)carregarBannerDireto("slotPublicidade");
 }
 $("#busca").oninput=()=>{desenhar();salvarEstado()};
+$("#abrirBusca").onclick=()=>{
+  const abrir=$("#buscaArea").hidden;
+  $("#buscaArea").hidden=!abrir;
+  if(abrir)$("#busca").focus();
+  else{$("#busca").value="";desenhar();salvarEstado()}
+  $("#abrirBusca").setAttribute("aria-expanded",String(abrir));
+};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   aba=b.dataset.a;
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
@@ -918,16 +1136,17 @@ function montarCarrossel(){
   if(!listaHero.length)listaHero=filmes.slice(0,5);
   const hero=$("#hero");
   const trilho=el("div",{id:"trilho"},...listaHero.map(f=>{
-    const c=el("div",{className:"slide"},
-      el("span",{className:"tag",textContent:"EM DESTAQUE"}),
-      el("h2",{textContent:f.nome}),
-      el("p",{textContent:f.info||""}),
-      el("div",{className:"bts"},el("button",{className:"bt p",type:"button",textContent:"▶ Assistir",onclick:()=>abrir(f)}),botaoLista(f))
-    );
-    c.style.backgroundImage=`linear-gradient(180deg,rgba(8,14,24,.06) 15%,rgba(8,14,24,.20) 45%,rgba(8,14,24,.98) 96%),url("${window.safeCssUrl(f.capa)}")`;
+    const art=el("div",{className:"hero-art"});
+    art.style.backgroundImage='url("'+window.safeCssUrl(arteDe(f))+'")';
+    const capa=poster(f,"hero-poster");
+    capa.querySelector("img").loading="eager";
+    const meta=[f.ano,f.tipo,f.info].filter(Boolean).join(" · ");
+    const corpo=el("div",{className:"hero-copy"},el("span",{className:"hero-kicker",textContent:"EM DESTAQUE"}),el("h2",{textContent:f.nome}),el("p",{textContent:meta}),
+      el("div",{className:"bts"},el("button",{className:"bt p",type:"button",textContent:"▶  Assistir",onclick:()=>abrir(f)}),el("button",{className:"bt hero-more",type:"button",textContent:"ⓘ  Detalhes",onclick:()=>verDetalhes(f)})));
+    const c=el("div",{className:"slide"},art,capa,corpo);
     return c;
   }));
-  const pontos=el("div",{id:"pontos"},...listaHero.map(()=>el("i")));
+  const pontos=el("div",{id:"pontos"},...listaHero.map((f,i)=>el("button",{type:"button",ariaLabel:"Destaque "+(i+1)+": "+f.nome,onclick:()=>{const c=trilho.children[i];if(c)trilho.scrollTo({left:c.offsetLeft,behavior:"smooth"})}})));
   hero.replaceChildren(trilho,pontos);
   let atual=0;
   const marcar=()=>{
@@ -941,7 +1160,7 @@ function montarCarrossel(){
   requestAnimationFrame(marcar);
   clearInterval(giro);
   giro=setInterval(()=>{
-    if(document.hidden||listaHero.length<2||hero.hidden||!$("#tela").hidden)return;
+    if(document.hidden||listaHero.length<2||hero.hidden||!$("#tela").hidden||!$("#detalhes").hidden||!$("#login").hidden||!$("#cadastro").hidden||!$("#avisoInicial").hidden||trilho.matches(":hover")||trilho.contains(document.activeElement))return;
     atual=(atual+1)%listaHero.length;
     const c=trilho.children[atual];
     if(c)trilho.scrollTo({left:c.offsetLeft-(trilho.clientWidth-c.clientWidth)/2,behavior:"smooth"});
