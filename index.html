@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080a0f">
+<meta name="description" content="AgoCine: descubra filmes, séries e novelas em uma experiência cinematográfica.">
+<meta name="color-scheme" content="dark">
 <meta name="monetag" content="e6bc9a755232bed2b6168ea628fde92d">
 <meta name="7dd4986d2e9b1624b3ae7a99543af31b89dde72f" content="7dd4986d2e9b1624b3ae7a99543af31b89dde72f" />
 <title>AgoCine</title>
@@ -55,56 +57,75 @@ header{
 }
 h1,#login h1{
   font-family:'Cormorant Garamond',Georgia,serif;
-  font-weight:700;color:var(--gold-soft);letter-spacing:.14em;font-size:26px;line-height:1;
+  font-weight:700;
+  color:var(--gold-soft);
+  letter-spacing:.14em;
+  font-size:26px;
+  line-height:1;
 }
 #busca{
-  flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--line);
-  border-radius:999px;padding:9px 16px;font-size:13.5px;color:var(--text);
+  flex:1;min-width:0;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:9px 16px;
+  font-size:13.5px;
+  color:var(--text);
 }
 #busca::placeholder{color:var(--muted)}
 #busca:focus{border-color:var(--line-gold);background:rgba(255,255,255,.06)}
 #perfil{
   flex:none;width:36px;height:36px;border-radius:999px;
   background:linear-gradient(135deg,var(--gold-soft),var(--gold));
-  color:var(--gold-ink);font-weight:800;font-size:14px;display:grid;place-items:center;
+  color:var(--gold-ink);
+  font-weight:800;font-size:14px;
+  display:grid;place-items:center;
   box-shadow:0 6px 18px rgba(216,184,120,.25);
 }
 #menu{
   position:absolute;right:16px;top:calc(100% + 6px);
-  background:rgba(16,19,27,.96);backdrop-filter:blur(18px);
-  border:1px solid var(--line-gold);border-radius:16px;padding:16px;display:grid;gap:10px;
-  font-size:13px;min-width:225px;box-shadow:0 20px 50px rgba(0,0,0,.6);
+  background:rgba(16,19,27,.96);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--line-gold);
+  border-radius:16px;
+  padding:16px;display:grid;gap:10px;font-size:13px;min-width:225px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
 }
 #menu #vale{color:var(--muted);font-size:12px}
 #menu button{text-align:left;color:var(--text);font-weight:600;padding:4px 0}
 #menu #sair{color:var(--danger)}
 #menu [data-planos]{
   background:linear-gradient(135deg,var(--gold-soft),var(--gold));
-  color:var(--gold-ink)!important;border-radius:999px;padding:9px 14px;font-weight:800;text-align:center;
+  color:var(--gold-ink)!important;
+  border-radius:999px;padding:9px 14px;font-weight:800;text-align:center;
 }
 
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 #tipos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px 16px 8px}
 #tipos button{
-  padding:9px 6px;font-size:12.5px;font-weight:700;border-radius:999px;
-  background:var(--surface);color:var(--muted);border:1px solid var(--line);
+  padding:9px 6px;font-size:12.5px;font-weight:700;letter-spacing:.01em;
+  border-radius:999px;background:var(--surface);color:var(--muted);
+  border:1px solid var(--line);
 }
 #tipos button.on{
   background:linear-gradient(135deg,var(--gold-soft),var(--gold));
-  border-color:transparent;color:var(--gold-ink);box-shadow:0 6px 20px rgba(216,184,120,.22);
+  border-color:transparent;color:var(--gold-ink);
+  box-shadow:0 6px 20px rgba(216,184,120,.22);
 }
 #generos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 16px 14px;overflow:visible}
 #generos button{
-  width:100%;min-height:32px;padding:4px 6px;font-size:11.5px;font-weight:600;line-height:1.15;
-  border-radius:999px;background:rgba(255,255,255,.03);color:var(--muted);border:1px solid var(--line);
+  width:100%;min-height:32px;padding:4px 6px;font-size:11.5px;font-weight:600;
+  line-height:1.15;border-radius:999px;
+  background:rgba(255,255,255,.03);color:var(--muted);border:1px solid var(--line);
 }
 #generos button.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
 
 .promo{
   display:block;text-align:center!important;
   background:linear-gradient(135deg,#f3e4bd 0%,#d8b878 55%,#b8924f 100%)!important;
-  color:var(--gold-ink)!important;font-weight:800;font-size:15px;padding:14px 18px;border-radius:999px;
+  color:var(--gold-ink)!important;font-weight:800;font-size:15px;letter-spacing:.01em;
+  padding:14px 18px;border-radius:999px;
   box-shadow:0 10px 28px rgba(216,184,120,.24);
 }
 .promo small{display:block;font-weight:600;font-size:12px;opacity:.85}
@@ -118,38 +139,58 @@ main>.promo{width:calc(100% - 32px);margin:12px 16px}
 #trilho::-webkit-scrollbar{display:none}
 .slide{
   flex:0 0 100%;height:48vh;min-height:310px;scroll-snap-align:center;
-  border-radius:22px;background:var(--surface) center/cover;border:1px solid var(--line);
+  border-radius:22px;background:var(--surface) center/cover;
+  border:1px solid var(--line);
   display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
-  text-align:center;padding:22px 18px;gap:10px;transform:scale(.92);opacity:.5;
+  text-align:center;padding:22px 18px;gap:10px;
+  transform:scale(.92);opacity:.5;
   transition:transform .38s ease,opacity .38s ease,border-color .38s ease,box-shadow .38s ease;
 }
-.slide.meio{transform:scale(1);opacity:1;border-color:var(--line-gold);box-shadow:0 18px 46px rgba(0,0,0,.55)}
+.slide.meio{
+  transform:scale(1);opacity:1;
+  border-color:var(--line-gold);
+  box-shadow:0 18px 46px rgba(0,0,0,.55),0 0 0 1px rgba(216,184,120,.14);
+}
 .slide .tag{
-  font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--gold-soft);
-  background:rgba(8,10,15,.65);border:1px solid var(--line-gold);padding:4px 10px;border-radius:999px;
+  font-size:10.5px;font-weight:700;letter-spacing:.18em;
+  color:var(--gold-soft);background:rgba(8,10,15,.65);
+  border:1px solid var(--line-gold);padding:4px 10px;border-radius:999px;
 }
 .slide p{color:#d8d5cc;font-size:13px}
-.slide h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:700;line-height:1.05}
+.slide h2{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:32px;font-weight:700;line-height:1.05;letter-spacing:.01em;
+  text-shadow:0 4px 18px rgba(0,0,0,.8);
+}
 .bts{display:flex;gap:10px;margin-top:4px;justify-content:center;flex-wrap:wrap}
 .bt{
   padding:10px 18px;border-radius:999px;font-weight:700;font-size:13.5px;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(8px);
 }
 .bt.p{
   background:linear-gradient(135deg,var(--gold-soft),var(--gold));
-  border-color:transparent;color:var(--gold-ink);box-shadow:0 8px 22px rgba(216,184,120,.28);
+  border-color:transparent;color:var(--gold-ink);
+  box-shadow:0 8px 22px rgba(216,184,120,.28);
 }
 #pontos{display:flex;justify-content:center;gap:6px;padding:10px 0 4px}
 #pontos i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
 #pontos i.on{width:24px;background:var(--gold)}
 
-h3{margin:22px 16px 10px;font-size:17px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+h3{
+  margin:22px 16px 10px;font-size:17px;font-weight:700;letter-spacing:.01em;
+  color:var(--text);display:flex;align-items:center;gap:8px;
+}
 h3::before{content:"";width:3px;height:14px;border-radius:4px;background:var(--gold)}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;padding:12px 16px 4px}
+.fila{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.fila::-webkit-scrollbar{display:none}
 .card{width:100%;text-align:left;font-size:13.5px;font-weight:600;color:var(--text)}
 .card img{
   width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;
-  background:var(--surface);display:block;margin-bottom:7px;border:1px solid var(--line);
+  background:var(--surface);display:block;margin-bottom:7px;
+  border:1px solid var(--line);
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
 }
 .card small{display:block;color:var(--muted);font-weight:400;font-size:11.5px;margin-top:2px}
 #vazio{padding:44px 16px;text-align:center;color:var(--muted)}
@@ -157,98 +198,339 @@ h3::before{content:"";width:3px;height:14px;border-radius:4px;background:var(--g
 body.nomural main,body.nomural #tipos,body.nomural #generos{display:none}
 
 nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:3;display:flex;gap:8px;
-  background:rgba(8,10,15,.86);backdrop-filter:blur(18px);
-  border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  position:fixed;bottom:0;left:0;right:0;z-index:3;
+  display:flex;gap:8px;
+  background:rgba(8,10,15,.86);
+  backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
 }
-nav button{flex:1;padding:7px 6px;border-radius:16px;font-size:11.5px;font-weight:600;color:var(--muted)}
+nav button{
+  flex:1;padding:7px 6px;border-radius:16px;
+  background:transparent;border:1px solid transparent;
+  font-size:11.5px;font-weight:600;color:var(--muted);
+}
 nav button i{display:block;font-style:normal;font-size:17px;margin-bottom:2px}
-nav button.on{background:rgba(216,184,120,.14);border:1px solid var(--line-gold);color:var(--gold-soft);font-weight:700}
+nav button.on{
+  background:rgba(216,184,120,.14);
+  border-color:var(--line-gold);
+  color:var(--gold-soft);font-weight:700;
+}
 
 #tela{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top) 0 34px}
 #voltar{
   position:absolute;top:calc(10px + env(safe-area-inset-top));left:14px;
-  padding:8px 16px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13.5px;
+  padding:8px 16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;font-weight:600;font-size:13.5px;
 }
-#midia{position:relative;aspect-ratio:16/9;width:100%;background:#000;margin-top:58px;overflow:hidden}
+#midia{position:relative;aspect-ratio:16/9;width:100%;background:#000;margin-top:58px;overflow:hidden;color-scheme:dark}
 #midia>*{width:100%;height:100%;border:0;background:#000;display:block}
 #midia video{object-fit:contain}
 #midia.zoom-fill video{object-fit:cover}
 #midia>#dica{
-  position:absolute;top:12px;left:50%;transform:translateX(-50%);width:auto;height:auto;
-  background:rgba(8,10,15,.82);border:1px solid var(--line-gold);padding:7px 16px;border-radius:999px;
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:auto;height:auto;background:rgba(8,10,15,.82);
+  border:1px solid var(--line-gold);padding:7px 16px;border-radius:999px;
   pointer-events:none;font-weight:700;font-size:13px;white-space:nowrap;z-index:5;
 }
+#midia:fullscreen,#midia:-webkit-full-screen{
+  margin:0;width:100vw;height:100vh;aspect-ratio:auto;background:#000;
+}
+#midia:fullscreen video,#midia:-webkit-full-screen video{
+  width:100vw;height:100vh;touch-action:none;background:#000;
+}
+#midia:fullscreen iframe,#midia:-webkit-full-screen iframe{
+  width:100vw;height:100vh;background:#000;
+}
+#midia::backdrop{background:#000}
 #info{padding:18px 16px;display:grid;gap:12px;justify-items:start}
 #info h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700}
 #info p{color:var(--muted)}
 
 .modal{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:24px}
-#planos{z-index:50;display:flex;flex-direction:column;gap:14px}
+#planos{z-index:20;display:flex;flex-direction:column;gap:14px}
 #planos h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px}
-.plano-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:4px}
-.plano-card.gold{border-color:var(--line-gold);background:linear-gradient(155deg,rgba(216,184,120,.14),var(--surface) 60%)}
-#pixGeradoBox{background:var(--surface);border:1px solid var(--line-gold);border-radius:20px;padding:18px;display:grid;gap:10px}
-#pixQrImg{width:210px;height:210px;object-fit:contain;justify-self:center;background:#fff;padding:8px;border-radius:14px}
-#pixCopiaCola{user-select:all;word-break:break-all;font-size:12px;color:var(--gold-soft);background:rgba(8,10,15,.75);border:1px solid var(--line);border-radius:12px;padding:12px}
+.plano-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;padding:20px;display:grid;gap:4px;
+}
+.plano-card.gold{
+  border-color:var(--line-gold);
+  background:linear-gradient(155deg,rgba(216,184,120,.14),var(--surface) 60%);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+}
+#pixGeradoBox{
+  background:var(--surface);border:1px solid var(--line-gold);
+  border-radius:20px;padding:18px;display:grid;gap:10px;
+}
+#pixQrImg{
+  width:210px;height:210px;object-fit:contain;justify-self:center;
+  background:#fff;padding:8px;border-radius:14px;
+}
+#pixCopiaCola{
+  user-select:all;word-break:break-all;font-size:12px;color:var(--gold-soft);
+  background:rgba(8,10,15,.75);border:1px solid var(--line);border-radius:12px;padding:12px;
+}
 #edperfil{z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px}
-#login,#cadastro{z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:22px;background:radial-gradient(circle at 50% 0%,rgba(216,184,120,.14),transparent 52%),var(--bg)}
-#cadastro,#recuperar{z-index:12}
-#recuperar{z-index:13}
-#caixa,#caixaCadastro,#caixaRecuperar{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;background:rgba(16,19,27,.9);backdrop-filter:blur(18px);border:1px solid var(--line-gold);border-radius:24px;padding:26px 22px}
-#caixa input,#caixaCadastro input,#caixaRecuperar input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:13px 16px;border-radius:12px;font-size:14px}
-#entrar,#cadastrar,#enviarRecuperacao{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:var(--gold-ink);padding:13px;border-radius:999px;font-weight:800;font-size:14.5px}
-.forca-wrap{display:grid;gap:6px}
-.forca-barra{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
-.forca-barra>i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s ease,background .25s ease}
-.forca-txt{font-size:12px;color:var(--muted)}
-.aviso-box{background:rgba(216,184,120,.08);border:1px solid var(--line-gold);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--gold-soft);display:grid;gap:4px}
-#avisoInicial{z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px}
-#caixaAviso{position:relative;width:100%;max-width:440px;background:rgba(16,19,27,.94);border:1px solid var(--line-gold);border-radius:24px;padding:26px 22px;display:grid;gap:14px}
-#fecharAvisoX{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
-#adVideoModal{z-index:40;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;background:#000}
-#adVideoBox{width:100vw;height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto 1fr auto;gap:12px}
-#adVideoStage{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;background:#000;display:grid;place-items:center}
-#adVideoPlayer{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000}
+#edperfil h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px}
+#login{
+  z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:22px;
+  background:radial-gradient(circle at 50% 0%,rgba(216,184,120,.14),transparent 52%),var(--bg);
+}
+#login h1{font-size:40px;letter-spacing:.2em}
+#caixa{
+  width:100%;max-width:410px;display:flex;flex-direction:column;gap:12px;
+  background:rgba(16,19,27,.86);backdrop-filter:blur(18px);
+  border:1px solid var(--line-gold);border-radius:24px;padding:28px 24px;text-align:left;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+}
+#caixa h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700}
+#caixa input{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);
+  padding:13px 16px;border-radius:12px;font-size:14px;
+}
+#caixa input:focus{border-color:var(--line-gold)}
+#ver{align-self:flex-end;color:var(--muted);font-size:12.5px}
+#entrar{
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  color:var(--gold-ink);padding:13px;border-radius:999px;font-weight:800;font-size:14.5px;
+  box-shadow:0 10px 26px rgba(216,184,120,.26);
+}
+#msg{color:var(--muted);font-size:13.5px}
+#mural h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px}
+
+#cadastro{
+  z-index:12;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:22px;
+  background:radial-gradient(circle at 50% 0%,rgba(216,184,120,.14),transparent 52%),var(--bg);
+}
+#cadastro h1{font-size:38px;letter-spacing:.2em}
+#caixaCadastro{
+  width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;
+  background:rgba(16,19,27,.9);backdrop-filter:blur(18px);
+  border:1px solid var(--line-gold);border-radius:24px;padding:26px 22px;text-align:left;
+  box-shadow:0 24px 60px rgba(0,0,0,.65);
+}
+#caixaCadastro h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700}
+#caixaCadastro input{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);
+  padding:13px 16px;border-radius:12px;font-size:14px;
+}
+#caixaCadastro input:focus{border-color:var(--line-gold)}
+#verCad{align-self:flex-end;color:var(--muted);font-size:12.5px}
+#canalConfirmacao{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.canal-btn{
+  padding:10px 8px;border-radius:12px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:700;
+}
+.canal-btn.on{
+  background:rgba(216,184,120,.16);border-color:var(--line-gold);color:var(--gold-soft);
+}
+#cadastrar{
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  color:var(--gold-ink);padding:13px;border-radius:999px;font-weight:800;font-size:14.5px;
+  box-shadow:0 10px 26px rgba(216,184,120,.26);
+}
+#msgCad{color:var(--muted);font-size:13px}
+#boxConfirmacao{
+  background:rgba(255,255,255,.03);border:1px solid var(--line-gold);
+  border-radius:16px;padding:14px;display:grid;gap:8px;
+}
+.acoes-conf{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.acoes-conf .bt{text-decoration:none;text-align:center}
+
+#avisoInicial{
+  z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;
+  background:radial-gradient(circle at 50% 0%,rgba(216,184,120,.16),transparent 55%),var(--bg);
+}
+#caixaAviso{
+  position:relative;width:100%;max-width:440px;
+  background:rgba(16,19,27,.94);backdrop-filter:blur(18px);
+  border:1px solid var(--line-gold);border-radius:24px;padding:26px 22px;
+  display:grid;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.65);
+}
+#fecharAvisoX{
+  position:absolute;top:16px;right:16px;
+  width:36px;height:36px;border-radius:999px;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
+  color:var(--text);font-size:16px;font-weight:700;line-height:1;
+}
+#fecharAvisoX:hover{border-color:var(--line-gold);color:var(--gold-soft)}
+#caixaAviso .selo{
+  justify-self:start;font-size:10.5px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold-soft);
+  border:1px solid var(--line-gold);background:rgba(216,184,120,.1);
+  padding:4px 10px;border-radius:999px;
+}
+#caixaAviso h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700;line-height:1.1}
+#caixaAviso .texto-aviso{
+  white-space:pre-line;color:var(--text);font-size:14.5px;line-height:1.6;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  border-radius:16px;padding:16px;
+}
+#pixAvisoBox{
+  display:grid;gap:8px;background:rgba(216,184,120,.08);
+  border:1px solid var(--line-gold);border-radius:16px;padding:14px;
+}
+#pixAvisoChave{
+  user-select:all;word-break:break-all;font-size:12.5px;color:var(--gold-soft);
+  background:rgba(8,10,15,.65);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+}
+#acoesAviso{display:grid;gap:10px;margin-top:4px}
+
+#adVideoModal{
+  z-index:40;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;
+  background:#000;
+}
+#adVideoBox{
+  width:100vw;height:100dvh;max-width:none;border-radius:0;border:0;
+  background:#000;padding:calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+  display:grid;grid-template-rows:auto 1fr auto;gap:12px;box-shadow:none;
+}
+#adVideoModal[data-ad-mode="box"]{
+  padding:20px;background:rgba(4,6,10,.94);backdrop-filter:blur(14px);
+}
+#adVideoModal[data-ad-mode="box"] #adVideoBox{
+  width:min(92vw,380px);height:auto;aspect-ratio:1/1;max-height:82dvh;
+  border-radius:22px;border:1px solid var(--line-gold);padding:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.75);
+}
+#adVideoTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#adVideoBadge{
+  font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold-soft);background:rgba(216,184,120,.14);border:1px solid var(--line-gold);
+  padding:4px 10px;border-radius:999px;
+}
+#adVideoTimer{font-size:13px;font-weight:800;color:var(--text)}
+#adVideoStage{
+  position:relative;width:100%;height:100%;min-height:180px;border-radius:14px;overflow:hidden;
+  background:#000;border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;padding:0;
+}
+#adVideoPlayer{width:100%;height:100%;object-fit:cover;display:block}
+#adVideoFallback{
+  width:100%;padding:12px;text-align:center;display:grid;gap:10px;place-items:center;
+}
+#adVideoFallback p{font-size:13px;color:#d8d5cc}
+#adPromoCard{
+  position:relative;width:100%;max-width:520px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line-gold);background:#0c0f16;box-shadow:0 16px 38px rgba(0,0,0,.55);
+}
+#adPromoCard img{width:100%;max-height:320px;object-fit:cover;display:block}
+#adPromoBadge{
+  position:absolute;top:10px;right:10px;
+  background:rgba(8,10,15,.82);border:1px solid var(--line-gold);color:var(--gold-soft);
+  font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);
+}
+#adBanner{
+  width:100%;min-height:220px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:12px;overflow:hidden;color-scheme:dark;
+}
+#adBanner iframe,#adBanner div{max-width:100%;background:transparent!important}
+#adVideoActions{display:grid;gap:8px}
+#adVideoFechar:disabled{opacity:.45;cursor:not-allowed}
+#adVipUpsell{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:rgba(216,184,120,.1);border:1px solid var(--line-gold);
+  border-radius:14px;padding:10px 12px;
+}
+#adVipUpsell span{font-size:12.5px;color:#efe6cf;line-height:1.35;flex:1 1 180px}
+#adVipUpsell b{color:var(--gold-soft)}
+#adVipBtn{
+  padding:8px 14px;font-size:12.5px;font-weight:800;white-space:nowrap;
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:var(--gold-ink);
+  border-radius:999px;
+}
+.plano-beneficios{list-style:none;display:grid;gap:6px;margin-top:6px;font-size:13px;color:#d8d5cc}
+
 #boxPublicidade{margin:28px 16px 8px}
-#slotPublicidade{min-height:220px;border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:12px;display:grid;place-items:center}
+#slotPublicidade{
+  min-height:220px;border-radius:16px;background:var(--surface);
+  border:1px solid var(--line);padding:12px;display:grid;place-items:center;overflow:hidden;color-scheme:dark;
+}
+#slotPublicidade iframe,#slotPublicidade div{max-width:100%;background:transparent!important}
+#statusPublicidade{color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px}
+
+/* AgoCine — refinamento visual e novas áreas */
+:root{--gold:#dfc184;--surface:#11151e;--surface-2:#1a202c}
+header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header h1{font-size:clamp(21px,5vw,28px);white-space:nowrap}
+#hero{margin-top:5px}
+.slide{position:relative;isolation:isolate;overflow:hidden;min-height:340px;height:min(56vh,520px)}
+.slide:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,7,11,.96),rgba(5,7,11,.06) 78%)}
+.slide h2{max-width:680px}
+.grade{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:16px}
+.card{position:relative;min-width:0;transition:transform .2s ease}
+.card:hover{transform:translateY(-3px)}
+.card img{transition:filter .2s ease,box-shadow .2s ease}
+.card:hover img{filter:brightness(1.08);box-shadow:0 14px 30px rgba(0,0,0,.48)}
+.card .barra-progresso{height:3px;background:rgba(255,255,255,.16);border-radius:9px;overflow:hidden;margin:-3px 0 7px}
+.card .barra-progresso span{display:block;height:100%;background:var(--gold)}
+.secao-extra{margin:24px 0 8px}
+.secao-extra h3{margin-top:0}
+.secao-extra .fila .card{flex:0 0 142px;width:142px}
+.subtitulo-secao{margin:0 16px 8px;color:var(--muted);font-size:12px}
+#rodape{margin:34px 16px 18px;padding:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;text-align:center}
+#rodape button{color:var(--gold-soft);text-decoration:underline;margin:4px 8px}
+#termosModal{z-index:60;background:rgba(4,6,10,.97);display:block;padding:26px 20px}
+#termosConteudo{max-width:720px;margin:0 auto;display:grid;gap:14px}
+#termosConteudo h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;color:var(--gold-soft)}
+#termosConteudo h3{margin:8px 0 0;font-size:15px}
+#termosConteudo p{color:#c2c7d0;font-size:13px;line-height:1.65}
+#info .avaliacao{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#info .avaliacao button{font-size:21px;color:#6f7480;padding:2px}
+#info .avaliacao button.on{color:var(--gold)}
+#info .metadados{font-size:12px;color:var(--muted)}
+@media(min-width:760px){body{padding-bottom:30px}header{padding-left:max(5vw,24px);padding-right:max(5vw,24px)}#tipos,#generos{max-width:1100px;margin:auto}main,#mural{max-width:1320px;margin-left:auto;margin-right:auto}.grade{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px;padding-left:24px;padding-right:24px}h3{margin-left:24px}#trilho{padding-left:18%;padding-right:18%}nav{left:50%;right:auto;transform:translateX(-50%);width:min(520px,90vw);bottom:14px;border:1px solid var(--line-gold);border-radius:22px;padding:8px 12px;box-shadow:0 12px 40px #0009}}
+@media(max-width:390px){#tipos{grid-template-columns:repeat(4,minmax(0,1fr));padding-left:10px;padding-right:10px}#generos{padding-left:10px;padding-right:10px}.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding-left:12px;padding-right:12px}.slide{min-height:300px}}
+
 </style>
 </head>
 <body>
 
 <div id="avisoInicial" class="modal" hidden>
   <div id="caixaAviso">
-    <button id="fecharAvisoX" type="button" aria-label="Fechar">✕</button>
-    <span style="font-size:11px;letter-spacing:.16em;color:var(--gold-soft)">AVISO DO CRIADOR</span>
-    <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:30px">Antes de entrar no AgoCine</h2>
-    <div style="white-space:pre-line;font-size:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:16px">🎬 Os melhores filmes, séries e novelas na palma da sua mão! 🍿
-Novos títulos adicionados com frequência para maratonar à vontade.
-💠 Chave Pix para apoio:</div>
-    <div style="display:grid;gap:8px;background:rgba(216,184,120,.08);border:1px solid var(--line-gold);border-radius:16px;padding:14px">
-      <div id="pixAvisoChave" style="user-select:all;word-break:break-all;font-size:12.5px;color:var(--gold-soft)">6025eb2c-9f6a-4b52-a38e-cdaad765631d</div>
-      <button id="copiarAvisoPix" type="button" class="bt">Copiar chave Pix</button>
+    <button id="fecharAvisoX" type="button" aria-label="Fechar anúncio e ir para o menu principal">✕</button>
+    <span class="selo">Aviso do Criador</span>
+    <h2>Antes de entrar no AgoCine</h2>
+    <div class="texto-aviso">🎬 Os melhores filmes, séries e novelas na palma da sua mão! 🍿
+Adicionamos 3 títulos novos ou mais todos os dias para você curtir e maratonar à vontade. Nosso maior foco é levar alegria, diversão e entretenimento para o seu dia a dia! ✨
+❤️ Ajude a manter nosso projeto no ar!
+Para que o nosso site e aplicativo continuem funcionando e trazendo novidades diárias para você, contamos com a sua colaboração. Você pode nos apoiar doando qualquer valor!
+💠 Chave Pix para apoio:
+Muito obrigado pela força e boa sessão! 🙌</div>
+    <div id="pixAvisoBox">
+      <b style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Chave Pix para apoio</b>
+      <div id="pixAvisoChave">6025eb2c-9f6a-4b52-a38e-cdaad765631d</div>
+      <button id="copiarAvisoPix" type="button" class="bt" style="width:100%">Copiar chave Pix</button>
     </div>
-    <button id="continuarAviso" type="button" class="bt p" style="padding:13px">Entendi, ir para o AgoCine</button>
+    <div id="acoesAviso">
+      <button id="continuarAviso" type="button" class="bt p" style="padding:13px">Entendi, ir para o AgoCine</button>
+    </div>
   </div>
 </div>
 
-<div id="adVideoModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Patrocinador">
+<div id="adVideoModal" class="modal" data-ad-mode="fullscreen" hidden role="dialog" aria-modal="true" aria-label="Patrocinador">
   <div id="adVideoBox">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span style="font-size:11px;font-weight:800;color:var(--gold-soft)">PATROCINADOR</span>
-      <span id="adVideoTimer" style="font-size:13px;font-weight:800">Aguarde 30s</span>
+    <div id="adVideoTop">
+      <span id="adVideoBadge">Patrocinador • Assista para liberar</span>
+      <span id="adVideoTimer">Aguarde 30s</span>
     </div>
     <div id="adVideoStage">
       <video id="adVideoPlayer" playsinline muted autoplay preload="auto"></video>
-      <div id="adVideoFallback" hidden style="text-align:center;display:grid;gap:10px">
+      <div id="adVideoFallback" hidden>
+        <div id="adPromoCard" hidden>
+          <img id="adPromoImg" src="vip-promo.png" alt="AgoCine VIP — Assista sem limites">
+          <span id="adPromoBadge">Patrocinador ativo</span>
+        </div>
         <div id="adBanner"></div>
         <a id="adVideoSponsorLink" class="bt p" href="https://directyp.org/4/ae93bb7725144473ff19bb8fa326d306" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Abrir patrocinador</a>
       </div>
     </div>
-    <div style="display:grid;gap:8px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(216,184,120,.1);border:1px solid var(--line-gold);border-radius:14px;padding:10px 12px">
-        <span style="font-size:12.5px"><b>VIP sem anúncios:</b> Silver R$ 10/mês ou Gold R$ 25/90d.</span>
-        <button id="adVipBtn" type="button" class="bt p" style="padding:8px 14px">Ver planos</button>
+    <div id="adVideoActions">
+      <div id="adVipUpsell">
+        <span><b>Cansou de anúncios?</b> Remova todos por R$ 10/mês (R$ 0,33/dia) no Silver ou R$ 25/90 dias no Gold.</span>
+        <button id="adVipBtn" type="button">Quero VIP sem anúncios</button>
       </div>
       <button id="adVideoFechar" type="button" class="bt p" disabled style="padding:12px">Aguarde o tempo acabar…</button>
     </div>
@@ -259,45 +541,62 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   <button id="fecharPlanos" type="button" style="align-self:flex-start;color:var(--muted)">‹ Voltar</button>
   <h2>Planos AgoCine</h2>
   <div class="plano-card">
-    <b style="font-size:12px;color:var(--muted)">Silver • Mensal</b>
+    <b style="letter-spacing:.08em;font-size:12px;color:var(--muted);text-transform:uppercase">Silver • Mensal</b>
     <h2>R$ 10,00</h2>
-    <button type="button" class="bt p" data-assinar-pix="mensal" style="margin-top:8px">Assinar Silver via Pix</button>
+    <span style="color:var(--muted)">30 dias de acesso (R$ 0,33/dia)</span>
+    <ul class="plano-beneficios">
+      <li>✓ Zero anúncios e zero espera</li>
+      <li>✓ Maratona contínua sem interrupções</li>
+    </ul>
+    <button type="button" class="bt p" data-assinar-pix="mensal" style="margin-top:8px">Assinar Silver via Pix automático</button>
   </div>
   <div class="plano-card gold">
-    <b style="font-size:12px;color:var(--gold-soft)">Gold • 90 dias</b>
+    <b style="letter-spacing:.08em;font-size:12px;color:var(--gold-soft);text-transform:uppercase">Gold • Mais escolhido • Economize R$ 5</b>
     <h2 style="color:var(--gold-soft)">R$ 25,00</h2>
-    <button type="button" class="bt p" data-assinar-pix="trimestral" style="margin-top:8px">Assinar Gold via Pix</button>
+    <span style="color:#d8d5cc">90 dias de acesso (R$ 0,28/dia)</span>
+    <ul class="plano-beneficios">
+      <li>✓ Zero anúncios e zero espera</li>
+      <li>✓ Maratona contínua sem interrupções</li>
+      <li>✓ Melhor custo-benefício (sai mais barato que 3x Silver)</li>
+    </ul>
+    <button type="button" class="bt p" data-assinar-pix="trimestral" style="margin-top:8px">Assinar Gold via Pix automático</button>
   </div>
-  <p id="pixStatus" role="status" style="color:var(--gold-soft);font-size:13.5px"></p>
+
+  <p id="pixStatus" role="status" style="color:var(--gold-soft);font-size:13.5px;min-height:20px"></p>
+
   <div id="pixGeradoBox" hidden>
+    <b style="color:var(--gold-soft);font-size:14px">Pague o Pix para ativar seu VIP na hora</b>
     <img id="pixQrImg" alt="QR Code Pix" hidden>
     <div id="pixCopiaCola"></div>
     <button id="copiarPixGerado" type="button" class="bt p" style="padding:12px">Copiar Pix copia e cola</button>
   </div>
-  <p id="chave" style="user-select:all;word-break:break-all;background:var(--surface);padding:13px 16px;border-radius:12px;font-size:13px">6025eb2c-9f6a-4b52-a38e-cdaad765631d</p>
+
+  <p style="font-size:13px;color:var(--muted);margin-top:4px">Chave Pix (aleatória — apoio/manual):</p>
+  <p id="chave" style="user-select:all;word-break:break-all;background:var(--surface);border:1px solid var(--line);padding:13px 16px;border-radius:12px;font-size:13px">6025eb2c-9f6a-4b52-a38e-cdaad765631d</p>
   <button id="copiar" type="button" class="bt" style="padding:13px">Copiar chave Pix</button>
 </div>
 
 <div id="edperfil" class="modal" hidden>
-  <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:32px">Seu perfil</h2>
+  <h2>Seu perfil</h2>
   <label style="cursor:pointer;text-align:center;color:var(--muted);font-size:13px">
-    <span id="previa" style="display:grid;place-items:center;width:120px;height:120px;border-radius:24px;background:linear-gradient(135deg,var(--gold-soft),var(--gold)) center/cover;color:var(--gold-ink);font-size:44px;font-weight:800;margin-bottom:8px"></span>
+    <span id="previa" style="display:grid;place-items:center;width:120px;height:120px;border-radius:24px;background:linear-gradient(135deg,var(--gold-soft),var(--gold)) center/cover;color:var(--gold-ink);font-size:44px;font-weight:800;margin-bottom:8px;border:1px solid var(--line-gold)"></span>
     Trocar foto<input id="foto" type="file" accept="image/*" hidden>
   </label>
-  <input id="apelido" maxlength="20" placeholder="Seu nome" style="background:var(--surface);border:1px solid var(--line);padding:13px 16px;border-radius:12px;width:100%;max-width:320px;text-align:center">
+  <input id="apelido" maxlength="20" placeholder="Seu nome" aria-label="Seu nome" style="background:var(--surface);border:1px solid var(--line);padding:13px 16px;border-radius:12px;width:100%;max-width:320px;text-align:center">
   <button id="salvarPerfil" type="button" class="bt p" style="padding:12px 44px">Salvar</button>
-  <button id="pular" type="button" style="color:var(--muted)">Agora não</button>
+  <button id="pular" type="button" style="color:var(--muted);font-size:13.5px">Agora não</button>
 </div>
 
 <div id="login" class="modal">
   <h1>AGOCINE</h1>
   <div id="caixa">
-    <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:30px">Entrar</h2>
-    <input id="email" type="email" placeholder="E-mail">
-    <input id="senha" type="password" placeholder="Senha">
-    <button id="ver" type="button" style="align-self:flex-end;color:var(--muted);font-size:12.5px">Mostrar senha</button>
+    <h2>Entrar</h2>
+    <p style="color:var(--muted);font-size:13.5px">Acesse sua conta para assistir.</p>
+    <input id="email" type="email" placeholder="E-mail" aria-label="E-mail">
+    <input id="senha" type="password" placeholder="Senha" aria-label="Senha">
+    <button id="ver" type="button">Mostrar senha</button>
     <button id="entrar" type="button">Entrar</button>
-    <p id="msg" role="status" style="color:var(--muted);font-size:13.5px"></p>
+    <p id="msg" role="status"></p>
     <button id="abrirCadastro" type="button" style="border:1px solid var(--line);border-radius:999px;padding:11px;font-weight:700">Criar conta</button>
     <button id="esqueci" type="button" style="text-decoration:underline;padding:6px;color:var(--muted);font-size:13px">Esqueci minha senha</button>
     <button type="button" data-planos class="promo">Assine ou renove<small>Planos a partir de R$ 10,00</small></button>
@@ -307,47 +606,33 @@ Novos títulos adicionados com frequência para maratonar à vontade.
 <div id="cadastro" class="modal" hidden>
   <h1>AGOCINE</h1>
   <div id="caixaCadastro">
-    <button id="voltarLogin" type="button" style="align-self:flex-start;color:var(--muted)">‹ Voltar para entrar</button>
-    <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:30px">Criar conta</h2>
-    <input id="cadNome" type="text" maxlength="20" placeholder="Seu nome ou apelido (opcional)">
-    <input id="cadContato" type="email" autocomplete="email" placeholder="Seu melhor e-mail (para recuperar acesso)">
-    <input id="cadSenha" type="password" autocomplete="new-password" placeholder="Senha (mínimo 6 caracteres)">
-    <input id="cadSenha2" type="password" autocomplete="new-password" placeholder="Confirme a senha">
-    <div class="forca-wrap">
-      <div class="forca-barra"><i id="forcaFill"></i></div>
-      <span id="forcaTexto" class="forca-txt">Digite uma senha para avaliar a segurança</span>
+    <button id="voltarLogin" type="button" style="align-self:flex-start;color:var(--muted);font-size:13.5px">‹ Voltar para entrar</button>
+    <h2>Criar conta</h2>
+    <p style="color:var(--muted);font-size:13.5px">Informe seu e-mail ou celular, crie uma senha e escolha como confirmar.</p>
+    <input id="cadContato" type="text" inputmode="email" autocomplete="username" placeholder="E-mail ou celular (ex: 22999999999)" aria-label="E-mail ou celular">
+    <input id="cadSenha" type="password" autocomplete="new-password" placeholder="Senha (mínimo 6 caracteres)" aria-label="Senha">
+    <button id="verCad" type="button">Mostrar senha</button>
+    <div id="canalConfirmacao" role="group" aria-label="Confirmar por">
+      <button type="button" class="canal-btn on" data-canal="email">Confirmar por e-mail</button>
+      <button type="button" class="canal-btn" data-canal="zap">Confirmar no Zap</button>
     </div>
-    <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted);cursor:pointer">
-      <input id="cadTermos" type="checkbox" style="width:auto;margin-top:3px">
-      <span>Entendo que o acesso gratuito exibe anúncios e que a recuperação de senha é enviada para o e-mail cadastrado.</span>
-    </label>
-    <button id="cadastrar" type="button">Criar conta</button>
-    <p id="msgCad" role="status" style="color:var(--muted);font-size:13px"></p>
-  </div>
-</div>
-
-<div id="recuperar" class="modal" hidden>
-  <h1>AGOCINE</h1>
-  <div id="caixaRecuperar">
-    <button id="voltarRecuperar" type="button" style="align-self:flex-start;color:var(--muted)">‹ Voltar para entrar</button>
-    <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:30px">Recuperar conta</h2>
-    <div class="aviso-box">
-      <b>Como funciona a recuperação:</b>
-      <span>Enviamos um link oficial de redefinição de senha para o e-mail da conta. Se não chegar na caixa de entrada, peça para olhar Spam/Lixo eletrônico.</span>
-    </div>
-    <input id="recEmail" type="email" autocomplete="email" placeholder="E-mail cadastrado na conta">
-    <button id="enviarRecuperacao" type="button">Enviar link de recuperação</button>
-    <p id="msgRec" role="status" style="color:var(--muted);font-size:13px"></p>
-    <div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px;font-size:12.5px;color:var(--muted)">
-      <span>Perdeu o acesso ao e-mail ou pagou VIP e não entrou?</span>
-      <button id="copiarSuporte" type="button" class="bt" style="justify-self:start;padding:8px 14px">Copiar chave Pix / Dados para suporte</button>
+    <button id="cadastrar" type="button">Criar conta e confirmar</button>
+    <p id="msgCad" role="status"></p>
+    <div id="boxConfirmacao" hidden>
+      <b id="tituloConfirmacao" style="color:var(--gold-soft);font-size:14px"></b>
+      <p id="textoConfirmacao" style="color:var(--muted);font-size:13px"></p>
+      <div class="acoes-conf">
+        <a id="linkZapConfirmacao" class="bt p" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp para confirmar</a>
+        <button id="reenviarEmail" type="button" class="bt" hidden>Reenviar e-mail</button>
+        <button id="irEntrar" type="button" class="bt">Já confirmei, entrar</button>
+      </div>
     </div>
   </div>
 </div>
 
 <header>
   <h1>AGOCINE</h1>
-  <input id="busca" type="search" placeholder="Buscar filmes, séries e novelas">
+  <input id="busca" type="search" placeholder="Buscar filmes, séries e novelas" aria-label="Buscar filmes, séries e novelas">
   <button id="perfil" type="button" aria-label="Minha conta">A</button>
   <div id="menu" hidden>
     <b id="conta"></b>
@@ -364,17 +649,23 @@ Novos títulos adicionados com frequência para maratonar à vontade.
 <main>
   <button type="button" data-planos id="renovar" class="promo" hidden></button>
   <section id="hero"></section>
+  <section id="continuarSecao" class="secao-extra" hidden><h3>▶ Continuar assistindo</h3><p class="subtitulo-secao">Retome de onde você parou neste dispositivo.</p><div id="continuarFila" class="fila"></div></section>
+  <section id="historicoSecao" class="secao-extra" hidden><h3>◷ Assistidos recentemente</h3><div id="historicoFila" class="fila"></div></section>
   <div id="filas"></div>
   <p id="vazio" hidden></p>
-  <aside id="boxPublicidade" hidden>
+  <aside id="boxPublicidade" aria-label="Publicidade" hidden>
     <small style="opacity:.7;display:block;margin-bottom:6px">Publicidade</small>
-    <div id="slotPublicidade"><div id="container-94e8524b622bc7950ab227fbcfb673a6"></div></div>
+    <div id="slotPublicidade">
+      <div id="container-94e8524b622bc7950ab227fbcfb673a6"></div>
+    </div>
   </aside>
+  <footer id="rodape">AgoCine • Entretenimento com uma experiência feita para você<br><button type="button" id="abrirTermos">Termos de uso e privacidade</button><span>© <span id="anoAtual"></span> AgoCine</span></footer>
 </main>
 
 <section id="mural" hidden style="padding:14px 16px">
-  <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:32px">Mural</h2>
-  <input id="sugestao" maxlength="120" placeholder="Que vídeo você quer ver?" style="width:100%;background:var(--surface);border:1px solid var(--line);padding:13px 16px;border-radius:12px;margin:14px 0 10px">
+  <h2>Mural</h2>
+  <p style="color:var(--muted);font-size:13.5px">Sugira um vídeo e vote nos preferidos.</p>
+  <input id="sugestao" maxlength="120" placeholder="Que vídeo você quer ver?" aria-label="Sugestão" style="width:100%;background:var(--surface);border:1px solid var(--line);padding:13px 16px;border-radius:12px;margin:14px 0 10px">
   <button id="enviar" type="button" class="bt p" style="width:100%;padding:12px">Enviar sugestão</button>
   <p id="msgMural" role="status" style="padding:10px 0;color:var(--muted);font-size:13px"></p>
   <div id="ideias"></div>
@@ -386,42 +677,55 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   <button data-a="mural" type="button"><i>💬</i>Mural</button>
 </nav>
 
+<section id="termosModal" class="modal" hidden aria-label="Termos de uso e privacidade">
+  <div id="termosConteudo"><button type="button" id="fecharTermos" class="bt" style="justify-self:start">‹ Voltar</button><h2>Termos de uso e privacidade</h2>
+  <p>Ao utilizar o AgoCine, você concorda em usar o serviço de forma lícita e respeitar os direitos dos titulares dos conteúdos disponibilizados.</p>
+  <h3>Conta e segurança</h3><p>Você é responsável por manter a confidencialidade de sua senha e pelas atividades realizadas em sua conta. Não compartilhe suas credenciais.</p>
+  <h3>Conteúdo e disponibilidade</h3><p>Catálogo, imagens, vídeos e recursos podem mudar ou ficar temporariamente indisponíveis. O AgoCine deve disponibilizar somente conteúdos para os quais possua autorização ou licença adequada.</p>
+  <h3>Assinaturas e pagamentos</h3><p>Os benefícios VIP são liberados após confirmação do pagamento pelo sistema responsável. Não envie comprovantes ou dados bancários em áreas públicas.</p>
+  <h3>Dados e privacidade</h3><p>Dados de conta são tratados pelos serviços de autenticação e banco de dados configurados pela plataforma. O histórico e a lista salvos localmente podem permanecer apenas neste dispositivo. Para solicitações de privacidade ou suporte, utilize o canal oficial do AgoCine.</p>
+  <p style="color:var(--muted)">Este texto é uma informação inicial e não substitui uma política jurídica completa. Antes de publicar, inclua a identificação do responsável, contato, bases legais, prazos de retenção e procedimentos da LGPD.</p></div>
+</section>
+
 <div id="tela" hidden>
   <button id="voltar" type="button">‹ Voltar</button>
   <div id="midia"></div>
   <div class="bts" style="margin:12px 16px 0;justify-content:flex-start">
-    <button id="girar" type="button" class="bt">⤢ Girar / tela cheia</button>
-    <button id="zoomTela" type="button" class="bt">⛶ Preencher tela</button>
-  </div>
+  <button id="girar" type="button" class="bt">⤢ Girar / tela cheia</button>
+  <button id="zoomTela" type="button" class="bt">⛶ Preencher tela</button>
+</div>
   <div id="info"></div>
 </div>
 
 <script>
 const A="https://archive.org/";
-const STATE_KEY="agocine_state_v18";
+const STATE_KEY="agocine_state_v17";
 const AD_STATE_KEY="agocine_ad_lock_v1";
 const STATE_TTL_MS=30*60*1000;
 const AD_INVOKER_SRC="https://bancadeltempoidea.org/21/94e8524b622bc7950ab227fbcfb673a6";
 const AD_CONTAINER_ID="container-94e8524b622bc7950ab227fbcfb673a6";
+const AD_SPONSOR_URL="https://directyp.org/4/ae93bb7725144473ff19bb8fa326d306";
 const CRIAR_PIX_URL="https://pkcwhaiknefpqgwrzxhj.supabase.co/functions/v1/criar-pix";
 const SUPABASE_PUBLISHABLE_KEY="Sb_publishable_22nl4j39riUfLp2Y2qRRNQ_VxXNYTiv";
 
-let filmes=[], itemAtual=null, restauracaoPendente=null, restaurandoAgora=false;
-let tipo="Tudo", gen="Todos", aba="inicio";
-let lista=[];
-try{lista=JSON.parse(localStorage.getItem("agocine"))||[]}catch(_){}
+let filmes=[];
+let itemAtual=null;
+let restauracaoPendente=null;
+let restaurandoAgora=false;
 
 const $=s=>document.querySelector(s);
 const el=(tag,props={},...filhos)=>{const e=Object.assign(document.createElement(tag),props);e.append(...filhos);return e};
-const safeCssUrl=u=>encodeURI(String(u||"")).replace(/"/g,"%22");
+let lista=[],aba="inicio";
+try{lista=JSON.parse(localStorage.getItem("agocine"))||[]}catch(e){}
 const salvo=f=>lista.includes(f.id);
 const txtLista=f=>salvo(f)?"✓ Na minha lista":"+ Minha lista";
 const ehCapitulo=f=>f.tipo==="Séries"||f.tipo==="Novelas";
-const episodios=f=>filmes.filter(x=>x.tipo===f.tipo&&ehCapitulo(x)&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
 
 function carregarBannerDireto(alvoId="slotPublicidade"){
   if(window.__agocineVipAtivo)return;
-  if(!$("#login").hidden||!$("#cadastro").hidden)return;
+  const loginEl=document.getElementById("login");
+  const cadEl=document.getElementById("cadastro");
+  if((loginEl&&!loginEl.hidden)||(cadEl&&!cadEl.hidden))return;
   const host=document.getElementById(alvoId);
   const box=document.getElementById("boxPublicidade");
   if(!host)return;
@@ -431,21 +735,35 @@ function carregarBannerDireto(alvoId="slotPublicidade"){
     cont.id=AD_CONTAINER_ID;
     host.replaceChildren(cont);
   }
-  document.querySelectorAll('script[data-agocine-banner="1"]').forEach(s=>s.remove());
+  const antigo=document.querySelector('script[data-agocine-banner="1"]');
+  if(antigo)antigo.remove();
+
   const s=document.createElement("script");
   s.src=AD_INVOKER_SRC;
   s.async=true;
   s.setAttribute("data-cfasync","false");
   s.setAttribute("data-agocine-banner","1");
-  s.onload=()=>setTimeout(()=>{if(box)box.hidden=!(cont.children.length>0||cont.textContent.trim().length>0)},2500);
-  s.onerror=()=>{if(box)box.hidden=true};
+  s.onload=()=>{
+    setTimeout(()=>{
+      const tem=cont.children.length>0||cont.innerHTML.trim().length>0;
+      if(box)box.hidden=!tem;
+      if(host.id==="adBanner"&&!tem){
+        cont.innerHTML='<span style="color:var(--muted);font-size:13px">Patrocinador carregando…</span>';
+      }
+    },2500);
+  };
+  s.onerror=()=>{
+    if(box)box.hidden=true;
+  };
   host.appendChild(s);
 }
 window.carregarBannerDireto=carregarBannerDireto;
 
 function lerEstado(){
   try{
-    const st=JSON.parse(localStorage.getItem(STATE_KEY)||"null");
+    const raw=localStorage.getItem(STATE_KEY);
+    if(!raw)return null;
+    const st=JSON.parse(raw);
     if(!st?.ts||(Date.now()-st.ts)>STATE_TTL_MS)return null;
     return st;
   }catch(_){return null}
@@ -454,14 +772,27 @@ function salvarEstado(extra={}){
   if(restaurandoAgora)return;
   try{
     const atual=lerEstado()||{};
-    const v=$("#midia video");
+    const v=document.querySelector("#midia video");
     const vidTempo=(v&&Number.isFinite(v.currentTime)&&v.currentTime>2)?Math.floor(v.currentTime):(atual.vidTempo||0);
-    localStorage.setItem(STATE_KEY,JSON.stringify({
-      ts:Date.now(),aba,tipo,gen,busca:$("#busca")?.value||"",
-      scrollY:Math.round(window.scrollY||0),telaAberta:!$("#tela").hidden,
-      itemId:itemAtual?.id||null,vidId:v&&itemAtual?itemAtual.id:(atual.vidId||null),vidTempo,
-      avisoVisto:extra.avisoVisto??atual.avisoVisto??false
-    }));
+    const vidId=(v&&itemAtual)?itemAtual.id:(atual.vidId||null);
+    const next={
+      ts:Date.now(),
+      aba,
+      tipo,
+      gen,
+      busca:$("#busca")?.value||"",
+      scrollY:Math.round(window.scrollY||0),
+      telaAberta:!$("#tela").hidden,
+      itemId:itemAtual?.id||null,
+      vidId,
+      vidTempo,
+      avisoVisto:extra.avisoVisto ?? atual.avisoVisto ?? false
+    };
+    localStorage.setItem(STATE_KEY,JSON.stringify(next));
+    if(extra.adLock!==undefined){
+      if(extra.adLock)localStorage.setItem(AD_STATE_KEY,JSON.stringify(extra.adLock));
+      else localStorage.removeItem(AD_STATE_KEY);
+    }
   }catch(_){}
 }
 
@@ -470,59 +801,107 @@ function botaoLista(f){
     className:"bt",textContent:txtLista(f),type:"button",
     onclick:e=>{
       lista=salvo(f)?lista.filter(i=>i!==f.id):[...lista,f.id];
-      try{localStorage.setItem("agocine",JSON.stringify(lista))}catch(_){}
+      try{localStorage.setItem("agocine",JSON.stringify(lista))}catch(x){}
       e.target.textContent=txtLista(f);
       desenhar();
     }
   });
 }
-function card(f){
-  return el("button",{className:"card",type:"button",onclick:()=>abrir(f)},
-    el("img",{src:f.capa,alt:f.nome,loading:"lazy"}),f.nome,el("small",{textContent:f.info||""}));
+const episodios=f=>filmes.filter(x=>x.tipo===f.tipo&&ehCapitulo(x)&&x.nome===f.nome).sort((a,b)=>(a.temp||1)-(b.temp||1)||(a.ep||0)-(b.ep||0));
+const PROGRESS_KEY="agocine_watch_progress_v1";
+function lerProgresso(){try{return JSON.parse(localStorage.getItem(PROGRESS_KEY))||{}}catch(_){return {}}}
+function gravarProgresso(id,tempo,duracao){if(!id||!Number.isFinite(tempo)||!Number.isFinite(duracao)||duracao<1)return;const p=lerProgresso();p[id]={tempo,duracao,at:Date.now()};try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(p))}catch(_){}}
+function card(f,comProgresso=false){
+  const filhos=[el("img",{src:f.capa,alt:"Capa de "+f.nome,loading:"lazy"}),f.nome,el("small",{textContent:f.info||""})];
+  if(comProgresso){const p=lerProgresso()[f.id];if(p?.duracao){const barra=el("div",{className:"barra-progresso"},el("span"));barra.firstChild.style.width=Math.min(100,Math.max(0,p.tempo/p.duracao*100))+"%";filhos.splice(1,0,barra)}}
+  return el("button",{className:"card",type:"button",onclick:()=>abrir(f,{tempoSalvo:comProgresso?(lerProgresso()[f.id]?.tempo||0):0})},...filhos);
+}
+function desenharHistorico(){
+  const p=lerProgresso(),itens=Object.entries(p).filter(([id,v])=>v&&v.duracao&&v.tempo>5).sort((a,b)=>(b[1].at||0)-(a[1].at||0)).map(([id])=>filmes.find(f=>f.id===id)).filter(Boolean);
+  const continuar=itens.filter(f=>{const v=p[f.id];return v&&v.tempo/v.duracao<.95});
+  const recentes=itens.slice(0,12);
+  $("#continuarSecao").hidden=!continuar.length;$("#continuarFila").replaceChildren(...continuar.slice(0,12).map(f=>card(f,true)));
+  $("#historicoSecao").hidden=!recentes.length;$("#historicoFila").replaceChildren(...recentes.map(f=>card(f,true)));
 }
 
+function temAdBloqueioAtivo(){
+  if(window.__agocineVipAtivo)return false;
+  try{
+    const raw=localStorage.getItem(AD_STATE_KEY);
+    if(!raw)return false;
+    const d=JSON.parse(raw);
+    return !!(d&&d.expiraEm&&d.expiraEm>Date.now());
+  }catch(_){return false}
+}
 function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
   itemAtual=f;
   window.__agocineItemAtual=f;
+  const bloquearAutoPlay=temAdBloqueioAtivo();
   if(!ignorarAd)window.AgoCineAds?.onCliqueFilme();
   let m;
   if(f.video){
-    const bloqueado=!!window.__agocineAdLockActive;
-    m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,muted:bloqueado,preload:"metadata"});
-    try{m.setAttribute("x-webkit-airplay","allow");m.disableRemotePlayback=false;}catch(_){}
-    if(bloqueado){m.volume=0;m.dataset.prevMuted="0";m.dataset.prevVolume="1"}
+    m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,autoplay:!tempoSalvo&&!bloquearAutoPlay});
     if(tempoSalvo>2){
-      const aplicar=()=>{if(m.duration&&tempoSalvo<m.duration-5)m.currentTime=tempoSalvo};
-      m.readyState>=1?aplicar():m.addEventListener("loadedmetadata",aplicar,{once:true});
+      const aplicar=()=>{
+        if(m.duration&&tempoSalvo<m.duration-5)m.currentTime=tempoSalvo;
+        m.play?.().catch(()=>{});
+      };
+      if(m.readyState>=1)aplicar();
+      else m.addEventListener("loadedmetadata",aplicar,{once:true});
     }
-    m.addEventListener("timeupdate",()=>salvarEstado(),{passive:true});
+    m.addEventListener("timeupdate",()=>{salvarEstado();gravarProgresso(f.id,m.currentTime,m.duration);if(m.duration&&m.currentTime/m.duration>.97){const p=lerProgresso();delete p[f.id];try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(p))}catch(_){}}},{passive:true});
+    m.onerror=()=>$("#info").append(el("p",{textContent:"O vídeo não carregou. Confira sua internet e abra de novo."}));
   }else{
-    m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
+    m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
   }
   $("#midia").replaceChildren(m);
-  $("#info").replaceChildren(el("h2",{textContent:f.nome}),el("p",{textContent:f.info||""}),el("p",{textContent:f.desc||""}),botaoLista(f));
+  const abas=el("div",{className:"bts"});
+  if(f.trecho){
+    const trocar=(novo,b)=>{$("#midia").replaceChildren(novo);[...abas.children].forEach(x=>x.classList.toggle("p",x===b))};
+    const um=el("button",{className:"bt p",type:"button",textContent:"Principal",onclick:()=>trocar(m,um)});
+    const dois=el("button",{className:"bt",type:"button",textContent:"Trecho",onclick:()=>{
+      m.pause?.();
+      trocar(f.trecho.video?el("video",{src:f.trecho.video,controls:true,playsInline:true}):el("iframe",{src:f.trecho.embed,allow:"autoplay; fullscreen; encrypted-media",allowFullscreen:true,title:"Trecho"}),dois);
+    }});
+    abas.append(um,dois);
+  }
+  const avaliacaoKey="agocine_rating_"+f.id;
+  let nota=Number(localStorage.getItem(avaliacaoKey)||0);
+  const avaliacao=el("div",{className:"avaliacao"},el("b",{textContent:"Sua avaliação:"}));
+  for(let n=1;n<=5;n++){const estrela=el("button",{type:"button",textContent:"★",className:n<=nota?"on":"",title:"Avaliar com "+n+" estrelas","aria-label":"Avaliar com "+n+" estrelas",onclick:()=>{nota=n;try{localStorage.setItem(avaliacaoKey,String(n))}catch(_){};[...avaliacao.querySelectorAll("button")].forEach((b,i)=>b.classList.toggle("on",i<n));}});avaliacao.append(estrela)}
+  const atores=Array.isArray(f.atores)?f.atores.join(", "):(f.atores||f.elenco||"");
+  const meta=el("p",{className:"metadados",textContent:[f.ano,f.classificacao,atores?"Elenco: "+atores:""].filter(Boolean).join(" • ")});
+  $("#info").replaceChildren(abas,el("h2",{textContent:f.nome}),el("p",{textContent:f.info||""}),meta,el("p",{textContent:f.desc||""}),avaliacao,botaoLista(f));
   if(ehCapitulo(f)){
     const eps=episodios(f);let t=0;
+    const rotuloGrupo=f.tipo==="Novelas"?"Fase ":"Temporada ";
+    const rotuloItem=f.tipo==="Novelas"?"Capítulo ":"Episódio ";
     for(const x of eps){
-      if((x.temp||1)!==t){t=x.temp||1;$("#info").append(el("h3",{textContent:(f.tipo==="Novelas"?"Fase ":"Temporada ")+t}))}
-      $("#info").append(el("button",{className:"bt"+(x.id===f.id?" p":""),type:"button",textContent:x.ep?"Episódio "+x.ep:x.nome,onclick:()=>abrir(x,{push:false})}));
+      if((x.temp||1)!==t){t=x.temp||1;$("#info").append(el("h3",{textContent:rotuloGrupo+t}))}
+      $("#info").append(el("button",{
+        className:"bt"+(x.id===f.id?" p":""),type:"button",
+        textContent:x.ep?rotuloItem+x.ep:x.nome,
+        onclick:()=>abrir(x,{push:false})
+      }));
     }
   }
   $("#tela").hidden=false;
-  window.AgoCineCast?.syncButton?.();
   salvarEstado();
   if(push)history.pushState({player:1},"");
   if(!ignorarAd)window.AgoCineAds?.onAbrirFilme();
 }
 function fechar(){
   window.AgoCineAds?.onFecharFilme();
-  itemAtual=null;window.__agocineItemAtual=null;
-  $("#tela").hidden=true;$("#midia").replaceChildren();
+  itemAtual=null;
+  window.__agocineItemAtual=null;
+  $("#tela").hidden=true;
+  $("#midia").replaceChildren();
   salvarEstado();
 }
 $("#voltar").onclick=()=>{fechar();if(history.state?.player)history.back()};
 window.addEventListener("popstate",()=>{if(!$("#tela").hidden)fechar()});
 
+let tipo="Tudo",gen="Todos";
 function chips(alvo,nomes,atual,escolher){
   $(alvo).replaceChildren(...nomes.map(n=>el("button",{textContent:n,type:"button",className:n===atual?"on":"",onclick:()=>{escolher(n);desenhar();salvarEstado()}})));
 }
@@ -530,19 +909,21 @@ function desenhar(){
   chips("#tipos",["Tudo","Filmes","Séries","Novelas"],tipo,n=>tipo=n);
   chips("#generos",["Todos","Em Alta","Ficção Científica","Ação","Aventura","Comédia","Terror","Drama","Romance","Animação"].filter(g=>g==="Todos"||filmes.some(f=>f.gen?.includes(g))),gen,n=>gen=n);
   const q=$("#busca").value.trim().toLowerCase();
-  const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen?.includes(gen)));
+  const vis=filmes.filter(f=>{const texto=[f.nome,f.info,f.desc,f.tipo,f.ano,f.atores,f.elenco,...(Array.isArray(f.gen)?f.gen:[])].filter(Boolean).join(" ").toLowerCase();return (aba==="inicio"||salvo(f))&&texto.includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen?.includes(gen));});
   $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
   const unicos=vis.filter((f,i)=>!ehCapitulo(f)||vis.findIndex(x=>x.tipo===f.tipo&&ehCapitulo(x)&&x.nome===f.nome)===i).map(f=>ehCapitulo(f)?(episodios(f)[0]||f):f);
-  $("#filas").replaceChildren(el("div",{className:"grade"},...unicos.map(card)));
+  const ordenados=[...unicos].sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+  $("#filas").replaceChildren(el("div",{className:"grade"},...ordenados.map(card)));
+  desenharHistorico();
   $("#vazio").hidden=vis.length>0;
-  $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia.";
+  $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia. Abra um título e toque em + Minha lista.";
   if(!window.__agocineVipAtivo)carregarBannerDireto("slotPublicidade");
 }
 $("#busca").oninput=()=>{desenhar();salvarEstado()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   aba=b.dataset.a;
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
-  desenhar();scrollTo({top:0,behavior:"smooth"});salvarEstado();
+  desenhar();scrollTo(0,0);salvarEstado();
 });
 
 window.restaurarEstadoAgoCine=function(){
@@ -553,33 +934,43 @@ window.restaurarEstadoAgoCine=function(){
   tipo=["Tudo","Filmes","Séries","Novelas"].includes(st.tipo)?st.tipo:"Tudo";
   gen=st.gen||"Todos";
   if(st.busca)$("#busca").value=st.busca;
+
   const isMural=aba==="mural";
   document.body.classList.toggle("nomural",isMural);
   $("#mural").hidden=!isMural;
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.a===aba));
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.a===aba));
   desenhar();
+
   if(st.telaAberta&&st.itemId){
     const alvo=filmes.find(x=>x.id===st.itemId);
     if(alvo){
-      const precisaAd=(()=>{
-        if(window.__agocineVipAtivo)return false;
-        try{
-          const adSt=JSON.parse(localStorage.getItem(AD_STATE_KEY)||"null");
-          if(adSt?.pendingUntil&&adSt.pendingUntil>Date.now())return true;
-          if(!adSt?.lastCompletedAt)return true;
-          return (Date.now()-adSt.lastCompletedAt)>=10*60*1000;
-        }catch(_){return true}
-      })();
-      abrir(alvo,{push:false,ignorarAd:!precisaAd,tempoSalvo:st.vidId===alvo.id?(st.vidTempo||0):0});
+      const tempo=(st.vidId===alvo.id)?(st.vidTempo||0):0;
+      abrir(alvo,{push:false,ignorarAd:true,tempoSalvo:tempo});
     }
   }
-  if(!isMural&&$("#tela").hidden&&(Number(st.scrollY)||0)>0){
-    setTimeout(()=>window.scrollTo({top:Number(st.scrollY)||0,behavior:"instant"}),250);
+
+  const y=Number(st.scrollY)||0;
+  if(!isMural&&$("#tela").hidden&&y>0){
+    [120,450,1000,1800].forEach(ms=>{
+      setTimeout(()=>{
+        if(Math.abs(window.scrollY-y)>45)window.scrollTo({top:y,behavior:"instant"});
+      },ms);
+    });
   }
   restauracaoPendente=null;
-  setTimeout(()=>{restaurandoAgora=false},500);
+  setTimeout(()=>{restaurandoAgora=false},1900);
 };
-window.safeCssUrl=safeCssUrl;
+
+let scrollTimer=null;
+window.addEventListener("scroll",()=>{
+  clearTimeout(scrollTimer);
+  scrollTimer=setTimeout(()=>salvarEstado(),180);
+},{passive:true});
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden")salvarEstado();
+  else if(filmes.length)window.restaurarEstadoAgoCine();
+});
+window.addEventListener("pagehide",()=>salvarEstado());
 </script>
 
 <script type="module">
@@ -594,225 +985,471 @@ const el=(tag,props={},...filhos)=>{const e=Object.assign(document.createElement
 const msg=(t,erro)=>{$("#msg").textContent=t;$("#msg").style.color=erro?"#e08a8a":""};
 auth.languageCode="pt-BR";
 
-const VIDEO_AD_SECONDS=30, AD_INTERVAL_MS=10*60*1000;
-let sessaoVipAtiva=false, playerAdTimer=null, countdownTimer=null, ultimoCliqueAnuncio=0, adLockActive=false, pixPollTimer=null, relogio=null, chavePerfil="", perfil={}; window.__agocineAdLockActive=false;
-
-const toDateSafe=v=>{if(!v)return null;if(typeof v.toDate==="function")return v.toDate();const d=new Date(v);return Number.isNaN(d.getTime())?null:d};
-const pararTimersFilme=()=>{clearInterval(playerAdTimer);playerAdTimer=null};
-const limparCountdown=()=>{clearInterval(countdownTimer);countdownTimer=null};
-
-const CUSTOM_AD_VIDEO_SRC="video_1.mp4";
-function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
-  if(sessaoVipAtiva){onDone?.();return}
-  const modal=$("#adVideoModal"), timerEl=$("#adVideoTimer"), btnFechar=$("#adVideoFechar");
-  const player=$("#adVideoPlayer"), fallback=$("#adVideoFallback");
-  adLockActive=true; window.__agocineAdLockActive=true;
+const SOCIALBAR_SCRIPT_SRC="";
+const VIDEO_AD_URLS=[];
+const VIP_PROMO_IMAGE="vip-promo.png";
+const VIDEO_AD_SECONDS=15;
+const AD_INTERVAL_MS=15*60*1000;
+const VAST_TAG_URL="COLE_AQUI_SUA_TAG_VAST";
+async function resolverVideoVast(tagUrl,timeoutMs=4500){
+  if(!tagUrl||tagUrl.startsWith("COLE_AQUI_"))return null;
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
   try{
-    const cur=JSON.parse(localStorage.getItem(AD_STATE_KEY)||"null")||{};
-    if(!cur.pendingUntil||cur.pendingUntil<=Date.now()){
-      localStorage.setItem(AD_STATE_KEY,JSON.stringify({pendingUntil:Date.now()+segundos*1000,lastCompletedAt:cur.lastCompletedAt||0}));
+    const res=await fetch(tagUrl,{signal:ctrl.signal,mode:"cors"});
+    if(!res.ok)return null;
+    const xmlText=await res.text();
+    const doc=new DOMParser().parseFromString(xmlText,"text/xml");
+    const files=[...doc.querySelectorAll("MediaFile")];
+    const preferido=
+      files.find(el=>/mp4/i.test(el.getAttribute("type")||""))||
+      files.find(el=>/video\//i.test(el.getAttribute("type")||""));
+    const url=preferido?.textContent?.trim();
+    return url||null;
+  }catch(_){
+    return null;
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+let sessaoVipAtiva=false;
+let playerAdTimer=null;
+let countdownTimer=null;
+let ultimoCliqueAnuncio=0;
+let adLockActive=false;
+let adOnComplete=null;
+let pixPollTimer=null;
+const AD_LOCK_KEY="agocine_ad_lock_v1";
+function salvarAdLock(restante,itemId=null){
+  try{
+    if(restante>0){
+      localStorage.setItem(AD_LOCK_KEY,JSON.stringify({expiraEm:Date.now()+restante*1000,itemId}));
+    }else{
+      localStorage.removeItem(AD_LOCK_KEY);
     }
   }catch(_){}
-  btnFechar.disabled=true; btnFechar.textContent="Aguarde o tempo acabar…";
+}
+function lerAdLock(){
+  try{
+    const raw=localStorage.getItem(AD_LOCK_KEY);
+    if(!raw)return null;
+    const d=JSON.parse(raw);
+    if(!d||!d.expiraEm)return null;
+    const rest=Math.ceil((d.expiraEm-Date.now())/1000);
+    if(rest<=0){localStorage.removeItem(AD_LOCK_KEY);return null}
+    return {restante:rest,itemId:d.itemId||null};
+  }catch(_){return null}
+}
+
+function injectAdScript(src,{forceReload=false}={}){
+  if(!src||src.startsWith("COLE_AQUI_"))return false;
+  if(forceReload){
+    document.querySelectorAll(`script[data-adsterra-src="${src}"]`).forEach(el=>el.remove());
+  }else if(document.querySelector(`script[data-adsterra-src="${src}"]`)){
+    return true;
+  }
+  const s=document.createElement("script");
+  s.src=src;
+  s.async=true;
+  s.setAttribute("data-cfasync","false");
+  s.setAttribute("data-adsterra-src",src);
+  document.body.appendChild(s);
+  return true;
+}
+function removeAdScripts(){
+  document.querySelectorAll("script[data-adsterra-src],script[data-agocine-banner='1']").forEach(el=>el.remove());
+}
+function pararTimersFilme(){
+  clearInterval(playerAdTimer);
+  playerAdTimer=null;
+}
+function limparCountdown(){
+  clearInterval(countdownTimer);
+  countdownTimer=null;
+}
+function pararPollingPix(){
+  clearInterval(pixPollTimer);
+  pixPollTimer=null;
+}
+function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
+  if(sessaoVipAtiva){onDone?.();return}
+  const modal=$("#adVideoModal");
+  const player=$("#adVideoPlayer");
+  const fallback=$("#adVideoFallback");
+  const timerEl=$("#adVideoTimer");
+  const btnFechar=$("#adVideoFechar");
+
+  adLockActive=true;
+  adOnComplete=onDone||null;
+  btnFechar.disabled=true;
+  btnFechar.textContent="Aguarde o tempo acabar…";
   modal.hidden=false;
-  if(player&&CUSTOM_AD_VIDEO_SRC){
+  let pausados=[];
+  setTimeout(()=>{if(!adLockActive)return;pausados=[...document.querySelectorAll("#midia video,#midia iframe")].map(m=>{const src=m.getAttribute("src");m.pause?.();m.removeAttribute("src");if(m.load)m.load();return [m,src]})},0);
+
+  let restante=segundos;
+  salvarAdLock(restante,window.__agocineItemAtual?.id||null);
+  timerEl.textContent="Aguarde "+restante+"s";
+
+  const promoCard=$("#adPromoCard");
+  const promoImg=$("#adPromoImg");
+  const promoBadge=$("#adPromoBadge");
+  const bannerBox=$("#adBanner");
+
+  const atualizarBadgePromo=(seg)=>{
+    if(promoBadge){
+      promoBadge.textContent=seg>0?("Patrocinador ativo • "+seg+"s"):"Patrocinador liberado";
+    }
+  };
+
+  const aplicarMidia=(urlMidia)=>{
+    if(!adLockActive)return;
+    if(urlMidia){
+      fallback.hidden=true;
+      player.hidden=false;
+      player.src=urlMidia;
+      player.currentTime=0;
+      player.play?.().catch(()=>{});
+    }else{
+      player.pause?.();
+      player.removeAttribute("src");
+      player.hidden=true;
+      fallback.hidden=false;
+      atualizarBadgePromo(restante);
+      if(promoImg&&VIP_PROMO_IMAGE){
+        promoCard.hidden=false;
+        bannerBox.hidden=true;
+        promoImg.onerror=()=>{
+          promoCard.hidden=true;
+          bannerBox.hidden=false;
+          window.carregarBannerDireto?.("adBanner");
+        };
+        promoImg.onload=()=>{
+          promoCard.hidden=false;
+          bannerBox.hidden=true;
+        };
+        promoImg.src=VIP_PROMO_IMAGE;
+      }else{
+        if(promoCard)promoCard.hidden=true;
+        bannerBox.hidden=false;
+        window.carregarBannerDireto?.("adBanner");
+      }
+    }
+  };
+
+  const mp4Fallback=Array.isArray(VIDEO_AD_URLS)&&VIDEO_AD_URLS.length
+    ?VIDEO_AD_URLS[Math.floor(Math.random()*VIDEO_AD_URLS.length)]
+    :"";
+
+  if(VAST_TAG_URL&&!VAST_TAG_URL.startsWith("COLE_AQUI_")){
     fallback.hidden=true;
     player.hidden=false;
-    const pausarMidiaFilme=()=>{
-      document.querySelectorAll("video").forEach(v=>{
-        if(v.id==="adVideoPlayer")return;
-        try{
-          v.dataset.prevMuted=v.muted?"1":"0";
-          v.dataset.prevVolume=String(v.volume??1);
-          v.muted=true;
-          v.volume=0;
-          v.pause();
-        }catch(_){}
-      });
-      document.querySelectorAll("iframe").forEach(fr=>{
-        try{
-          if(fr.closest("#adVideoModal"))return;
-          if(!fr.dataset.origSrc&&fr.src&&fr.src!=="about:blank")fr.dataset.origSrc=fr.src;
-          if(!fr.dataset.origAllow)fr.dataset.origAllow=fr.allow||"";
-          fr.dataset.pausedByAd="1";
-          fr.allow="";
-          fr.src="about:blank";
-          try{fr.contentWindow?.postMessage?.('{"event":"command","func":"pauseVideo","args":""}',"*")}catch(_){}
-        }catch(_){}
-      });
-    };
-    pausarMidiaFilme();
-    if(!window.__agocineAdPlayGuard){
-      window.__agocineAdPlayGuard=true;
-      document.addEventListener("play",ev=>{
-        if(window.__agocineAdLockActive&&ev.target&&ev.target.id!=="adVideoPlayer"){
-          try{ev.target.muted=true;ev.target.volume=0;ev.target.pause()}catch(_){}
-        }
-      },true);
-      document.addEventListener("volumechange",ev=>{
-        if(window.__agocineAdLockActive&&ev.target&&ev.target.id!=="adVideoPlayer"){
-          try{if(!ev.target.muted){ev.target.muted=true;ev.target.volume=0}}catch(_){}
-        }
-      },true);
-      setInterval(()=>{
-        if(!window.__agocineAdLockActive)return;
-        document.querySelectorAll("video").forEach(v=>{
-          if(v.id==="adVideoPlayer")return;
-          try{v.muted=true;v.volume=0;if(!v.paused)v.pause()}catch(_){}
-        });
-        document.querySelectorAll("iframe[data-paused-by-ad='1']").forEach(fr=>{
-          try{if(fr.src!=="about:blank")fr.src="about:blank"}catch(_){}
-        });
-      },400);
-    }
-    player.loop=false;
-    player.muted=false;
-    player.volume=1;
-    player.src=CUSTOM_AD_VIDEO_SRC;
-    player.currentTime=0;
-    player.play?.().catch(()=>{
-      player.muted=true;
-      player.play?.().catch(()=>{
-        player.hidden=true;
-        fallback.hidden=false;
-        window.carregarBannerDireto?.("adBanner");
-      });
+    resolverVideoVast(VAST_TAG_URL).then(vastUrl=>{
+      if(!adLockActive)return;
+      aplicarMidia(vastUrl||mp4Fallback);
     });
-    const unmuteOnTap=()=>{player.muted=false;player.volume=1;player.play?.().catch(()=>{})};
-    modal.addEventListener("pointerdown",unmuteOnTap,{once:true});
   }else{
-    fallback.hidden=false;
-    window.carregarBannerDireto?.("adBanner");
+    aplicarMidia(mp4Fallback);
   }
-  let restante=segundos;
-  timerEl.textContent="Aguarde "+restante+"s";
+
   limparCountdown();
   countdownTimer=setInterval(()=>{
     restante--;
-    if(restante>0)timerEl.textContent="Aguarde "+restante+"s";
-    else{limparCountdown();timerEl.textContent="Liberado";btnFechar.disabled=false;btnFechar.textContent="Continuar para o vídeo"}
+    if(restante>0){
+      salvarAdLock(restante,window.__agocineItemAtual?.id||null);
+      timerEl.textContent="Aguarde "+restante+"s";
+      atualizarBadgePromo(restante);
+    }else{
+      salvarAdLock(0);
+      limparCountdown();
+      timerEl.textContent="Liberado";
+      btnFechar.disabled=false;
+      btnFechar.textContent="Continuar para o vídeo";
+    }
   },1000);
-  $("#adVipBtn").onclick=()=>{$("#planos").hidden=false};
+
+  const btnVip=$("#adVipBtn");
+  if(btnVip){
+    btnVip.onclick=()=>{
+      $("#planos").hidden=false;
+    };
+  }
   btnFechar.onclick=()=>{
     if(btnFechar.disabled)return;
-    adLockActive=false; window.__agocineAdLockActive=false; limparCountdown();
-    try{localStorage.setItem(AD_STATE_KEY,JSON.stringify({pendingUntil:0,lastCompletedAt:Date.now()}))}catch(_){}
-    if(player){player.pause?.();player.removeAttribute("src");player.load?.()}
+    adLockActive=false;
+    salvarAdLock(0);
+    limparCountdown();
+    player.pause?.();
+    player.removeAttribute("src");
     modal.hidden=true;
-    document.querySelectorAll("iframe[data-paused-by-ad='1']").forEach(fr=>{
-      try{
-        if(fr.dataset.origAllow)fr.allow=fr.dataset.origAllow;
-        if(fr.dataset.origSrc)fr.src=fr.dataset.origSrc;
-        delete fr.dataset.pausedByAd;
-      }catch(_){}
-    });
-    document.querySelectorAll("video").forEach(v=>{
-      if(v.id==="adVideoPlayer")return;
-      try{
-        v.muted=v.dataset.prevMuted==="1";
-        const vol=Number(v.dataset.prevVolume);
-        if(Number.isFinite(vol))v.volume=Math.max(0,Math.min(1,vol));
-        if(v.closest("#midia"))v.pause?.();
-      }catch(_){}
-    });
     window.carregarBannerDireto?.("slotPublicidade");
-    window.AgoCineCast?.syncButton?.();
-    onDone?.();
+    pausados.forEach(([m,src])=>{if(src){m.src=src;m.play?.().catch(()=>{})}});
+    const cb=adOnComplete;
+    adOnComplete=null;
+    cb?.();
   };
 }
+document.addEventListener("keydown",e=>{
+  if(adLockActive&&e.key==="Escape"){e.preventDefault();e.stopPropagation()}
+},true);
 
+function iniciarTimersFilme(){
+  pararTimersFilme();
+  if(sessaoVipAtiva)return;
+  playerAdTimer=setInterval(()=>{
+    if(sessaoVipAtiva||adLockActive||$("#tela").hidden)return;
+    abrirVideoAdObrigatorio(null,{segundos:VIDEO_AD_SECONDS});
+  },AD_INTERVAL_MS);
+}
 window.AgoCineAds={
   setVip(isVip){
-    sessaoVipAtiva=!!isVip; window.__agocineVipAtivo=sessaoVipAtiva;
-    if(sessaoVipAtiva){pararTimersFilme();limparCountdown();adLockActive=false;$("#adVideoModal").hidden=true;$("#boxPublicidade").hidden=true}
-    else{$("#boxPublicidade").hidden=false;window.carregarBannerDireto?.("slotPublicidade")}
+    sessaoVipAtiva=!!isVip;
+    window.__agocineVipAtivo=sessaoVipAtiva;
+    if(sessaoVipAtiva){
+      removeAdScripts();
+      pararTimersFilme();
+      limparCountdown();
+      adLockActive=false;
+      $("#adVideoModal").hidden=true;
+      $("#boxPublicidade").hidden=true;
+    }else{
+      $("#boxPublicidade").hidden=false;
+      window.carregarBannerDireto?.("slotPublicidade");
+    }
   },
   onCliqueFilme(){
     if(sessaoVipAtiva)return;
-    const agora=Date.now(); if(agora-ultimoCliqueAnuncio<1500)return;
-    ultimoCliqueAnuncio=agora; abrirVideoAdObrigatorio(null,{segundos:VIDEO_AD_SECONDS});
+    const agora=Date.now();
+    if(agora-ultimoCliqueAnuncio<1500)return;
+    ultimoCliqueAnuncio=agora;
+    abrirVideoAdObrigatorio(null,{segundos:VIDEO_AD_SECONDS});
   },
-  onAbrirFilme(){pararTimersFilme();if(!sessaoVipAtiva)playerAdTimer=setInterval(()=>{if(!sessaoVipAtiva&&!adLockActive&&!$("#tela").hidden)abrirVideoAdObrigatorio(null,{segundos:VIDEO_AD_SECONDS})},AD_INTERVAL_MS)},
-  onFecharFilme(){pararTimersFilme()}
+  onAbrirFilme(){iniciarTimersFilme()},
+  onFecharFilme(){pararTimersFilme()},
+  retomarSePendente(){
+    if(sessaoVipAtiva)return false;
+    const lock=lerAdLock();
+    if(lock){
+      abrirVideoAdObrigatorio(null,{segundos:lock.restante});
+      return true;
+    }
+    return false;
+  }
 };
 
-function calcularVip(dados,agora=new Date()){
-  const fim=toDateSafe(dados.validade), vipAte=toDateSafe(dados.vipAte), expiraEm=toDateSafe(dados.expiraEm);
-  const ativoFlag=dados.ativo!==false;
-  const candidatos=[ativoFlag?expiraEm:null,vipAte,fim].filter(Boolean).sort((a,b)=>b-a);
-  const refData=candidatos[0]||null;
-  return {ativo:!!(refData&&refData>agora),refData,teveAntes:!!(expiraEm||vipAte||(fim&&fim.getTime()>0))};
+function iniciarPollingPix(uid,inicioMs){
+  pararPollingPix();
+  let tentativas=0;
+  pixPollTimer=setInterval(async()=>{
+    tentativas++;
+    if(tentativas>120){pararPollingPix();return}
+    try{
+      const snap=await getDoc(doc(db,"acessos",uid));
+      if(!snap.exists())return;
+      const d=snap.data();
+      const atualizado=toDateSafe(d.atualizadoEm);
+      const expira=toDateSafe(d.expiraEm)||toDateSafe(d.vipAte)||toDateSafe(d.validade);
+      if(d.ativo===true&&expira&&expira>new Date()&&(!atualizado||atualizado.getTime()>=inicioMs-5000)){
+        pararPollingPix();
+        $("#pixStatus").textContent="Pagamento confirmado! VIP ativado na sua conta.";
+        window.AgoCineAds?.setVip(true);
+        if(auth.currentUser)carregar(auth.currentUser);
+      }
+    }catch(_){}
+  },5000);
+}
+
+document.querySelectorAll("[data-assinar-pix]").forEach(btn=>{
+  btn.onclick=async()=>{
+    const u=auth.currentUser;
+    if(!u||!u.uid){
+      $("#pixStatus").textContent="Faça login antes de gerar o Pix automático.";
+      $("#planos").hidden=true;
+      $("#login").hidden=false;
+      return;
+    }
+    const plano=btn.dataset.assinarPix||"mensal";
+    btn.disabled=true;
+    $("#pixStatus").textContent="Gerando QR Code Pix…";
+    try{
+      const resp=await fetch(CRIAR_PIX_URL,{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "apikey":SUPABASE_PUBLISHABLE_KEY,
+          "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+        },
+        body:JSON.stringify({uid:u.uid,email:u.email||"",plano})
+      });
+      const rawText=await resp.text();
+      let data=null;
+      try{data=rawText?JSON.parse(rawText):null}catch(_){}
+      if(!resp.ok||!data?.qr_code){
+        const detalhe=data?.error||data?.message||rawText||`HTTP ${resp.status}`;
+        throw new Error(`(${resp.status}) ${detalhe}`);
+      }
+      $("#pixGeradoBox").hidden=false;
+      $("#pixCopiaCola").textContent=data.qr_code;
+      const img=$("#pixQrImg");
+      if(data.qr_code_base64){
+        img.src="data:image/png;base64,"+data.qr_code_base64;
+        img.hidden=false;
+      }else{
+        img.hidden=true;
+      }
+      $("#pixStatus").textContent="Pix gerado! Aguardando confirmação automática do pagamento…";
+      iniciarPollingPix(u.uid,Date.now());
+    }catch(err){
+      $("#pixStatus").textContent="Erro: "+(err?.message||"falha ao gerar Pix.");
+    }finally{
+      btn.disabled=false;
+    }
+  };
+});
+
+$("#copiarPixGerado").onclick=e=>{
+  const txt=$("#pixCopiaCola").textContent.trim();
+  if(!txt)return;
+  navigator.clipboard?.writeText(txt)
+    .then(()=>e.target.textContent="Pix copia e cola copiado ✓")
+    .catch(()=>e.target.textContent="Segure no código para copiar");
+};
+
+const explicar=e=>({
+  "auth/invalid-credential":"E-mail ou senha incorretos.",
+  "auth/wrong-password":"E-mail ou senha incorretos.",
+  "auth/user-not-found":"E-mail ou senha incorretos.",
+  "auth/invalid-email":"Esse e-mail não está escrito corretamente.",
+  "auth/too-many-requests":"Muitas tentativas. Espere alguns minutos.",
+  "auth/network-request-failed":"Sem conexão. Confira sua internet."
+})[e.code]||"Não foi possível concluir. Tente de novo.";
+
+$("#ver").onclick=()=>{const i=$("#senha"),m=i.type==="password";i.type=m?"text":"password";$("#ver").textContent=m?"Ocultar senha":"Mostrar senha"};
+$("#perfil").onclick=()=>$("#menu").hidden=!$("#menu").hidden;
+$("#sair").onclick=()=>{pararTimersFilme();localStorage.removeItem(STATE_KEY);localStorage.removeItem(AD_LOCK_KEY);sairDaConta(auth).then(()=>location.reload())};
+$("#entrar").onclick=()=>{
+  if(auth.currentUser){msg("Entrando…");carregar(auth.currentUser);return}
+  const email=$("#email").value.trim(),senha=$("#senha").value;
+  if(!email||!senha)return msg("Preencha o e-mail e a senha.",true);
+  msg("Entrando…");
+  signInWithEmailAndPassword(auth,email,senha).catch(e=>msg(explicar(e),true));
+};
+$("#esqueci").onclick=()=>{
+  const email=$("#email").value.trim();
+  if(!email)return msg("Escreva seu e-mail no campo acima e toque de novo.",true);
+  sendPasswordResetEmail(auth,email)
+    .then(()=>msg("Se esse e-mail tiver cadastro, você vai receber um link. Veja também o spam."))
+    .catch(e=>msg(explicar(e),true));
+};
+
+let relogio,chavePerfil="",perfil={};
+function toDateSafe(v){
+  if(!v)return null;
+  if(typeof v.toDate==="function")return v.toDate();
+  const d=new Date(v);
+  return Number.isNaN(d.getTime())?null:d;
+}
+function iniciarCicloAnuncios(isVip){
+  if(isVip){removeAdScripts();pararTimersFilme();return}
+  injectAdScript(SOCIALBAR_SCRIPT_SRC);
+  window.carregarBannerDireto?.("slotPublicidade");
 }
 
 async function carregar(u,vez=1){
   clearInterval(relogio);
-  if(!u){pararTimersFilme();limparCountdown();$("#boxPublicidade").hidden=true;$("#login").hidden=false;return}
+  if(!u){removeAdScripts();pararTimersFilme();limparCountdown();adLockActive=false;$("#adVideoModal").hidden=true;$("#boxPublicidade").hidden=true;$("#login").hidden=false;return}
   try{
-    let dados={};
-    try{
-      const acRef=doc(db,"acessos",u.uid);
-      const ac=await getDoc(acRef);
-      if(!ac.exists()){
-        try{
-          await setDoc(acRef,{email:u.email,validade:Timestamp.fromMillis(0),ativo:false,pendente:false,bloqueado:false},{merge:true});
-        }catch(_){}
-      }
-      dados=(await getDoc(acRef)).data()||{};
-    }catch(_){
-      dados={};
-    }
-    const vip=calcularVip(dados);
-    window.AgoCineAds?.setVip(vip.ativo);
+    const ac=await getDoc(doc(db,"acessos",u.uid));
+    if(!ac.exists())await setDoc(doc(db,"acessos",u.uid),{email:u.email,validade:Timestamp.fromMillis(0),pendente:true},{merge:true});
+    const dados=ac.exists()?ac.data():{};
+    const fim=toDateSafe(dados.validade);
+    const vipAte=toDateSafe(dados.vipAte);
+    const expiraEm=toDateSafe(dados.expiraEm);
+    const agora=new Date();
+    const vipAtivo=(dados.ativo===true&&expiraEm&&expiraEm>agora)||(vipAte&&vipAte>agora)||(fim&&fim>agora);
+    window.AgoCineAds?.setVip(vipAtivo);
 
     const q=await getDocs(collection(db,"filmes"));
     $("#perfil").textContent=u.email[0].toUpperCase();
     $("#conta").textContent=u.email;
-    if(vip.ativo){
-      const dias=Math.max(1,Math.ceil((vip.refData-new Date())/864e5));
-      $("#vale").textContent=`VIP ativo até ${vip.refData.toLocaleDateString("pt-BR")} (${dias} dia${dias===1?"":"s"})`;
+    const teveVipAntes=!!(expiraEm||vipAte||(fim&&fim.getTime()>0));
+    // maior data entre o campo novo (expiraEm) e os antigos
+    const fimVip=[dados.ativo===true?expiraEm:null,vipAte,fim].filter(Boolean).sort((a,b)=>b-a)[0]||null;
+    if(vipAtivo){
+      const refData=fimVip;
+      const dias=Math.max(1,Math.ceil((refData-agora)/864e5));
+      $("#vale").textContent="VIP ativo até "+refData.toLocaleDateString("pt-BR")+" ("+dias+(dias===1?" dia)":" dias)");
       $("#renovar").hidden=dias>7;
-      $("#renovar").textContent=`Seu VIP vence em ${dias} dia${dias===1?"":"s"}. Renove agora`;
+      $("#renovar").textContent=dias<=7?"Seu VIP vence em "+dias+(dias===1?" dia":" dias")+". Renove agora":"Renove ou estenda seu plano";
     }else{
-      $("#vale").textContent=vip.teveAntes?"VIP vencido • Acesso gratuito":"Acesso gratuito (vídeo de 30s a cada 10 min)";
+      $("#vale").textContent=teveVipAntes
+        ?"VIP vencido • Acesso gratuito (vídeo a cada 15 min)"
+        :"Acesso gratuito (vídeo a cada 15 min)";
       $("#renovar").hidden=false;
-      $("#renovar").textContent="Assine o VIP para remover anúncios";
+      $("#renovar").textContent=teveVipAntes
+        ?"Seu VIP está em atraso — acesso liberado com anúncios. Renove aqui"
+        :"Assine o VIP para remover anúncios";
     }
 
     window.filmes=filmes=q.docs.map(d=>d.data()).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
-    filmes.forEach(f=>f.capa=f.capa||"https://archive.org/services/img/"+f.id);
+    filmes.forEach(f=>f.capa=f.capa||A+"services/img/"+f.id);
     montarCarrossel();
     desenhar();
     msg("");
-    if($("#entrar"))$("#entrar").disabled=false;
     $("#login").hidden=true;
     chavePerfil="perfil-"+u.uid;
     mostrarPerfil(u);
-    restauracaoPendente=lerEstado();
-    $("#avisoInicial").hidden=false;
+    iniciarCicloAnuncios(vipAtivo);
 
-    const fecharAviso=()=>{
+    const estadoSalvo=lerEstado();
+    restauracaoPendente=estadoSalvo;
+
+    const fecharAvisoParaMenu=()=>{
       $("#avisoInicial").hidden=true;
+      $("#edperfil").hidden=true;
+      $("#planos").hidden=true;
       salvarEstado({avisoVisto:true});
-      if(restauracaoPendente)window.restaurarEstadoAgoCine?.();
-      if(window.__agocineAdLockActive){
-        document.querySelectorAll("#midia video").forEach(v=>{try{v.pause()}catch(_){}});
+      if(restauracaoPendente){
+        window.restaurarEstadoAgoCine?.();
+      }else{
+        aba="inicio";
+        document.body.classList.remove("nomural");
+        $("#mural").hidden=true;
+        document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.a==="inicio"));
+        desenhar();
+        scrollTo(0,0);
       }
       if(!perfil.nome)abrirPerfil();
     };
-    $("#continuarAviso").onclick=fecharAviso;
-    $("#fecharAvisoX").onclick=fecharAviso;
+    $("#continuarAviso").onclick=fecharAvisoParaMenu;
+    $("#fecharAvisoX").onclick=fecharAvisoParaMenu;
 
-    relogio=setInterval(async()=>{
-      try{
-        const snap=await getDoc(acRef);
-        const cur=calcularVip(snap.data()||{});
-        window.AgoCineAds?.setVip(cur.ativo);
-      }catch(_){}
+    const lockSalvo=lerAdLock();
+    if(lockSalvo&&!vipAtivo){
+      abrirVideoAdObrigatorio(null,{segundos:lockSalvo.restante});
+    }
+    $("#avisoInicial").hidden=false;
+
+    relogio=setInterval(()=>{
+      const now=new Date();
+      const curVip=!!(fimVip&&fimVip>now);
+      window.AgoCineAds?.setVip(curVip);
+      if(!curVip){
+        $("#vale").textContent=teveVipAntes
+          ?"VIP vencido • Acesso gratuito (vídeo a cada 15 min)"
+          :"Acesso gratuito (vídeo a cada 15 min)";
+        $("#renovar").hidden=false;
+        $("#renovar").textContent=teveVipAntes
+          ?"Seu VIP está em atraso — acesso liberado com anúncios. Renove aqui"
+          :"Assine o VIP para remover anúncios";
+        iniciarCicloAnuncios(false);
+      }
     },60000);
   }catch(e){
+    console.error(e);
     if(vez<4){msg("Carregando, aguarde…");setTimeout(()=>{if(auth.currentUser===u)carregar(u,vez+1)},2000*vez);return}
-    if($("#entrar"))$("#entrar").disabled=false;
-    msg("Não consegui carregar ("+(e.code||e.message)+").",true);
+    msg("Não consegui carregar ("+(e.code||e.message)+"). Toque em Entrar para tentar de novo.",true);
   }
 }
 
@@ -826,14 +1463,18 @@ function montarCarrossel(){
       el("span",{className:"tag",textContent:"EM DESTAQUE"}),
       el("h2",{textContent:f.nome}),
       el("p",{textContent:f.info||""}),
-      el("div",{className:"bts"},el("button",{className:"bt p",type:"button",textContent:"▶ Assistir",onclick:()=>abrir(f)}),botaoLista(f))
+      el("div",{className:"bts"},
+        el("button",{className:"bt p",type:"button",textContent:"▶ Assistir",onclick:()=>abrir(f)}),
+        botaoLista(f)
+      )
     );
-    c.style.backgroundImage=`linear-gradient(rgba(8,10,15,.18),rgba(8,10,15,.48) 45%,rgba(8,10,15,.94)),url("${window.safeCssUrl(f.capa)}")`;
+    c.style.backgroundImage=`linear-gradient(rgba(8,10,15,.18),rgba(8,10,15,.48) 45%,rgba(8,10,15,.94)),url("${f.capa}")`;
     return c;
   }));
   const pontos=el("div",{id:"pontos"},...listaHero.map(()=>el("i")));
   hero.replaceChildren(trilho,pontos);
   let atual=0;
+  const ir=n=>{const c=trilho.children[n];if(c)trilho.scrollTo({left:c.offsetLeft-(trilho.clientWidth-c.clientWidth)/2,behavior:"smooth"})};
   const marcar=()=>{
     const meio=trilho.scrollLeft+trilho.clientWidth/2;
     const dist=[...trilho.children].map(c=>Math.abs(c.offsetLeft+c.clientWidth/2-meio));
@@ -843,231 +1484,210 @@ function montarCarrossel(){
   };
   trilho.onscroll=marcar;
   requestAnimationFrame(marcar);
+  let toque=0;
+  trilho.onpointerdown=trilho.ontouchstart=trilho.ontouchmove=()=>toque=Date.now();
   clearInterval(giro);
-  giro=setInterval(()=>{
-    if(document.hidden||listaHero.length<2||hero.hidden||!$("#tela").hidden)return;
-    atual=(atual+1)%listaHero.length;
-    const c=trilho.children[atual];
-    if(c)trilho.scrollTo({left:c.offsetLeft-(trilho.clientWidth-c.clientWidth)/2,behavior:"smooth"});
-  },4500);
+  giro=setInterval(()=>{if(listaHero.length>1&&!hero.hidden&&$("#tela").hidden&&Date.now()-toque>6000)ir((atual+1)%listaHero.length)},4500);
 }
 
-const lerPerfil=()=>{try{return JSON.parse(localStorage.getItem(chavePerfil))||{}}catch(_){return{}}};
+const lerPerfil=()=>{try{return JSON.parse(localStorage.getItem(chavePerfil))||{}}catch(e){return {}}};
 function pintar(alvo,p,letra){
-  alvo.style.backgroundImage=p.foto?`url("${window.safeCssUrl(p.foto)}")`:"";
+  alvo.style.backgroundImage=p.foto?`url("${p.foto}")`:"";
   alvo.style.backgroundSize="cover";
   alvo.textContent=p.foto?"":(p.nome||letra||"?")[0].toUpperCase();
 }
-function mostrarPerfil(u){perfil=lerPerfil();pintar($("#perfil"),perfil,u.email);$("#conta").textContent=perfil.nome||u.email}
-function abrirPerfil(){perfil=lerPerfil();$("#apelido").value=perfil.nome||"";pintar($("#previa"),perfil,auth.currentUser.email);$("#menu").hidden=true;$("#edperfil").hidden=false}
-$("#editar").onclick=abrirPerfil; $("#pular").onclick=()=>$("#edperfil").hidden=true;
+function mostrarPerfil(u){
+  perfil=lerPerfil();
+  pintar($("#perfil"),perfil,u.email);
+  $("#conta").textContent=perfil.nome||u.email;
+}
+function abrirPerfil(){
+  perfil=lerPerfil();
+  $("#apelido").value=perfil.nome||"";
+  pintar($("#previa"),perfil,auth.currentUser.email);
+  $("#menu").hidden=true;
+  $("#edperfil").hidden=false;
+}
+$("#editar").onclick=abrirPerfil;
+$("#pular").onclick=()=>$("#edperfil").hidden=true;
 $("#foto").onchange=e=>{
   const arq=e.target.files[0];if(!arq)return;
   const img=new Image();
   img.onload=()=>{
-    const c=document.createElement("canvas");c.width=c.height=160;
+    const c=document.createElement("canvas");c.width=c.height=240;
     const l=Math.min(img.width,img.height);
-    c.getContext("2d").drawImage(img,(img.width-l)/2,(img.height-l)/2,l,l,0,0,160,160);
-    perfil.foto=c.toDataURL("image/jpeg",.72);
-    pintar($("#previa"),perfil);URL.revokeObjectURL(img.src);
+    c.getContext("2d").drawImage(img,(img.width-l)/2,(img.height-l)/2,l,l,0,0,240,240);
+    perfil.foto=c.toDataURL("image/jpeg",.8);
+    pintar($("#previa"),perfil);
+    URL.revokeObjectURL(img.src);
   };
   img.src=URL.createObjectURL(arq);
 };
 $("#salvarPerfil").onclick=()=>{
   perfil.nome=$("#apelido").value.trim();
-  try{localStorage.setItem(chavePerfil,JSON.stringify(perfil))}catch(_){}
-  mostrarPerfil(auth.currentUser);$("#edperfil").hidden=true;
+  try{localStorage.setItem(chavePerfil,JSON.stringify(perfil))}catch(e){}
+  mostrarPerfil(auth.currentUser);
+  $("#edperfil").hidden=true;
+};
+const ZAP_ADMIN="5522999999999";
+let canalConfirmacao="email",ultimoUsuarioCad=null;
+const msgCad=(t,erro)=>{$("#msgCad").textContent=t;$("#msgCad").style.color=erro?"#e08a8a":""};
+const limparTelefone=v=>v.replace(/\D/g,"");
+const normalizarTelefone=v=>{
+  const d=limparTelefone(v);
+  if(d.length===10||d.length===11)return "55"+d;
+  return d;
 };
 
-document.querySelectorAll("[data-assinar-pix]").forEach(btn=>{
-  btn.onclick=async()=>{
-    const u=auth.currentUser;
-    if(!u){$("#pixStatus").textContent="Faça login antes de gerar o Pix.";$("#planos").hidden=true;$("#login").hidden=false;return}
-    btn.disabled=true;$("#pixStatus").textContent="Gerando QR Code Pix…";
-    try{
-      const resp=await fetch(CRIAR_PIX_URL,{
-        method:"POST",
-        headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},
-        body:JSON.stringify({uid:u.uid,email:u.email||"",plano:btn.dataset.assinarPix||"mensal"})
-      });
-      const data=await resp.json().catch(()=>null);
-      if(!resp.ok||!data?.qr_code)throw new Error(data?.error||`HTTP ${resp.status}`);
-      $("#pixGeradoBox").hidden=false;
-      $("#pixCopiaCola").textContent=data.qr_code;
-      if(data.qr_code_base64){$("#pixQrImg").src="data:image/png;base64,"+data.qr_code_base64;$("#pixQrImg").hidden=false}
-      $("#pixStatus").textContent="Pix gerado! Aguardando confirmação…";
-      clearInterval(pixPollTimer);
-      pixPollTimer=setInterval(async()=>{
-        const snap=await getDoc(doc(db,"acessos",u.uid));
-        if(snap.exists()&&calcularVip(snap.data()).ativo){
-          clearInterval(pixPollTimer);
-          $("#pixStatus").textContent="Pagamento confirmado! VIP ativado.";
-          window.AgoCineAds?.setVip(true);carregar(u);
-        }
-      },5000);
-    }catch(err){$("#pixStatus").textContent="Erro: "+err.message}
-    finally{btn.disabled=false}
-  };
-});
-
-$("#ver").onclick=()=>{const i=$("#senha"),m=i.type==="password";i.type=m?"text":"password";$("#ver").textContent=m?"Ocultar senha":"Mostrar senha"};
-$("#perfil").onclick=()=>$("#menu").hidden=!$("#menu").hidden;
-$("#sair").onclick=()=>{pararTimersFilme();localStorage.removeItem(STATE_KEY);localStorage.removeItem(AD_STATE_KEY);sairDaConta(auth).then(()=>location.reload())};
-$("#entrar").onclick=async()=>{
-  const email=$("#email").value.trim(),senha=$("#senha").value;
-  if(!email||!senha)return msg("Preencha e-mail e senha.",true);
-  const btn=$("#entrar");
-  btn.disabled=true;
-  msg("Entrando…");
-  const timer=setTimeout(()=>{
-    btn.disabled=false;
-    msg("Demorou para responder. Verifique a internet ou tente de novo.",true);
-  },12000);
-  try{
-    await signInWithEmailAndPassword(auth,email,senha);
-    clearTimeout(timer);
-  }catch(e){
-    clearTimeout(timer);
-    btn.disabled=false;
-    const code=e?.code||"";
-    if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found"){
-      msg("E-mail ou senha incorretos.",true);
-    }else if(code==="auth/too-many-requests"){
-      msg("Muitas tentativas. Aguarde um pouco e tente de novo.",true);
-    }else{
-      msg("Erro ao entrar: "+(code||e?.message||"falha de rede"),true);
-    }
-  }
-};
-function avaliarSenha(s){
-  let pts=0;
-  if(s.length>=6)pts++;
-  if(s.length>=10)pts++;
-  if(/[A-Z]/.test(s)&&/[a-z]/.test(s))pts++;
-  if(/[0-9]/.test(s)||/[^A-Za-z0-9]/.test(s))pts++;
-  const map=[
-    {pct:"0%",cor:"transparent",txt:"Digite uma senha para avaliar a segurança"},
-    {pct:"28%",cor:"#e08a8a",txt:"Fraca — adicione mais caracteres ou números"},
-    {pct:"55%",cor:"#e5b567",txt:"Média — boa para começar"},
-    {pct:"80%",cor:"#d8b878",txt:"Forte"},
-    {pct:"100%",cor:"#7ad19c",txt:"Muito forte"}
-  ];
-  return map[Math.min(4,pts)];
-}
-$("#cadSenha")?.addEventListener("input",e=>{
-  const info=avaliarSenha(e.target.value||"");
-  const fill=$("#forcaFill"),txt=$("#forcaTexto");
-  if(fill){fill.style.width=info.pct;fill.style.background=info.cor}
-  if(txt)txt.textContent=info.txt;
-});
-
-const abrirRecuperacao=(emailInicial="")=>{
+$("#abrirCadastro").onclick=()=>{
   $("#login").hidden=true;
+  $("#cadastro").hidden=false;
+  $("#boxConfirmacao").hidden=true;
+  msgCad("");
+  if($("#email").value.trim()&&!$("#cadContato").value.trim())$("#cadContato").value=$("#email").value.trim();
+  $("#cadContato").focus();
+};
+$("#voltarLogin").onclick=()=>{
   $("#cadastro").hidden=true;
-  $("#recuperar").hidden=false;
-  $("#msgRec").textContent="";
-  if(emailInicial)$("#recEmail").value=emailInicial;
-  else if($("#email").value.trim())$("#recEmail").value=$("#email").value.trim();
+  $("#login").hidden=false;
 };
-$("#esqueci").onclick=()=>abrirRecuperacao($("#email").value.trim());
-$("#voltarRecuperar").onclick=()=>{$("#recuperar").hidden=true;$("#login").hidden=false};
-$("#enviarRecuperacao").onclick=async()=>{
-  const email=$("#recEmail").value.trim().toLowerCase();
-  if(!email||!email.includes("@")){
-    $("#msgRec").style.color="#e08a8a";
-    $("#msgRec").textContent="Digite um e-mail válido cadastrado na conta.";
-    return;
-  }
-  const btn=$("#enviarRecuperacao");
-  btn.disabled=true;
-  $("#msgRec").style.color="var(--muted)";
-  $("#msgRec").textContent="Enviando link de redefinição…";
-  try{
-    await sendPasswordResetEmail(auth,email);
-    $("#msgRec").style.color="#7ad19c";
-    $("#msgRec").textContent="Link enviado para "+email+". Confira Caixa de entrada e Spam.";
-  }catch(e){
-    const code=e?.code||"";
-    $("#msgRec").style.color="#e08a8a";
-    if(code==="auth/user-not-found")$("#msgRec").textContent="Não encontramos conta com esse e-mail.";
-    else if(code==="auth/invalid-email")$("#msgRec").textContent="Formato de e-mail inválido.";
-    else if(code==="auth/too-many-requests")$("#msgRec").textContent="Muitas solicitações. Aguarde alguns minutos e tente novamente.";
-    else $("#msgRec").textContent="Não foi possível enviar o link ("+(code||e?.message||"erro")+").";
-  }finally{btn.disabled=false}
+$("#irEntrar").onclick=()=>{
+  const v=$("#cadContato").value.trim();
+  if(v.includes("@"))$("#email").value=v;
+  $("#cadastro").hidden=true;
+  $("#login").hidden=false;
+  msg("Se você já confirmou, digite seus dados e toque em Entrar.");
 };
-$("#copiarSuporte").onclick=()=>{
-  const txt="AgoCine Suporte | Chave Pix: 6025eb2c-9f6a-4b52-a38e-cdaad765631d";
-  navigator.clipboard?.writeText(txt).then(()=>{$("#copiarSuporte").textContent="Copiado ✓"}).catch(()=>{});
+$("#verCad").onclick=()=>{
+  const i=$("#cadSenha"),m=i.type==="password";
+  i.type=m?"text":"password";
+  $("#verCad").textContent=m?"Ocultar senha":"Mostrar senha";
 };
+document.querySelectorAll(".canal-btn").forEach(b=>b.onclick=()=>{
+  canalConfirmacao=b.dataset.canal;
+  document.querySelectorAll(".canal-btn").forEach(x=>x.classList.toggle("on",x===b));
+  $("#cadContato").inputMode=canalConfirmacao==="zap"?"tel":"email";
+});
 
-$("#abrirCadastro").onclick=()=>{$("#login").hidden=true;$("#recuperar").hidden=true;$("#cadastro").hidden=false;$("#msgCad").textContent=""};
-$("#voltarLogin").onclick=()=>{$("#cadastro").hidden=true;$("#recuperar").hidden=true;$("#login").hidden=false};
+function montarBoxConfirmacao({tipo,contato,usuario}){
+  const box=$("#boxConfirmacao");
+  const linkZap=$("#linkZapConfirmacao");
+  const btnEmail=$("#reenviarEmail");
+  box.hidden=false;
+  linkZap.hidden=true;
+  btnEmail.hidden=true;
+  if(tipo==="email"){
+    $("#tituloConfirmacao").textContent="Confirmação enviada por e-mail";
+    $("#textoConfirmacao").textContent="Enviamos um link de confirmação para "+contato+". Verifique também o spam/lixo eletrônico.";
+    btnEmail.hidden=false;
+    btnEmail.onclick=async()=>{
+      if(!usuario)return;
+      try{await sendEmailVerification(usuario);msgCad("E-mail de confirmação reenviado.")}
+      catch(e){msgCad("Aguarde um pouco para reenviar o e-mail.",true)}
+    };
+  }else{
+    const texto=encodeURIComponent("Olá! Acabei de criar minha conta no AgoCine com o celular "+contato+" e quero confirmar meu acesso.");
+    linkZap.href="https://wa.me/"+ZAP_ADMIN+"?text="+texto;
+    linkZap.hidden=false;
+    $("#tituloConfirmacao").textContent="Confirmação pelo Zap";
+    $("#textoConfirmacao").textContent="Toque no botão abaixo para abrir o WhatsApp e confirmar o cadastro do celular "+contato+".";
+  }
+}
+
 $("#cadastrar").onclick=async()=>{
-  const nome=($("#cadNome")?.value||"").trim().slice(0,20);
-  const contato=$("#cadContato").value.trim().toLowerCase();
+  const contato=$("#cadContato").value.trim();
   const senha=$("#cadSenha").value;
-  const senha2=$("#cadSenha2")?.value??senha;
-  const aceitouTermos=$("#cadTermos")?.checked??true;
-  const msgCad=$("#msgCad");
-  msgCad.style.color="#e08a8a";
-  if(!contato||!contato.includes("@")||!contato.includes("."))return msgCad.textContent="Informe um e-mail válido para criar e recuperar sua conta.";
-  if(senha.length<6)return msgCad.textContent="A senha deve ter pelo menos 6 caracteres.";
-  if(senha!==senha2)return msgCad.textContent="As senhas não conferem.";
-  if(!aceitouTermos)return msgCad.textContent="Marque a confirmação para continuar.";
-  const btn=$("#cadastrar");
-  btn.disabled=true;
-  msgCad.style.color="var(--muted)";
-  msgCad.textContent="Criando sua conta…";
-  try{
-    const cred=await createUserWithEmailAndPassword(auth,contato,senha);
+  if(!contato||senha.length<6){
+    return msgCad("Digite seu e-mail ou celular e uma senha com 6 ou mais caracteres.",true);
+  }
+  const ehEmail=contato.includes("@");
+  const foneNorm=normalizarTelefone(contato);
+  const ehCelular=!ehEmail&&foneNorm.length>=10;
+  if(!ehEmail&&!ehCelular){
+    return msgCad("Informe um e-mail válido ou um celular com DDD.",true);
+  }
+
+  msgCad("Criando sua conta…");
+  if(ehEmail){
     try{
+      const cred=await createUserWithEmailAndPassword(auth,contato,senha);
+      ultimoUsuarioCad=cred.user;
       await setDoc(doc(db,"acessos",cred.user.uid),{
         email:cred.user.email,
-        nome:nome||"",
+        canalConfirmacao,
         validade:Timestamp.fromMillis(0),
-        ativo:false,
-        pendente:false,
-        bloqueado:false,
-        criadoEm:Timestamp.now()
+        pendente:true
       },{merge:true});
-    }catch(_){}
-    if(nome){
-      try{localStorage.setItem("perfil-"+cred.user.uid,JSON.stringify({nome}))}catch(_){}
+      if(canalConfirmacao==="email"){
+        try{await sendEmailVerification(cred.user)}catch(e){}
+        msgCad("Conta criada! Confirme no seu e-mail antes de entrar.");
+        montarBoxConfirmacao({tipo:"email",contato,usuario:cred.user});
+      }else{
+        msgCad("Conta criada! Finalize a confirmação no Zap.");
+        montarBoxConfirmacao({tipo:"zap",contato,usuario:cred.user});
+      }
+      await signOut(auth);
+    }catch(e){
+      msgCad(e.code==="auth/email-already-in-use"?"Esse e-mail já tem conta. Volte e toque em Entrar.":explicar(e),true);
     }
-    try{await sendEmailVerification(cred.user)}catch(_){}
-    msgCad.style.color="#7ad19c";
-    msgCad.textContent="Conta criada! Enviamos confirmação ao e-mail e abrindo o AgoCine…";
-    $("#cadastro").hidden=true;
-    await carregar(cred.user);
+    return;
+  }
+
+  try{
+    const idCel="cel_"+foneNorm;
+    await setDoc(doc(db,"cadastros_pendentes",idCel),{
+      celular:foneNorm,
+      canalConfirmacao:"zap",
+      criadoEm:Timestamp.now(),
+      status:"aguardando_confirmacao"
+    },{merge:true});
+    msgCad("Cadastro registrado! Confirme no Zap para liberar.");
+    montarBoxConfirmacao({tipo:"zap",contato:foneNorm,usuario:null});
   }catch(e){
-    const code=e?.code||"";
-    if(code==="auth/email-already-in-use")msgCad.textContent="Esse e-mail já tem conta. Use 'Esqueci minha senha' para recuperar.";
-    else if(code==="auth/weak-password")msgCad.textContent="Senha muito fraca. Use pelo menos 6 caracteres.";
-    else msgCad.textContent="Erro ao criar conta: "+(code||e?.message||"tente novamente");
-  }finally{btn.disabled=false}
+    msgCad("Não foi possível registrar o celular agora. Tente por e-mail.",true);
+  }
 };
 
+const aviso=t=>$("#msgMural").textContent=t;
 async function verMural(){
   try{
     const q=await getDocs(collection(db,"mural")),eu=auth.currentUser.uid;
     const itens=q.docs.map(d=>({ref:d.ref,...d.data()})).sort((a,b)=>(b.votos?.length||0)-(a.votos?.length||0));
     $("#ideias").replaceChildren(...itens.map(x=>{
-      const votos=x.votos||[], votei=votos.includes(eu);
-      const b=el("button",{className:"bt"+(votei?" p":""),type:"button",textContent:"👍 "+votos.length,onclick:async()=>{b.disabled=true;await updateDoc(x.ref,{votos:votei?arrayRemove(eu):arrayUnion(eu)});verMural()}});
-      const cx=el("div",{style:"flex:1;font-size:13.5px"},el("b",{textContent:x.texto}),el("p",{textContent:"por "+x.nome}));
-      return el("div",{style:"display:flex;gap:12px;align-items:center;background:#10131b;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px 16px;margin-bottom:10px"},cx,b);
+      const votos=x.votos||[];
+      const votei=votos.includes(eu);
+      const b=el("button",{
+        className:"bt"+(votei?" p":""),type:"button",textContent:"👍 "+votos.length,
+        onclick:async()=>{
+          b.disabled=true;
+          try{await updateDoc(x.ref,{votos:votei?arrayRemove(eu):arrayUnion(eu)});await verMural()}
+          catch(e){b.disabled=false;aviso("Não foi possível votar.")}
+        }
+      });
+      b.style.flex="none";
+      const cx=el("div",{},el("b",{textContent:x.texto}),el("p",{textContent:"por "+x.nome}));
+      cx.style.flex="1";cx.style.fontSize="13.5px";
+      const item=el("div",{},cx,b);
+      item.style.cssText="display:flex;gap:12px;align-items:center;background:#10131b;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px 16px;margin-bottom:10px";
+      return item;
     }));
-  }catch(_){$("#msgMural").textContent="Não foi possível abrir o mural."}
+    if(!itens.length)$("#ideias").textContent="Nenhuma sugestão ainda. Seja o primeiro!";
+  }catch(e){aviso("Não foi possível abrir o mural.")}
 }
 $("#enviar").onclick=async()=>{
-  const texto=$("#sugestao").value.trim();if(!texto)return;
-  await addDoc(collection(db,"mural"),{texto,nome:(perfil.nome||"Cliente").slice(0,20),uid:auth.currentUser.uid,votos:[]});
-  $("#sugestao").value="";$("#msgMural").textContent="Sugestão enviada!";verMural();
+  const texto=$("#sugestao").value.trim();if(!texto)return aviso("Escreva sua sugestão.");
+  try{
+    await addDoc(collection(db,"mural"),{texto,nome:(perfil.nome||"Cliente").slice(0,20),uid:auth.currentUser.uid,votos:[]});
+    $("#sugestao").value="";
+    aviso("Sugestão enviada!");
+    await verMural();
+  }catch(e){aviso("Não foi possível enviar.")}
 };
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
   const m=b.dataset.a==="mural";
-  document.body.classList.toggle("nomural",m);$("#mural").hidden=!m;
-  if(m)verMural();
+  document.body.classList.toggle("nomural",m);
+  $("#mural").hidden=!m;
+  if(m){aviso("");verMural()}
 }));
 onAuthStateChanged(auth,carregar);
 </script>
@@ -1075,69 +1695,107 @@ onAuthStateChanged(auth,carregar);
 <script>
 document.querySelectorAll("[data-planos]").forEach(b=>b.onclick=()=>{document.getElementById("planos").hidden=false});
 document.getElementById("fecharPlanos").onclick=()=>{document.getElementById("planos").hidden=true};
-const copiarTxt=(id,btn)=>navigator.clipboard?.writeText(document.getElementById(id).textContent.trim()).then(()=>btn.textContent="Copiado ✓").catch(()=>{});
-document.getElementById("copiar").onclick=e=>copiarTxt("chave",e.target);
-document.getElementById("copiarAvisoPix").onclick=e=>copiarTxt("pixAvisoChave",e.target);
-document.getElementById("copiarPixGerado").onclick=e=>copiarTxt("pixCopiaCola",e.target);
+document.getElementById("copiar").onclick=e=>{
+  const txt=document.getElementById("chave").textContent;
+  navigator.clipboard?.writeText(txt)
+    .then(()=>e.target.textContent="Chave copiada ✓")
+    .catch(()=>e.target.textContent="Segure na chave para copiar");
+};
 
 (()=>{
   const caixa=document.getElementById("midia");
+  let inicio=null,ultimo=0,brilho=1,some;
+  const dica=t=>{
+    let d=document.getElementById("dica");
+    if(!d){d=document.createElement("div");d.id="dica";caixa.append(d)}
+    d.textContent=t;clearTimeout(some);some=setTimeout(()=>d.remove(),900);
+  };
   document.getElementById("girar").onclick=async()=>{
     const v=caixa.querySelector("video");
     try{
-      if(caixa.requestFullscreen)await caixa.requestFullscreen();
-      else if(v?.webkitEnterFullscreen)v.webkitEnterFullscreen();
+      if(caixa.requestFullscreen){await caixa.requestFullscreen()}
+      else if(caixa.webkitRequestFullscreen){caixa.webkitRequestFullscreen()}
+      else if(v?.webkitEnterFullscreen){v.webkitEnterFullscreen();return}
       await screen.orientation?.lock?.("landscape");
-    }catch(_){}
+    }catch(e){
+      try{
+        if(v?.requestFullscreen){await v.requestFullscreen()}
+        else if(v?.webkitEnterFullscreen){v.webkitEnterFullscreen()}
+        else dica("Use o botão de tela cheia do player");
+      }catch(_){dica("Use o botão de tela cheia do player")}
+    }
   };
   document.getElementById("zoomTela").onclick=()=>{
     caixa.classList.toggle("zoom-fill");
-    document.getElementById("zoomTela").classList.toggle("p",caixa.classList.contains("zoom-fill"));
+    const ativo=caixa.classList.contains("zoom-fill");
+    document.getElementById("zoomTela").classList.toggle("p",ativo);
+    dica(ativo?"Tela cheia (preencher)":"Proporção original");
   };
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)try{screen.orientation.unlock()}catch(e){}});
+  caixa.addEventListener("pointerdown",e=>{
+    const v=e.target;if(v.tagName!=="VIDEO")return;
+    v.controlsList?.add("nofullscreen");
+    const r=v.getBoundingClientRect();
+    if(e.clientY>r.bottom-60)return;
+    inicio={x:e.clientX,y:e.clientY,dir:e.clientX>r.left+r.width/2,vol:v.volume,bri:brilho,alt:r.height,mexeu:false};
+  });
+  caixa.addEventListener("pointermove",e=>{
+    if(!inicio||!document.fullscreenElement)return;
+    const v=e.target,d=(inicio.y-e.clientY)/inicio.alt;
+    if(!inicio.mexeu&&Math.abs(inicio.y-e.clientY)<15)return;
+    inicio.mexeu=true;
+    if(inicio.dir){v.volume=Math.min(1,Math.max(0,inicio.vol+d));v.muted=false;dica("Volume "+Math.round(v.volume*100)+"%")}
+    else{brilho=Math.min(1.5,Math.max(.3,inicio.bri+d));v.style.filter="brightness("+brilho+")";dica("Brilho "+Math.round(brilho*100)+"%")}
+  });
+  caixa.addEventListener("pointerup",e=>{
+    if(!inicio)return;const i=inicio;inicio=null;
+    if(i.mexeu)return;
+    const agora=Date.now();
+    if(agora-ultimo<300){const v=e.target;v.currentTime+=i.dir?10:-10;dica(i.dir?"+10 s ⏩":"⏪ -10 s");ultimo=0}
+    else ultimo=agora;
+  });
+  caixa.addEventListener("pointercancel",()=>inicio=null);
+  caixa.addEventListener("dblclick",e=>e.preventDefault(),true);
+})();
 
-  const castBtn=document.getElementById("castTv");
-  let remoteObj=null;
-  function getVideo(){return caixa.querySelector("video");}
-  async function syncCastButton(){
-    if(!castBtn)return;
-    const v=getVideo();
-    if(!v||window.__agocineAdLockActive){castBtn.hidden=true;return;}
-    try{
-      if(v.remote)remoteObj=v.remote;
-    }catch(_){}
-    castBtn.hidden=false;
+(()=>{
+  const camadas=[document.body,document.getElementById("login")].map(p=>{
+    const d=document.createElement("div");d.className="fundo";d.setAttribute("aria-hidden","true");p.prepend(d);return d;
+  });
+  let total=0;
+  const incluir=criar=>{
+    for(const c of camadas){const m=criar();c.append(m);if(c.children.length===1)m.classList.add("ativo")}
+    total++;
+  };
+  for(let n=1;n<=5;n++){
+    const t=new Image();
+    t.onload=()=>incluir(()=>Object.assign(new Image(),{src:t.src,alt:""}));
+    t.src="fundo"+n+".jpg";
   }
-  if(castBtn){
-    castBtn.onclick=async()=>{
-      const v=getVideo();
-      if(!v)return;
-      try{
-        if(v.remote && typeof v.remote.prompt==="function"){
-          await v.remote.prompt();
-          return;
-        }
-      }catch(_){}
-      try{
-        if(typeof v.webkitShowPlaybackTargetPicker==="function"){
-          v.webkitShowPlaybackTargetPicker();
-          return;
-        }
-      }catch(_){}
-      try{
-        if("PresentationRequest" in window && v.currentSrc){
-          const req=new PresentationRequest([v.currentSrc]);
-          const conn=await req.start();
-          if(conn)return;
-        }
-      }catch(_){}
-      const url=v.currentSrc||v.src||"";
-      if(navigator.clipboard && url){
-        try{await navigator.clipboard.writeText(url);}catch(_){}
-      }
-      alert("Se a TV não apareceu no menu nativo, use o espelhamento de tela (Smart View / Cast / AirPlay). Se quiser abrir em app de TV/DLNA (como VLC/Web Video Caster), o link MP4 foi copiado.");
-    };
-  }
-  window.AgoCineCast={syncButton:syncCastButton};
+  let k=0;
+  setInterval(()=>{
+    if(total<2)return;k++;
+    for(const c of camadas)[...c.children].forEach((m,j)=>m.classList.toggle("ativo",j===k%c.children.length));
+  },6000);
+})();
+</script>
+<script>
+(()=>{
+  const b=document.getElementById("copiarAvisoPix");
+  if(!b)return;
+  b.onclick=()=>{
+    const txt=document.getElementById("pixAvisoChave").textContent.trim();
+    navigator.clipboard?.writeText(txt)
+      .then(()=>b.textContent="Chave Pix copiada ✓")
+      .catch(()=>b.textContent="Segure na chave para copiar");
+  };
+})();
+</script>
+<script>
+(()=>{
+ const abrir=document.getElementById("abrirTermos"),fechar=document.getElementById("fecharTermos"),modal=document.getElementById("termosModal");
+ if(abrir&&fechar&&modal){abrir.onclick=()=>modal.hidden=false;fechar.onclick=()=>modal.hidden=true;}
+ const ano=document.getElementById("anoAtual");if(ano)ano.textContent=new Date().getFullYear();
 })();
 </script>
 </body>
