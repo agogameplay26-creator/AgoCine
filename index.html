@@ -276,7 +276,7 @@ nav button.on i{filter:brightness(1.4)}
 #midia>.ag-ui[hidden]{display:none!important}.ag-ui button,.ag-ui input{pointer-events:auto}.ag-ui button{background:#0009;color:white;border:1px solid #ffffff40;border-radius:20px;padding:6px 10px;font:600 13px system-ui;min-height:32px}.ag-row{display:flex;align-items:center;gap:8px;justify-content:space-between}.ag-center{justify-content:center}.ag-ui input{flex:1;min-width:0;accent-color:#fff}.ag-time{font:11px system-ui;color:white}.ag-ui .ag-play{font-size:22px;min-width:44px}.ag-feedback{position:absolute!important;inset:0!important;margin:auto;width:max-content!important;height:max-content!important;padding:9px 15px;border-radius:12px;background:#000b!important;color:white;pointer-events:none;z-index:3;font:600 15px system-ui}.ag-feedback[hidden]{display:none!important}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
-<style>#login,#cadastro{overflow-y:auto;justify-content:safe center;background:radial-gradient(ellipse at top,#192d50,#080f1e 65%)}#caixa,#caixaCadastro{background:#111c30;border:1px solid #34435c;box-shadow:0 18px 60px #0006;max-width:420px}#entrar,#cadastrar{background:#2563eb;color:white;border-radius:12px}.authGoogle{background:#fff;color:#182234;border-radius:12px;padding:13px;font-weight:800}.authSep{text-align:center;color:#aab8ce;font-size:13px}#caixa input,#caixaCadastro input{font-size:16px}#login button:disabled,#cadastro button:disabled{opacity:.5}</style></head>
+<style>#login,#cadastro{overflow-y:auto;justify-content:safe center;background:radial-gradient(ellipse at top,#192d50,#080f1e 65%)}#caixa,#caixaCadastro{background:#111c30;border:1px solid #34435c;box-shadow:0 18px 60px #0006;max-width:420px}#entrar,#cadastrar{background:#2563eb;color:white;border-radius:12px}.authGoogle{background:#fff;color:#182234;border-radius:12px;padding:13px;font-weight:800}.authSep{text-align:center;color:#aab8ce;font-size:13px}#caixa input,#caixaCadastro input{font-size:16px}#login button:disabled,#cadastro button:disabled{opacity:.5}</style><style>.rated-poster{position:relative;display:block}.rated-poster .age-rating{position:absolute;bottom:5px;left:5px}.age-rating{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 4px;border:1px solid #fff;border-radius:4px;color:white;font-weight:800;font-size:14px}.rating-details{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}#midia{position:relative}.rating-notice{position:absolute;top:10px;left:10px;right:10px;z-index:5;display:flex;align-items:center;gap:8px;background:#000c;color:white;padding:10px;border-radius:6px;pointer-events:none;font-size:13px}.rating-notice[hidden]{display:none!important}</style></head>
 <body>
 
 <div id="avisoInicial" class="modal" hidden>
@@ -521,9 +521,11 @@ function botaoLista(f){
     }
   });
 }
+const ratingColors={L:'#008c45',10:'#008aca',12:'#c5a000',14:'#e77d19',16:'#d52229',18:'#111'};
+function rating(f){const v=String(f.classificacao||'');const b=el('span',{className:'age-rating',textContent:ratingColors[v]?v:'?',title:ratingColors[v]?(v==='L'?'Livre':'Não recomendado para menores de '+v+' anos'):'Classificação não informada'});b.style.background=ratingColors[v]||'#475569';return b;}
 function card(f){
   return el("button",{className:"card",type:"button",onclick:()=>abrir(f)},
-    el("img",{src:f.capa,alt:f.nome,loading:"lazy"}),f.nome,el("small",{textContent:f.info||""}));
+    el("span",{className:"rated-poster"},el("img",{src:f.capa,alt:f.nome,loading:"lazy"}),rating(f)),f.nome,el("small",{textContent:f.info||""}));
 }
 
 function bunnyHls(f){
@@ -572,7 +574,7 @@ function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
     m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
   }
   $("#midia").replaceChildren(m);
-  $("#info").replaceChildren(el("h2",{textContent:f.nome}),el("p",{textContent:f.info||""}),el("p",{textContent:f.desc||""}),botaoLista(f));
+  $("#info").replaceChildren(el("h2",{textContent:f.nome}),el("div",{className:"rating-details"},rating(f),el("span",{textContent:[f.classificacao?"":"Classificação não informada",f.info,f.ano||"",f.duracao?f.duracao+" min":""].filter(Boolean).join(" • ")})),el("p",{textContent:f.avisosConteudo||""}),el("p",{textContent:f.desc||""}),botaoLista(f));
   if(ehCapitulo(f)){
     const eps=episodios(f);let t=0;
     for(const x of eps){

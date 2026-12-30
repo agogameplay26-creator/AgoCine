@@ -90,7 +90,7 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
 </style>
 <style>
 :root{--bg:#080d18;--panel:#111a2b;--panel-2:#172338;--line:#29384f;--gold:#a5b4fc;--red:#635bdf}body{max-width:1440px}.topbar{border:0;background:#111a2b;border-bottom:2px solid #7770ed}.card-box{box-shadow:none}.abas button.on{background:#635bdf}.dash-grid .stat{border-top:3px solid #7770ed;background:linear-gradient(135deg,#1d2942,#141e30)}.dash-grid .stat b{font-size:34px}.dash-grid .stat small{font-size:13px}.acoes button.warn{color:#fcd68b}.acoes button:disabled{opacity:.45;cursor:wait}#aviso:not(:empty){position:fixed;bottom:12px;left:12px;right:12px;z-index:100;background:#243454;border:1px solid #6575a2;box-shadow:0 8px 24px #0008;max-height:25vh;overflow:auto}.tag-status{font-size:12px}.dash-title{font-size:32px}.meta small{word-break:break-word} @media(min-width:900px){#painel{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}#painel>.card-box:first-child{position:sticky;top:95px}.abas{display:flex;flex-direction:column}.abas button{text-align:left;padding:13px}.card-box{margin-top:0}.dash-grid{grid-template-columns:repeat(3,minmax(0,1fr))}} @media(max-width:700px){.abas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.abas button{white-space:normal}.dash-grid .stat b{font-size:27px}.dash-title{font-size:26px}body{padding-bottom:100px}}
-</style></head>
+</style><style>[hidden]{display:none!important}body{max-width:780px;padding:12px 12px 100px}.topbar{position:static;padding:12px}.card-box{padding:14px;margin-top:10px}#painel{display:block!important}#painel[hidden]{display:none!important}.abas{position:fixed;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:#111a2b;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px;margin:0}.abas button{font-size:22px;text-align:center;padding:4px;line-height:1.2}.abas small{display:block;font-size:11px;margin-top:4px}#maisMenu{position:fixed;bottom:80px;right:12px;width:200px;background:#172338;padding:10px;border-radius:12px;z-index:45}.dash-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;gap:7px}.dash-grid .stat{padding:10px;text-align:center}.dash-grid .stat b{font-size:25px}.dash-grid .stat small{font-size:11px}.dash-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dash-actions button{text-align:center;min-height:85px;margin:0}.dash-actions span{display:block;font-size:25px;margin-bottom:5px}.primary-add{background:#2563eb;min-height:48px;margin:5px 0 14px}#aviso:not(:empty){bottom:90px}.acoes button{min-height:42px}.dash-title{font-size:24px}#catalogForm{padding:8px 0}#itens .meta{flex:1 1 120px}#itens .acoes{width:100%}</style></head>
 <body>
 
 <header class="topbar">
@@ -112,20 +112,12 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
       <button id="sair" class="sec sm" type="button">Sair</button>
     </div>
 
-    <div class="abas">
-      <button type="button" class="sec on" data-aba="dashboard">Visão geral</button>
-      <button type="button" class="sec" data-aba="novo">Novo</button>
-      <button type="button" class="sec" data-aba="clientes">Clientes</button>
-      <button type="button" class="sec" data-aba="pendentes">Pendentes</button>
-      <button type="button" class="sec" data-aba="bloqueados">Bloqueados</button>
-      <button type="button" class="sec" data-aba="mural">Mural</button>
-      <button type="button" class="sec" data-aba="filmes">Filmes</button>
-    </div>
+<nav class="abas"><button class="sec on" data-aba="dashboard">⌂<small>Início</small></button><button class="sec" data-aba="clientes">♙<small>Clientes</small></button><button class="sec" data-aba="filmes">▣<small>Catálogo</small></button><button class="sec" id="maisBtn">☰<small>Mais</small></button></nav><div id="maisMenu" hidden><button class="sec" data-aba="novo">Liberar VIP</button><button class="sec" data-aba="pendentes">Pagamentos</button><button class="sec" data-aba="bloqueados">Bloqueados</button><button class="sec" data-aba="mural">Sugestões</button></div>
   </div>
 
   <section id="aba-dashboard" class="card-box">
-<p class="eyebrow">AGOCINE / ADMINISTRAÇÃO</p><h2 class="dash-title">Visão geral</h2><p class="nota">Estatísticas dos registros em acessos (sem a conta administrativa) e do catálogo. Não inclui contas existentes somente no Authentication ou cadastros somente em cadastros_pendentes. Pendentes e bloqueados podem coincidir.</p>
-<div class="dash-grid" id="dashStats"></div><div class="dash-actions"><button type="button" class="sec" data-go="filmes">＋ Gerenciar catálogo</button><button type="button" class="sec" data-go="novo">＋ Liberar acesso</button><button type="button" class="sec" data-go="pendentes">Ver pagamentos pendentes</button></div>
+<h2 class="dash-title">Visão geral</h2>
+<div class="dash-grid" id="dashStats"></div><button type="button" id="novoConteudo" class="primary-add">＋ Adicionar conteúdo</button><div class="dash-actions"><button type="button" class="sec" data-go="clientes"><span>👥</span>Clientes</button><button type="button" class="sec" data-go="novo"><span>👑</span>Liberar VIP</button><button type="button" class="sec" data-go="filmes"><span>🎬</span>Catálogo</button><button type="button" class="sec" data-go="pendentes"><span>💳</span>Pagamentos</button><button type="button" class="sec" data-go="bloqueados"><span>⛔</span>Bloqueados</button><button type="button" class="sec" data-go="mural"><span>💬</span>Sugestões</button></div>
 <p class="nota" id="dashUpdated" role="status"></p><button type="button" class="sec" id="dashRefresh">Atualizar dados</button>
 </section>
 <section id="aba-novo" class="card-box" hidden>
@@ -174,7 +166,7 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
 
   <section id="aba-filmes" class="card-box" hidden>
     <h2>Filmes, Séries e Novelas</h2>
-    <input id="link" type="url" placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4">
+    <button id="toggleForm" type="button">＋ Adicionar conteúdo</button><div id="catalogForm" hidden><input id="link" type="url" placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4">
     <input id="capa" type="url" placeholder="Link da capa (opcional)">
     <input id="nome" placeholder="Nome">
     <select id="tipo">
@@ -188,13 +180,13 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
       <input id="ep" type="number" min="1" placeholder="Episódio / Capítulo">
     </div>
     <p class="nota">Temporada e episódio: para séries e novelas. Use o mesmo Nome em todos os episódios/capítulos.</p>
-    <textarea id="sinopse" rows="4" placeholder="Sinopse (opcional)"></textarea>
+    <label class="field-label" for="classificacao">Classificação indicativa</label><select id="classificacao"><option value="">Não informada</option><option>L</option><option>10</option><option>12</option><option>14</option><option>16</option><option>18</option></select><input id="ano" type="number" min="1888" max="2100" placeholder="Ano de lançamento"><input id="duracao" type="number" min="1" placeholder="Duração em minutos"><label class="field-label" for="avisosConteudo">Avisos de conteúdo</label><input id="avisosConteudo" placeholder="Ex.: Violência, drogas, nudez"><textarea id="sinopse" rows="4" placeholder="Sinopse (opcional)"></textarea>
     <input id="trecho" type="url" placeholder="Link do trecho (opcional)">
     <div class="prazos">
       <button id="add" type="button">Adicionar filme</button>
       <button id="cancelEdit" class="sec" type="button" hidden>Cancelar edição</button><button id="importar" class="sec" type="button">Importar filmes.json</button>
     </div>
-    <div class="toolbar"><select id="tipoFiltro" aria-label="Tipo de conteúdo"><option value="">Todos os tipos</option><option>Filmes</option><option>Séries</option><option>Novelas</option></select><select id="ordemFiltro" aria-label="Ordenação"><option value="original">Ordem original</option><option value="az">Nome A–Z</option><option value="recentes">Mais recentes</option><option value="destaques">Destaques primeiro</option></select></div><p id="catalogCount" class="catalog-count"></p><input id="filtroFilmes" type="search" placeholder="Filtrar filmes, séries, novelas ou capítulos…">
+    </div><div class="toolbar"><select id="tipoFiltro" aria-label="Tipo de conteúdo"><option value="">Todos os tipos</option><option>Filmes</option><option>Séries</option><option>Novelas</option></select><select id="ordemFiltro" aria-label="Ordenação"><option value="original">Ordem original</option><option value="az">Nome A–Z</option><option value="recentes">Mais recentes</option><option value="destaques">Destaques primeiro</option></select></div><p id="catalogCount" class="catalog-count"></p><input id="filtroFilmes" type="search" placeholder="Filtrar filmes, séries, novelas ou capítulos…">
     <ul id="itens"></ul>
   </section>
 </main>
@@ -232,7 +224,7 @@ document.querySelectorAll("[data-d]").forEach(b=>{
   b.onclick=()=>{const d=somar(new Date(),+b.dataset.d);$("#data").value=dia(d);aviso("Vale até "+d.toLocaleDateString("pt-BR")+".")};
 });
 
-function abrirAba(n){
+function abrirAba(n){ $("maisMenu").hidden=true; window.scrollTo(0,0);
   for(const x of ["dashboard","novo","clientes","pendentes","bloqueados","mural","filmes"]) $("#aba-"+x).hidden = x!==n;
   document.querySelectorAll("[data-aba]").forEach(b=>b.classList.toggle("on", b.dataset.aba===n));
 }
@@ -447,7 +439,7 @@ function renderFilmes(){
     const x = d.data() || {};
     const item = linha(
       (x.destaque?"⭐ ":"")+(x.nome||"")+(x.ep?" · T"+(x.temp||1)+" E"+x.ep:""),
-      (x.tipo||"")+" · "+(x.cat||"")+" · ID: "+d.id,
+      (x.tipo||"")+" · "+(x.cat||"")+" · "+(x.classificacao||"Sem classificação"),
       null,
       [
         [x.destaque?"Tirar destaque":"Destacar",async()=>{await setDoc(d.ref,{destaque:!x.destaque},{merge:true});await listar();}],
@@ -549,7 +541,7 @@ const semCapa="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w
 let editando=null;
 
 function editar(d){
-  const f=d.data(); editando=d;
+  const f=d.data(); editando=d; $("catalogForm").hidden=false; for(const k of ["classificacao","ano","duracao","avisosConteudo"]) $(""+k).value=f[k]||"";
   $("#link").value=""; $("#link").disabled=true; $("#link").placeholder="O vídeo continua o mesmo";
   $("#capa").value=(f.capa||"").startsWith("https")?f.capa:"";
   $("#nome").value=f.nome||""; $("#sinopse").value=f.desc||"";
@@ -579,14 +571,14 @@ $("#add").onclick = async () => {
       await setDoc(editando.ref,{...f,...x,nome,tipo:$("#tipo").value,gen:[g],cat:g,info:g,capa:$("#capa").value.trim()||f.capa||""});
       editando=null; $("#cancelEdit").hidden=true; $("#link").disabled=false; $("#link").placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4";
       $("#add").textContent="Adicionar filme";
-      ["temp","ep","link","capa","nome","sinopse","trecho"].forEach(i=>$("#"+i).value="");
+      ["temp","ep","link","capa","nome","sinopse","trecho","classificacao","ano","duracao","avisosConteudo"].forEach(i=>$("#"+i).value="");
       await listar(); return aviso("Alterações salvas.");
     }
     const f=ler($("#link").value.trim()), nome=$("#nome").value.trim();
     if(!nome||!f) return aviso("Preencha o nome e um link válido.");
     const tipo=$("#tipo").value, g=$("#gen").value, capa=$("#capa").value.trim()||f.capa||(f.embed||f.video?semCapa:"");
     await setDoc(doc(db,"filmes",f.id),{...f,...x,capa,nome,tipo,gen:[g],cat:g,info:g,ordem:Date.now()});
-    ["temp","ep","link","capa","nome","sinopse","trecho"].forEach(i=>$("#"+i).value="");
+    ["temp","ep","link","capa","nome","sinopse","trecho","classificacao","ano","duracao","avisosConteudo"].forEach(i=>$("#"+i).value="");
     await listar(); aviso("Filme adicionado.");
   }catch(e){ falha(e); }
 };
@@ -605,16 +597,19 @@ function renderDashboard(){
  const valid=eligible.filter(x=>vipFim(x)?.getTime()>now).length;
  const expired=eligible.filter(x=>{const t=vipFim(x)?.getTime();return Number.isFinite(t)&&t>0&&t<=now;}).length;
  const noVip=eligible.length-valid-expired;
- const cards=[["Clientes registrados",a.length],["VIP ativos",valid],["VIP vencidos",expired],["Cadastros pendentes (acessos)",a.filter(x=>x.pendente).length],["Clientes bloqueados",a.filter(x=>x.bloqueado).length],["Sem VIP ou validade válida",noVip],["Percentual VIP ativo",a.length?(100*valid/a.length).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"0%"],["Filmes",f.filter(x=>x.tipo==="Filmes").length],["Episódios / registros de séries",f.filter(x=>x.tipo==="Séries").length],["Capítulos / registros de novelas",f.filter(x=>x.tipo==="Novelas").length],["Destaques",f.filter(x=>x.destaque).length],["Total no catálogo",f.length]];
+ const cards=[["Clientes",a.length],["VIP ativos",valid],["Pendentes",a.filter(x=>x.pendente).length]];
  $("#dashStats").replaceChildren(...cards.map(([label,n])=>{const el=document.createElement("div");el.className="stat";const b=document.createElement("b"), t=document.createElement("small");b.textContent=n;t.textContent=label;el.append(b,t);return el;}));
  $("#dashUpdated").textContent="Atualizado em "+new Date().toLocaleString("pt-BR");
 }
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>abrirAba(b.dataset.go));
 $("#dashRefresh").onclick=()=>listar().then(()=>aviso("Dados atualizados.")).catch(falha);
 $("#tipoFiltro").onchange=renderFilmes;$("#ordemFiltro").onchange=renderFilmes;
-$("#cancelEdit").onclick=()=>{editando=null;$("#link").disabled=false;$("#link").placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4";$("#add").textContent="Adicionar filme";$("#cancelEdit").hidden=true;["temp","ep","link","capa","nome","sinopse","trecho"].forEach(i=>$("#"+i).value="");aviso("Edição cancelada.");};
+$("#cancelEdit").onclick=()=>{editando=null;$("#link").disabled=false;$("#link").placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4";$("#add").textContent="Adicionar filme";$("#cancelEdit").hidden=true;["temp","ep","link","capa","nome","sinopse","trecho","classificacao","ano","duracao","avisosConteudo"].forEach(i=>$("#"+i).value="");aviso("Edição cancelada.");};
 $("#senha").addEventListener("keydown",e=>{if(e.key==="Enter")$("#entrar").click();});
 
+$("maisBtn").onclick=()=>{$("maisMenu").hidden=!$("maisMenu").hidden};
+$("toggleForm").onclick=()=>{$("catalogForm").hidden=!$("catalogForm").hidden};
+$("novoConteudo").onclick=()=>{abrirAba("filmes");$("catalogForm").hidden=false;};
 </script>
 </body>
 </html>
