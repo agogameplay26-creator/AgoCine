@@ -12,16 +12,16 @@
 <style>
 :root{
   color-scheme:dark;
-  --gold:#d8b878;
-  --gold-soft:#f0dfb4;
-  --gold-ink:#141008;
-  --bg:#080a0f;
-  --surface:#10131b;
-  --surface-2:#171b26;
-  --line:rgba(255,255,255,.09);
-  --line-gold:rgba(216,184,120,.32);
-  --text:#f5f1e8;
-  --muted:#9aa3b2;
+  --gold:#e8edf5;
+  --gold-soft:#ffffff;
+  --gold-ink:#071321;
+  --bg:#061321;
+  --surface:#101e2d;
+  --surface-2:#192838;
+  --line:rgba(210,225,242,.10);
+  --line-gold:rgba(210,225,242,.22);
+  --text:#edf3fa;
+  --muted:#9aa8b8;
   --danger:#e08a8a;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -206,60 +206,66 @@ nav button.on{background:rgba(216,184,120,.14);border:1px solid var(--line-gold)
 #adVideoPlayer{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000}
 #boxPublicidade{margin:28px 16px 8px}
 #slotPublicidade{min-height:220px;border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:12px;display:grid;place-items:center}
-/* AgoCine 2.0 — camada visual e navegação cinematográfica */
-:root{--gold:#dfc17f;--gold-soft:#f7e8bf;--bg:#07080c;--surface:#11141c;--surface-2:#1a1e29}
-body{background:radial-gradient(ellipse at 75% -15%,rgba(216,184,120,.13),transparent 38%),linear-gradient(180deg,#090b11 0%,#07080c 48%,#090b10 100%)}
-header{padding-left:max(20px,calc((100vw - 1440px)/2));padding-right:max(20px,calc((100vw - 1440px)/2));gap:18px}
-header h1{font-size:30px;text-shadow:0 4px 22px rgba(216,184,120,.2)}
-#busca{max-width:560px;padding:12px 18px;background:#12151d;border-color:rgba(255,255,255,.1)}
-#tipos,#generos{max-width:1440px;margin:auto;padding-left:22px;padding-right:22px}
-#tipos{padding-top:18px}#generos{padding-bottom:8px}
-main{max-width:1440px;margin:0 auto}
-#hero{padding:14px 0 4px}
-#trilho{padding:10px 22px 18px;gap:16px}
-.slide{height:clamp(340px,48vw,570px);min-height:340px;flex-basis:88%;max-width:1160px;align-items:flex-start;text-align:left;padding:clamp(24px,5vw,64px);border-radius:26px;background-position:center 28%;position:relative;overflow:hidden}
-.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,10,.92) 0%,rgba(4,6,10,.62) 48%,rgba(4,6,10,.08) 100%);pointer-events:none}
-.slide>*{position:relative;z-index:1}.slide .tag{font-size:11px;letter-spacing:.2em}.slide h2{font-size:clamp(34px,5vw,62px);max-width:650px;text-shadow:0 3px 20px #000}.slide p{max-width:520px;text-align:left;color:#e2dfd6;font-size:14px}.slide .bts{justify-content:flex-start}
-.slide.meio{box-shadow:0 24px 70px rgba(0,0,0,.55);border-color:rgba(223,193,127,.48)}
-#pontos{padding:4px 0 10px}
-#filas{display:grid;gap:28px;padding:4px 0 30px}
-.catalog-row{padding:0 22px;min-width:0}
-.catalog-row h3{margin:10px 0 13px;font-size:19px;letter-spacing:-.02em}
-.catalog-track{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(223,193,127,.4) transparent}
-.catalog-track .card{flex:0 0 clamp(138px,15vw,190px);scroll-snap-align:start;transition:transform .22s ease,filter .22s ease}
-.catalog-track .card:hover{transform:translateY(-5px);filter:brightness(1.12)}
-.card{font-size:13px;line-height:1.35}.card img{aspect-ratio:2/3;border-radius:13px;margin-bottom:9px;box-shadow:0 9px 24px rgba(0,0,0,.25);transition:border-color .2s,box-shadow .2s}.card:hover img{border-color:var(--line-gold);box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.card small{font-size:11px}.card .card-rating{color:var(--gold-soft);font-size:11px;margin-top:4px}
-.continue-row .card img{aspect-ratio:16/10;object-fit:cover}.continue-thumb{position:relative}.continue-thumb:after{content:"";position:absolute;left:0;right:0;bottom:9px;height:4px;background:rgba(255,255,255,.25);border-radius:4px}.continue-thumb i{position:absolute;left:0;bottom:9px;height:4px;background:var(--gold);border-radius:4px;z-index:1}
-#vazio{margin:0 22px;background:var(--surface);border:1px dashed var(--line);border-radius:18px}
-#boxPublicidade{max-width:1396px;margin:30px auto 12px;padding:0 22px}
-nav{max-width:560px;left:50%;right:auto;transform:translateX(-50%);bottom:10px;width:calc(100% - 24px);border:1px solid rgba(223,193,127,.2);border-radius:22px;box-shadow:0 14px 45px rgba(0,0,0,.5);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-nav button{border-radius:15px;padding:9px 8px}nav button.on{background:linear-gradient(180deg,rgba(223,193,127,.2),rgba(223,193,127,.07))}
-#tela{z-index:60;background:radial-gradient(ellipse at 50% 0%,rgba(216,184,120,.09),transparent 35%),var(--bg)}
-#midia{max-height:72vh;margin-top:64px}#info{max-width:1000px;margin:auto;padding:24px 22px 50px;gap:14px}#info h2{font-size:clamp(30px,4vw,44px)}
-#detalhes{z-index:55;padding:0;background:#080a0f;display:block}
-.detail-backdrop{height:min(72vh,650px);min-height:390px;background-position:center 25%;background-size:cover;position:relative;display:flex;align-items:flex-end;padding:clamp(24px,6vw,76px);isolation:isolate}
-.detail-backdrop:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080a0f 0%,rgba(8,10,15,.78) 28%,rgba(8,10,15,.15) 100%),linear-gradient(90deg,rgba(8,10,15,.82),transparent 90%);z-index:-1}
-.detail-content{max-width:850px;display:grid;gap:13px}.detail-content h2{font:700 clamp(36px,6vw,64px)/1.02 'Cormorant Garamond',Georgia,serif;color:#fff}.detail-content p{max-width:680px;color:#d5d4d0}.detail-meta{color:var(--gold-soft);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.detail-actions{display:flex;gap:10px;flex-wrap:wrap}.detail-body{max-width:1200px;margin:auto;padding:22px clamp(18px,4vw,48px) 90px;display:grid;gap:16px}.detail-close{position:absolute;top:calc(16px + env(safe-area-inset-top));left:18px;z-index:2;border-radius:999px;padding:10px 16px;background:rgba(10,12,17,.75);border:1px solid var(--line)}.stars{display:flex;gap:5px}.stars button{font-size:25px;color:#62636a}.stars button.selected{color:var(--gold)}
-#planos{background:radial-gradient(ellipse at 50% 0%,rgba(216,184,120,.13),transparent 40%),var(--bg);padding:calc(26px + env(safe-area-inset-top)) max(20px,calc((100vw - 680px)/2)) 40px}
-.plano-card{padding:24px;border-radius:22px}.plano-card h2{font-size:40px}
-#edperfil{background:radial-gradient(ellipse at 50% 0%,rgba(216,184,120,.12),transparent 45%),var(--bg)}
-#login,#cadastro{background:radial-gradient(ellipse at 50% 0%,rgba(216,184,120,.17),transparent 50%),#080a0f}
-#caixa,#caixaCadastro{box-shadow:0 28px 90px rgba(0,0,0,.45)}
-@media(min-width:900px){#tipos{display:flex;gap:10px}#tipos button{padding:10px 18px}#generos{display:flex;flex-wrap:wrap;gap:8px}#generos button{width:auto;padding:7px 14px}.slide{flex-basis:88%}}
-@media(max-width:640px){header{gap:10px;padding-left:14px;padding-right:14px}header h1{font-size:24px;letter-spacing:.1em}#busca{font-size:12px;padding:10px 12px}#perfil{width:34px;height:34px}#tipos{grid-template-columns:repeat(4,minmax(0,1fr));padding-left:12px;padding-right:12px}#generos{grid-template-columns:repeat(3,minmax(0,1fr));padding-left:12px;padding-right:12px}.slide{height:410px;min-height:410px;flex-basis:94%;padding:25px 22px}.slide h2{font-size:38px}.slide p{font-size:12px}.catalog-row{padding:0 13px}.catalog-track{gap:11px}.catalog-track .card{flex-basis:132px}h3{font-size:16px}nav{bottom:6px}.detail-backdrop{min-height:440px;height:66vh;padding:24px 20px}.detail-content h2{font-size:42px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-/* AgoCine 2.1 — fileiras reais geradas pelo catálogo */
-#filas{display:grid;gap:25px;padding:4px 0 34px}
-.catalog-row{display:block;min-width:0;padding:0 20px}
-.catalog-row h3{margin:12px 0 14px;font-size:clamp(18px,2vw,22px);letter-spacing:-.025em}
-.catalog-track{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(223,193,127,.45) transparent}
-.catalog-track .card{flex:0 0 clamp(132px,16vw,190px);width:clamp(132px,16vw,190px);scroll-snap-align:start;transition:transform .2s ease,filter .2s ease}
-.catalog-track .card:active{transform:scale(.97)}
-.catalog-track .card img{aspect-ratio:2/3;object-fit:cover}
-@media(hover:hover){.catalog-track .card:hover{transform:translateY(-6px);filter:brightness(1.1)}}
-@media(max-width:640px){.catalog-row{padding:0 13px}.catalog-track{gap:11px}.catalog-track .card{flex-basis: min(39vw,156px);width:min(39vw,156px)}#filas{gap:17px}}
+/* AgoCine — visual refresh inspired by the supplied mobile reference */
+body{background:#061321;color:#edf3fa;padding-bottom:calc(88px + env(safe-area-inset-bottom));}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:rgba(4,15,27,.97);border-bottom:0;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;}
+header h1{font-family:'Manrope',system-ui,sans-serif;font-size:16px;letter-spacing:.12em;grid-column:1/-1;color:#f4f7fb;}
+#busca{grid-column:1;grid-row:2;border:0;border-radius:9px;background:#142333;padding:12px 15px;font-size:14px;min-height:44px;}
+#perfil{grid-column:2;grid-row:2;width:44px;height:44px;background:#1b2a3b;color:#f4f7fb;box-shadow:none;border:1px solid rgba(255,255,255,.12)}
+#tipos{display:flex;gap:25px;overflow-x:auto;white-space:nowrap;padding:12px 16px 13px;background:#061321;scrollbar-width:none;}
+#tipos::-webkit-scrollbar{display:none}
+#tipos button{flex:0 0 auto;border:0;border-radius:0;background:transparent;color:#9ca9b8;padding:7px 0;font-size:15px;font-weight:600;position:relative}
+#tipos button.on{background:transparent;color:#f4f7fb;box-shadow:none}
+#tipos button.on:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:3px;border-radius:4px;background:#e9eef5}
+#generos{display:flex;gap:9px;padding:4px 16px 12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+#generos button{flex:0 0 auto;width:auto;min-height:34px;padding:6px 13px;background:#142333;border:1px solid rgba(255,255,255,.08);color:#aab6c4;font-size:12px}
+#generos button.on{background:#263548;color:#fff;border-color:#263548}
+#hero{padding:0;background:#061321}
+#trilho{gap:0;padding:0;overflow-x:auto;scroll-snap-type:x mandatory}
+.slide{flex:0 0 100%;height:clamp(220px,58vw,430px);min-height:0;border:0;border-radius:0;transform:none;opacity:1;scroll-snap-align:center;align-items:flex-start;text-align:left;padding:22px 20px;justify-content:flex-end;background-position:center 30%!important;background-size:cover!important}
+.slide.meio{transform:none;opacity:1;border:0;box-shadow:none}
+.slide h2{font-family:'Manrope',system-ui,sans-serif;font-size:clamp(22px,5vw,34px);max-width:80%;text-shadow:0 2px 12px #000}
+.slide p{font-size:12px;color:#e3e9f0;text-shadow:0 2px 8px #000}
+.slide .tag{font-size:10px;background:rgba(3,12,22,.65);color:#fff;border-color:rgba(255,255,255,.25)}
+.bt{border-radius:8px;background:#1a2b3d;border-color:rgba(255,255,255,.14)}
+.bt.p{background:#f0f3f7;color:#071321;box-shadow:none}
+#pontos{padding:9px 0 5px}
+#pontos i{background:#667487;width:5px;height:5px}
+#pontos i.on{width:18px;background:#eaf0f7}
+#servicos{padding:12px 16px 6px;overflow:hidden}
+#servicos h3,#recomendados{margin:12px 0 12px;font-family:'Manrope',system-ui,sans-serif;font-size:17px;font-weight:600;color:#edf3fa}
+#servicos .service-track{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+#servicos .service-track::-webkit-scrollbar{display:none}
+.service-tile{flex:0 0 31%;min-width:112px;height:66px;border-radius:5px;display:grid;place-items:center;font-size:clamp(13px,3.5vw,18px);font-weight:800;letter-spacing:-.04em;color:#fff;background:#101820;border:1px solid rgba(255,255,255,.07)}
+.service-tile:nth-child(2){background:linear-gradient(135deg,#071b48,#172e68)}
+.service-tile:nth-child(3){background:linear-gradient(120deg,#ed1536,#f36a16)}
+.service-tile:nth-child(4){background:linear-gradient(120deg,#0876b9,#142b50)}
+#recomendados{margin:22px 16px 8px}
+#filas{padding:0 0 14px}
+.grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;padding:12px 16px 4px}
+.card{min-width:0;font-size:12.5px;font-weight:500;color:#e9eef5;line-height:1.35}
+.card img{aspect-ratio:2/3;border-radius:3px;border:0;margin-bottom:7px;background:#132235}
+.card small{font-size:11px;color:#9eacbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{gap:2px;background:rgba(25,27,31,.98);border-top:1px solid rgba(255,255,255,.08);padding:8px 8px calc(8px + env(safe-area-inset-bottom));}
+nav button{border-radius:5px;padding:5px 2px;font-size:11px;color:#8f969f}
+nav button i{font-size:19px;margin-bottom:4px}
+nav button.on{background:transparent;border:0;color:#f4f7fb}
+nav button.on i{filter:brightness(1.4)}
+#boxPublicidade{margin:20px 16px 8px}
+#slotPublicidade{background:#102032;border:1px solid rgba(255,255,255,.08);border-radius:8px}
+@media(min-width:700px){
+  header{grid-template-columns:180px minmax(220px,680px) 48px;justify-content:center;align-items:center;padding:16px 24px;}
+  header h1{grid-column:1;grid-row:1;font-size:19px}
+  #busca{grid-column:2;grid-row:1}
+  #perfil{grid-column:3;grid-row:1}
+  #tipos,#generos,main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .slide{height:min(46vw,480px);border-radius:10px}
+  #hero{padding:12px 16px}
+  .grade{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 16px}
+  #servicos{max-width:1180px;margin:auto}
+}
+
 </style>
 </head>
 <body>
@@ -383,6 +389,16 @@ Novos títulos adicionados com frequência para maratonar à vontade.
 <main>
   <button type="button" data-planos id="renovar" class="promo" hidden></button>
   <section id="hero"></section>
+  <section id="servicos" aria-label="Plataformas de streaming">
+    <h3>Streaming</h3>
+    <div class="service-track">
+      <div class="service-tile">NETFLIX</div>
+      <div class="service-tile">Disney+</div>
+      <div class="service-tile">globoplay</div>
+      <div class="service-tile">prime video</div>
+    </div>
+  </section>
+  <h3 id="recomendados">Recomendados para você</h3>
   <div id="filas"></div>
   <p id="vazio" hidden></p>
   <aside id="boxPublicidade" hidden>
@@ -550,15 +566,7 @@ function desenhar(){
   const vis=filmes.filter(f=>(aba==="inicio"||salvo(f))&&f.nome.toLowerCase().includes(q)&&(tipo==="Tudo"||f.tipo===tipo)&&(gen==="Todos"||f.gen?.includes(gen)));
   $("#hero").hidden=aba!=="inicio"||!!q||tipo!=="Tudo"||gen!=="Todos";
   const unicos=vis.filter((f,i)=>!ehCapitulo(f)||vis.findIndex(x=>x.tipo===f.tipo&&ehCapitulo(x)&&x.nome===f.nome)===i).map(f=>ehCapitulo(f)?(episodios(f)[0]||f):f);
-  // Catálogo em fileiras horizontais por categoria (mantém os mesmos dados e ações originais).
-  const grupos = (aba === "lista" || q || tipo !== "Tudo" || gen !== "Todos")
-    ? [{titulo: aba === "lista" ? "Minha lista" : "Resultados", itens: unicos}]
-    : ["Filmes","Séries","Novelas"].map(t => ({titulo:t, itens:unicos.filter(f=>f.tipo===t)})).filter(g=>g.itens.length);
-  const secoes = grupos.map(g => el("section", {className:"catalog-row"},
-    el("h3", {textContent:g.titulo}),
-    el("div", {className:"catalog-track"}, ...g.itens.map(card))
-  ));
-  $("#filas").replaceChildren(...secoes);
+  $("#filas").replaceChildren(el("div",{className:"grade"},...unicos.map(card)));
   $("#vazio").hidden=vis.length>0;
   $("#vazio").textContent=q||tipo!=="Tudo"||gen!=="Todos"?"Nada por aqui ainda.":"Sua lista está vazia.";
   if(!window.__agocineVipAtivo)carregarBannerDireto("slotPublicidade");
