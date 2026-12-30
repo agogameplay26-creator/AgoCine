@@ -274,6 +274,7 @@ nav button.on i{filter:brightness(1.4)}
 #midia>.ag-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:8px;background:linear-gradient(#0008,transparent 35%,transparent 60%,#000a);pointer-events:none;z-index:2;box-sizing:border-box}
 #midia>.ag-ui[hidden]{display:none!important}.ag-ui button,.ag-ui input{pointer-events:auto}.ag-ui button{background:#0009;color:white;border:1px solid #ffffff40;border-radius:20px;padding:6px 10px;font:600 13px system-ui;min-height:32px}.ag-row{display:flex;align-items:center;gap:8px;justify-content:space-between}.ag-center{justify-content:center}.ag-ui input{flex:1;min-width:0;accent-color:#fff}.ag-time{font:11px system-ui;color:white}.ag-ui .ag-play{font-size:22px;min-width:44px}.ag-feedback{position:absolute!important;inset:0!important;margin:auto;width:max-content!important;height:max-content!important;padding:9px 15px;border-radius:12px;background:#000b!important;color:white;pointer-events:none;z-index:3;font:600 15px system-ui}.ag-feedback[hidden]{display:none!important}
 </style>
+<script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
 </head>
 <body>
 
@@ -523,20 +524,48 @@ function card(f){
     el("img",{src:f.capa,alt:f.nome,loading:"lazy"}),f.nome,el("small",{textContent:f.info||""}));
 }
 
+function bunnyHls(f){
+  for(const raw of [f.video,f.embed]){
+    try{const u=new URL(raw);if(!['player.mediadelivery.net','iframe.mediadelivery.net'].includes(u.hostname)||u.protocol!=='https:'||u.search||u.hash)continue;
+      const match=u.pathname.match(/^\/(?:play|embed)\/854903\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i);
+      if(match)return 'https://vz-0fe85490-83f.b-cdn.net/'+match[1]+'/playlist.m3u8';
+    }catch(_){}
+  }return null;
+}
+let hlsAtual=null;
+function limparHls(){if(hlsAtual){hlsAtual.destroy();hlsAtual=null}}
 function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
+  limparHls();
   itemAtual=f;
   window.__agocineItemAtual=f;
   if(!ignorarAd)window.AgoCineAds?.onCliqueFilme();
   let m;
-  if(f.video){
+  const convertido=bunnyHls(f);
+  const fonte=convertido||f.video;
+  const hls=fonte&&/\.m3u8(?:[?#]|$)/i.test(fonte);
+  if(fonte){
     const bloqueado=!!window.__agocineAdLockActive;
-    m=el("video",{src:f.video,poster:f.capa,controls:true,playsInline:true,muted:bloqueado,preload:"metadata"});
+    m=el("video",{poster:f.capa,controls:true,playsInline:true,muted:bloqueado,preload:"metadata"});
     if(bloqueado){m.volume=0;m.dataset.prevMuted="0";m.dataset.prevVolume="1"}
     if(tempoSalvo>2){
       const aplicar=()=>{if(m.duration&&tempoSalvo<m.duration-5)m.currentTime=tempoSalvo};
       m.readyState>=1?aplicar():m.addEventListener("loadedmetadata",aplicar,{once:true});
     }
     m.addEventListener("timeupdate",()=>salvarEstado(),{passive:true});
+    const fallback=()=>{
+      if(!convertido||$("#midia video")!==m)return;
+      limparHls();m.pause();m.removeAttribute('src');m.load();
+      const b=el('button',{type:'button',textContent:'HLS indisponível — abrir player Bunny',onclick:()=>{
+        if(window.__agocineAdLockActive)return;
+        $("#midia").replaceChildren(el('iframe',{src:f.embed||f.video,allow:'fullscreen; encrypted-media',allowFullscreen:true,title:f.nome}));
+      }});$("#midia").replaceChildren(b);
+    };
+    if(hls){
+      if(m.canPlayType('application/vnd.apple.mpegurl')){m.addEventListener('error',fallback,{once:true});m.src=fonte;}
+      else if(window.Hls?.isSupported()){const h=new Hls();hlsAtual=h;h.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal&&hlsAtual===h)fallback()});h.attachMedia(m);h.loadSource(fonte);}
+      else {setTimeout(fallback,0);}
+    }else m.src=fonte;
+
   }else{
     m=el("iframe",{src:f.embed||A+"embed/"+f.id,allow:"fullscreen; encrypted-media",allowFullscreen:true,title:f.nome});
   }
@@ -555,6 +584,7 @@ function abrir(f,{push=true,ignorarAd=false,tempoSalvo=0}={}){
   if(!ignorarAd)window.AgoCineAds?.onAbrirFilme();
 }
 function fechar(){
+  limparHls();
   window.AgoCineAds?.onFecharFilme();
   itemAtual=null;window.__agocineItemAtual=null;
   $("#tela").hidden=true;$("#midia").replaceChildren();
@@ -1041,6 +1071,7 @@ document.getElementById("copiarPixGerado").onclick=e=>copiarTxt("pixCopiaCola",e
  let cleanup=()=>{};
  async function full(){if(blocked())return; if(document.fullscreenElement===box||box.classList.contains('ag-full')){await exit();return;} try{if(!box.requestFullscreen)throw Error();await box.requestFullscreen();}catch(e){box.classList.add('ag-full');} try{await screen.orientation?.lock?.('landscape')}catch(e){} }
  async function exit(){box.classList.remove('ag-full');if(document.fullscreenElement===box)try{await document.exitFullscreen()}catch(e){} try{screen.orientation?.unlock?.()}catch(e){} }
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)try{screen.orientation?.unlock?.()}catch(_){}});
  document.getElementById('girar').onclick=full;
  document.getElementById('zoomTela').onclick=()=>box.classList.toggle('zoom-fill');
  new MutationObserver(()=>{if(!ad.hidden)exit()}).observe(ad,{attributes:true,attributeFilter:['hidden']});
