@@ -710,10 +710,19 @@ async function carregar(u,vez=1){
   clearInterval(relogio);
   if(!u){pararTimersFilme();limparCountdown();$("#boxPublicidade").hidden=true;$("#login").hidden=false;return}
   try{
-    const acRef=doc(db,"acessos",u.uid);
-    const ac=await getDoc(acRef);
-    if(!ac.exists())await setDoc(acRef,{email:u.email,validade:Timestamp.fromMillis(0),ativo:false,pendente:false,bloqueado:false},{merge:true});
-    const dados=(await getDoc(acRef)).data()||{};
+    let dados={};
+    try{
+      const acRef=doc(db,"acessos",u.uid);
+      const ac=await getDoc(acRef);
+      if(!ac.exists()){
+        try{
+          await setDoc(acRef,{email:u.email,validade:Timestamp.fromMillis(0),ativo:false,pendente:false,bloqueado:false},{merge:true});
+        }catch(_){}
+      }
+      dados=(await getDoc(acRef)).data()||{};
+    }catch(_){
+      dados={};
+    }
     const vip=calcularVip(dados);
     window.AgoCineAds?.setVip(vip.ativo);
 
@@ -736,6 +745,7 @@ async function carregar(u,vez=1){
     montarCarrossel();
     desenhar();
     msg("");
+    if($("#entrar"))$("#entrar").disabled=false;
     $("#login").hidden=true;
     chavePerfil="perfil-"+u.uid;
     mostrarPerfil(u);
@@ -763,6 +773,7 @@ async function carregar(u,vez=1){
     },60000);
   }catch(e){
     if(vez<4){msg("Carregando, aguarde…");setTimeout(()=>{if(auth.currentUser===u)carregar(u,vez+1)},2000*vez);return}
+    if($("#entrar"))$("#entrar").disabled=false;
     msg("Não consegui carregar ("+(e.code||e.message)+").",true);
   }
 }
@@ -864,11 +875,31 @@ document.querySelectorAll("[data-assinar-pix]").forEach(btn=>{
 $("#ver").onclick=()=>{const i=$("#senha"),m=i.type==="password";i.type=m?"text":"password";$("#ver").textContent=m?"Ocultar senha":"Mostrar senha"};
 $("#perfil").onclick=()=>$("#menu").hidden=!$("#menu").hidden;
 $("#sair").onclick=()=>{pararTimersFilme();localStorage.removeItem(STATE_KEY);localStorage.removeItem(AD_STATE_KEY);sairDaConta(auth).then(()=>location.reload())};
-$("#entrar").onclick=()=>{
+$("#entrar").onclick=async()=>{
   const email=$("#email").value.trim(),senha=$("#senha").value;
   if(!email||!senha)return msg("Preencha e-mail e senha.",true);
+  const btn=$("#entrar");
+  btn.disabled=true;
   msg("Entrando…");
-  signInWithEmailAndPassword(auth,email,senha).catch(()=>msg("E-mail ou senha incorretos.",true));
+  const timer=setTimeout(()=>{
+    btn.disabled=false;
+    msg("Demorou para responder. Verifique a internet ou tente de novo.",true);
+  },12000);
+  try{
+    await signInWithEmailAndPassword(auth,email,senha);
+    clearTimeout(timer);
+  }catch(e){
+    clearTimeout(timer);
+    btn.disabled=false;
+    const code=e?.code||"";
+    if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found"){
+      msg("E-mail ou senha incorretos.",true);
+    }else if(code==="auth/too-many-requests"){
+      msg("Muitas tentativas. Aguarde um pouco e tente de novo.",true);
+    }else{
+      msg("Erro ao entrar: "+(code||e?.message||"falha de rede"),true);
+    }
+  }
 };
 $("#esqueci").onclick=()=>{const email=$("#email").value.trim();if(!email)return msg("Digite seu e-mail.",true);sendPasswordResetEmail(auth,email).then(()=>msg("Link enviado (veja o spam)."))};
 $("#abrirCadastro").onclick=()=>{$("#login").hidden=true;$("#cadastro").hidden=false};
@@ -878,13 +909,15 @@ $("#cadastrar").onclick=async()=>{
   if(!contato.includes("@")||senha.length<6)return $("#msgCad").textContent="Use um e-mail válido e senha com 6+ caracteres.";
   try{
     const cred=await createUserWithEmailAndPassword(auth,contato,senha);
-    await setDoc(doc(db,"acessos",cred.user.uid),{
-      email:cred.user.email,
-      validade:Timestamp.fromMillis(0),
-      ativo:false,
-      pendente:false,
-      bloqueado:false
-    },{merge:true});
+    try{
+      await setDoc(doc(db,"acessos",cred.user.uid),{
+        email:cred.user.email,
+        validade:Timestamp.fromMillis(0),
+        ativo:false,
+        pendente:false,
+        bloqueado:false
+      },{merge:true});
+    }catch(_){}
     try{await sendEmailVerification(cred.user)}catch(_){}
     $("#msgCad").textContent="Conta criada! Entrando no AgoCine…";
     $("#cadastro").hidden=true;
