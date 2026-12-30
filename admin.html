@@ -82,16 +82,22 @@ li{
 #login{max-width:420px;margin:28px auto}
 .nota{color:var(--muted);font-size:12.5px;margin:6px 0}
 </style>
+
+<style>
+:root{--bg:#07111e;--panel:#101d2c;--panel-2:#172638;--line:#26374b;--gold:#8dbbff;--red:#2563eb;--text:#f1f5fb;--muted:#9eafc4}
+body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{background:#0c1826;border-radius:12px;padding:18px 20px}h1{font-size:23px;letter-spacing:-.7px}.badge{background:#1c3554;border-color:#34547b;color:#b9d6ff}.card-box{border-radius:16px;padding:24px;box-shadow:0 8px 30px #0002}h2{font-size:20px}button{border-radius:9px;min-height:42px}button.sm{min-height:36px}input,select,textarea{border-radius:9px;min-height:44px}input:focus,select:focus,textarea:focus{border-color:#83b4ff;outline:2px solid #83b4ff33}button:focus-visible{outline:2px solid #a8ceff;outline-offset:2px}.abas{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.abas button{border-radius:9px;padding:12px 6px}.abas button.on{background:#2563eb;color:white}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{padding:18px;background:#142438}.stat b{font-size:28px}.stat small{font-size:12px}.meta{flex:1 1 220px}.acoes{gap:7px}.acoes button{border-radius:8px}li{padding:15px;background:#142235}.dash-title{font-size:28px;margin:0 0 5px;letter-spacing:-.7px}.eyebrow{font-size:11px;letter-spacing:2px;color:#8dbbff;font-weight:800;margin:0 0 10px}.dash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.dash-grid .stat b{color:#fff}.dash-grid .stat small{display:block}.dash-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dash-actions button{text-align:left;padding:14px}.poster-mini{width:54px;height:78px;object-fit:cover;border-radius:7px;background:#24364b;flex:none}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar>*{flex:1 1 140px}.empty{color:var(--muted);padding:20px;text-align:center;display:block}.field-label{display:block;font-size:12px;color:var(--muted);margin-top:10px}.catalog-count{color:var(--muted);font-size:12px}#login{margin:9vh auto;max-width:440px}#login h2{font-size:24px}#aviso:not(:empty){padding:8px 12px;background:#1b3048;border-radius:8px}#aviso{color:#c5dcff} .stat:nth-child(2) b{color:#65d6a2}.stat:nth-child(3) b{color:#f8c66a}
+@media(max-width:700px){body{padding:10px 12px 36px}.topbar{padding:12px;position:static}.card-box{padding:15px}.abas{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}.abas button{flex:0 0 auto;padding:10px 14px}.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px}.dash-actions{grid-template-columns:1fr}.acoes{width:100%}.acoes button{flex:1 1 auto}.dash-title{font-size:24px}.meta{flex-basis:180px}h1{font-size:20px}}
+</style>
 </head>
 <body>
 
 <header class="topbar">
-  <h1>AgoCine Admin <span class="badge">v15</span></h1>
+  <h1>AgoCine Admin <span class="badge">v16</span></h1>
   <p id="aviso" role="status"></p>
 </header>
 
 <section id="login" class="card-box">
-  <h2>Acesso administrativo</h2>
+  <p class="eyebrow">CENTRAL DE GESTÃO</p><h2>Acesso administrativo</h2><p class="nota">Entre com sua conta autorizada para gerenciar o AgoCine.</p>
   <input id="email" type="email" placeholder="Seu e-mail" value="rendaextra2021iago@gmail.com">
   <input id="senha" type="password" placeholder="Sua senha">
   <button id="entrar" type="button">Entrar</button>
@@ -105,7 +111,8 @@ li{
     </div>
 
     <div class="abas">
-      <button type="button" class="sec on" data-aba="novo">Novo</button>
+      <button type="button" class="sec on" data-aba="dashboard">Visão geral</button>
+      <button type="button" class="sec" data-aba="novo">Novo</button>
       <button type="button" class="sec" data-aba="clientes">Clientes</button>
       <button type="button" class="sec" data-aba="pendentes">Pendentes</button>
       <button type="button" class="sec" data-aba="bloqueados">Bloqueados</button>
@@ -114,7 +121,12 @@ li{
     </div>
   </div>
 
-  <section id="aba-novo" class="card-box">
+  <section id="aba-dashboard" class="card-box">
+<p class="eyebrow">AGOCINE / ADMINISTRAÇÃO</p><h2 class="dash-title">Visão geral</h2><p class="nota">Resumo dos registros carregados do seu catálogo e das contas.</p>
+<div class="dash-grid" id="dashStats"></div><div class="dash-actions"><button type="button" class="sec" data-go="filmes">＋ Gerenciar catálogo</button><button type="button" class="sec" data-go="novo">＋ Liberar acesso</button><button type="button" class="sec" data-go="pendentes">Ver pagamentos pendentes</button></div>
+<p class="nota" id="dashUpdated" role="status"></p><button type="button" class="sec" id="dashRefresh">Atualizar dados</button>
+</section>
+<section id="aba-novo" class="card-box" hidden>
     <h2>Novo cliente</h2>
     <input id="aemail" type="email" placeholder="E-mail do amigo">
     <input id="asenha" type="text" placeholder="Senha inicial (6 ou mais)">
@@ -133,7 +145,7 @@ li{
       <button id="atualizarLista" class="sec sm" type="button">Atualizar</button>
     </div>
     <div class="stats">
-      <div class="stat"><b id="stAtivos">0</b><small>Ativos</small></div>
+      <div class="stat"><b id="stAtivos">0</b><small>Não bloqueados / não pendentes</small></div>
       <div class="stat"><b id="stPend">0</b><small>Pendentes</small></div>
       <div class="stat"><b id="stBloq">0</b><small>Bloqueados</small></div>
       <div class="stat"><b id="stBug">0</b><small>Com falha / sem e-mail</small></div>
@@ -178,9 +190,9 @@ li{
     <input id="trecho" type="url" placeholder="Link do trecho (opcional)">
     <div class="prazos">
       <button id="add" type="button">Adicionar filme</button>
-      <button id="importar" class="sec" type="button">Importar filmes.json</button>
+      <button id="cancelEdit" class="sec" type="button" hidden>Cancelar edição</button><button id="importar" class="sec" type="button">Importar filmes.json</button>
     </div>
-    <input id="filtroFilmes" type="search" placeholder="Filtrar filmes, séries, novelas ou capítulos…">
+    <div class="toolbar"><select id="tipoFiltro" aria-label="Tipo de conteúdo"><option value="">Todos os tipos</option><option>Filmes</option><option>Séries</option><option>Novelas</option></select><select id="ordemFiltro" aria-label="Ordenação"><option value="original">Ordem original</option><option value="az">Nome A–Z</option><option value="recentes">Mais recentes</option><option value="destaques">Destaques primeiro</option></select></div><p id="catalogCount" class="catalog-count"></p><input id="filtroFilmes" type="search" placeholder="Filtrar filmes, séries, novelas ou capítulos…">
     <ul id="itens"></ul>
   </section>
 </main>
@@ -219,7 +231,7 @@ document.querySelectorAll("[data-d]").forEach(b=>{
 });
 
 function abrirAba(n){
-  for(const x of ["novo","clientes","pendentes","bloqueados","mural","filmes"]) $("#aba-"+x).hidden = x!==n;
+  for(const x of ["dashboard","novo","clientes","pendentes","bloqueados","mural","filmes"]) $("#aba-"+x).hidden = x!==n;
   document.querySelectorAll("[data-aba]").forEach(b=>b.classList.toggle("on", b.dataset.aba===n));
 }
 document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>abrirAba(b.dataset.aba));
@@ -423,14 +435,20 @@ function renderAcessos(){
 function renderFilmes(){
   const q = ($("#filtroFilmes").value || "").trim().toLowerCase();
   const lista = cacheFilmes.filter(d=>{
-    if (!q) return true;
     const x = d.data() || {};
+    if ($("#tipoFiltro").value && x.tipo !== $("#tipoFiltro").value) return false;
+    if (!q) return true;
     return (x.nome||"").toLowerCase().includes(q) || (x.tipo||"").toLowerCase().includes(q) || (x.cat||"").toLowerCase().includes(q);
   });
 
+  const ordem = $("#ordemFiltro").value;
+  if(ordem === "az") lista.sort((a,b)=>(a.data().nome||"").localeCompare(b.data().nome||"","pt-BR"));
+  if(ordem === "recentes") lista.sort((a,b)=>(Number(b.data().ordem)||0)-(Number(a.data().ordem)||0));
+  if(ordem === "destaques") lista.sort((a,b)=>Number(!!b.data().destaque)-Number(!!a.data().destaque));
+  $("#catalogCount").textContent = `${lista.length} de ${cacheFilmes.length} registros`;
   $("#itens").replaceChildren(...lista.map(d=>{
     const x = d.data() || {};
-    return linha(
+    const item = linha(
       (x.destaque?"⭐ ":"")+(x.nome||"")+(x.ep?" · T"+(x.temp||1)+" E"+x.ep:""),
       (x.tipo||"")+" · "+(x.cat||"")+" · ID: "+d.id,
       null,
@@ -447,7 +465,10 @@ function renderFilmes(){
         ["Remover",async()=>{if(!confirm("Remover?"))return;await deleteDoc(d.ref);await listar();},"danger"]
       ]
     );
+    if(typeof x.capa === "string" && /^https:\/\//i.test(x.capa)){const img=document.createElement("img");img.className="poster-mini";img.loading="lazy";img.referrerPolicy="no-referrer";img.alt="";img.src=x.capa;img.onerror=()=>img.remove();item.prepend(img);}
+    return item;
   }));
+  if(!lista.length){const li=document.createElement("li");li.className="empty";li.textContent="Nenhum conteúdo encontrado.";$("#itens").append(li);}
 }
 
 async function listar(){
@@ -466,6 +487,7 @@ async function listar(){
   const fs = await getDocs(collection(db,"filmes"));
   cacheFilmes = fs.docs;
   renderFilmes();
+  renderDashboard();
 }
 
 $("#filtroClientes").oninput = renderAcessos;
@@ -533,7 +555,7 @@ function editar(d){
   $("#nome").value=f.nome||""; $("#sinopse").value=f.desc||"";
   $("#temp").value=f.temp||""; $("#ep").value=f.ep||""; $("#trecho").value=f.trechoLink||"";
   $("#tipo").value=f.tipo||"Filmes"; $("#gen").value=f.gen?.[0]||"Em Alta";
-  $("#add").textContent="Salvar edição";
+  $("#add").textContent="Salvar edição"; $("#cancelEdit").hidden=false;
   aviso("Editando: "+(f.nome||"")); scrollTo(0,0);
 }
 
@@ -555,7 +577,7 @@ $("#add").onclick = async () => {
       const f=editando.data(), nome=$("#nome").value.trim(), g=$("#gen").value;
       if(!nome) return aviso("Preencha o nome.");
       await setDoc(editando.ref,{...f,...x,nome,tipo:$("#tipo").value,gen:[g],cat:g,info:g,capa:$("#capa").value.trim()||f.capa||""});
-      editando=null; $("#link").disabled=false; $("#link").placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4";
+      editando=null; $("#cancelEdit").hidden=true; $("#link").disabled=false; $("#link").placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4";
       $("#add").textContent="Adicionar filme";
       ["temp","ep","link","capa","nome","sinopse","trecho"].forEach(i=>$("#"+i).value="");
       await listar(); return aviso("Alterações salvas.");
@@ -576,6 +598,20 @@ $("#importar").onclick = async () => {
     await listar(); aviso("Filmes importados.");
   }catch(e){ falha(e); }
 };
+
+function renderDashboard(){
+ const a=cacheAcessos.map(d=>d.data()), f=cacheFilmes.map(d=>d.data()), now=Date.now();
+ const valid=a.filter(x=>!x.bloqueado&&!x.pendente&&x.validade?.toMillis?.()>now).length;
+ const cards=[["Registros de clientes",a.length],["Acessos com validade futura",valid],["Pendentes",a.filter(x=>x.pendente).length],["Bloqueados",a.filter(x=>x.bloqueado).length],["Filmes",f.filter(x=>x.tipo==="Filmes").length],["Episódios / registros de séries",f.filter(x=>x.tipo==="Séries").length],["Capítulos / registros de novelas",f.filter(x=>x.tipo==="Novelas").length],["Destaques",f.filter(x=>x.destaque).length],["Total no catálogo",f.length]];
+ $("#dashStats").replaceChildren(...cards.map(([label,n])=>{const el=document.createElement("div");el.className="stat";const b=document.createElement("b"), t=document.createElement("small");b.textContent=n;t.textContent=label;el.append(b,t);return el;}));
+ $("#dashUpdated").textContent="Atualizado em "+new Date().toLocaleString("pt-BR");
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>abrirAba(b.dataset.go));
+$("#dashRefresh").onclick=()=>listar().then(()=>aviso("Dados atualizados.")).catch(falha);
+$("#tipoFiltro").onchange=renderFilmes;$("#ordemFiltro").onchange=renderFilmes;
+$("#cancelEdit").onclick=()=>{editando=null;$("#link").disabled=false;$("#link").placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4";$("#add").textContent="Adicionar filme";$("#cancelEdit").hidden=true;["temp","ep","link","capa","nome","sinopse","trecho"].forEach(i=>$("#"+i).value="");aviso("Edição cancelada.");};
+$("#senha").addEventListener("keydown",e=>{if(e.key==="Enter")$("#entrar").click();});
+
 </script>
 </body>
 </html>
