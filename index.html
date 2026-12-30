@@ -275,7 +275,7 @@ nav button.on i{filter:brightness(1.4)}
 #midia>.ag-ui[hidden]{display:none!important}.ag-ui button,.ag-ui input{pointer-events:auto}.ag-ui button{background:#0009;color:white;border:1px solid #ffffff40;border-radius:20px;padding:6px 10px;font:600 13px system-ui;min-height:32px}.ag-row{display:flex;align-items:center;gap:8px;justify-content:space-between}.ag-center{justify-content:center}.ag-ui input{flex:1;min-width:0;accent-color:#fff}.ag-time{font:11px system-ui;color:white}.ag-ui .ag-play{font-size:22px;min-width:44px}.ag-feedback{position:absolute!important;inset:0!important;margin:auto;width:max-content!important;height:max-content!important;padding:9px 15px;border-radius:12px;background:#000b!important;color:white;pointer-events:none;z-index:3;font:600 15px system-ui}.ag-feedback[hidden]{display:none!important}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
-</head>
+<style>#login,#cadastro{overflow-y:auto;justify-content:safe center;background:radial-gradient(ellipse at top,#192d50,#080f1e 65%)}#caixa,#caixaCadastro{background:#111c30;border:1px solid #34435c;box-shadow:0 18px 60px #0006;max-width:420px}#entrar,#cadastrar{background:#2563eb;color:white;border-radius:12px}.authGoogle{background:#fff;color:#182234;border-radius:12px;padding:13px;font-weight:800}.authSep{text-align:center;color:#aab8ce;font-size:13px}#caixa input,#caixaCadastro input{font-size:16px}#login button:disabled,#cadastro button:disabled{opacity:.5}</style></head>
 <body>
 
 <div id="avisoInicial" class="modal" hidden>
@@ -355,8 +355,8 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   <h1>AGOCINE</h1>
   <div id="caixa">
     <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:30px">Entrar</h2>
-    <input id="email" type="email" placeholder="E-mail">
-    <input id="senha" type="password" placeholder="Senha">
+    <button id="googleLogin" class="authGoogle" type="button">G · Continuar com Google</button><div class="authSep">ou entre com seu e-mail</div><input id="email" type="email" autocomplete="email" placeholder="E-mail">
+    <input id="senha" autocomplete="current-password" type="password" placeholder="Senha">
     <button id="ver" type="button" style="align-self:flex-end;color:var(--muted);font-size:12.5px">Mostrar senha</button>
     <button id="entrar" type="button">Entrar</button>
     <p id="msg" role="status" style="color:var(--muted);font-size:13.5px"></p>
@@ -371,9 +371,9 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   <div id="caixaCadastro">
     <button id="voltarLogin" type="button" style="align-self:flex-start;color:var(--muted)">‹ Voltar para entrar</button>
     <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:30px">Criar conta</h2>
-    <input id="cadContato" type="text" placeholder="E-mail ou celular">
+    <p class="authSep">Crie sua conta gratuita. Seu VIP fica vinculado à sua conta.</p><input id="cadContato" type="email" autocomplete="email" placeholder="Seu e-mail">
     <input id="cadSenha" type="password" placeholder="Senha (mínimo 6 caracteres)">
-    <button id="cadastrar" type="button">Criar conta</button>
+    <input id="cadConfirm" type="password" autocomplete="new-password" placeholder="Confirme sua senha"><button id="cadastrar" type="button">Criar conta</button>
     <p id="msgCad" role="status" style="color:var(--muted);font-size:13px"></p>
   </div>
 </div>
@@ -386,7 +386,7 @@ Novos títulos adicionados com frequência para maratonar à vontade.
     <b id="conta"></b>
     <span id="vale"></span>
     <button type="button" data-planos>Planos</button>
-    <button id="editar" type="button">Editar perfil</button>
+    <button id="vincularGoogle" type="button">Vincular Google</button><button id="confirmarEmail" type="button">Confirmar e-mail</button><button id="editar" type="button">Editar perfil</button>
     <button id="sair" type="button">Sair da conta</button>
   </div>
 </header>
@@ -654,7 +654,7 @@ window.safeCssUrl=safeCssUrl;
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signOut as sairDaConta,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,sendEmailVerification,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,signOut as sairDaConta,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,sendEmailVerification,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup,linkWithPopup,reload} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {addDoc,updateDoc,arrayUnion,arrayRemove,getFirestore,doc,getDoc,getDocs,setDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const cfg={apiKey:"AIzaSyCdQVb7Yk59PPx1k38OOsHXvt_mJIpFHf4",authDomain:"agocine.firebaseapp.com",projectId:"agocine",storageBucket:"agocine.firebasestorage.app",messagingSenderId:"904504528393",appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"};
@@ -817,19 +817,14 @@ async function carregar(u,vez=1){
   clearInterval(relogio);
   if(!u){pararTimersFilme();limparCountdown();$("#boxPublicidade").hidden=true;$("#login").hidden=false;return}
   try{
-    let dados={};
-    try{
-      const acRef=doc(db,"acessos",u.uid);
-      const ac=await getDoc(acRef);
-      if(!ac.exists()){
-        try{
-          await setDoc(acRef,{email:u.email,validade:Timestamp.fromMillis(0),ativo:false,pendente:false,bloqueado:false},{merge:true});
-        }catch(_){}
-      }
-      dados=(await getDoc(acRef)).data()||{};
-    }catch(_){
-      dados={};
+    const acRef=doc(db,"acessos",u.uid);
+    let ac=await getDoc(acRef);
+    if(!ac.exists()){
+      try{await setDoc(acRef,{email:u.email,validade:Timestamp.fromMillis(0),pendente:true});}
+      catch(e){ac=await getDoc(acRef);if(!ac.exists())throw e;}
+      ac=await getDoc(acRef);
     }
+    const dados=ac.data()||{};
     const vip=calcularVip(dados);
     window.AgoCineAds?.setVip(vip.ativo);
 
@@ -853,7 +848,7 @@ async function carregar(u,vez=1){
     desenhar();
     msg("");
     if($("#entrar"))$("#entrar").disabled=false;
-    $("#login").hidden=true;
+    $("#login").hidden=true;$("#cadastro").hidden=true;
     chavePerfil="perfil-"+u.uid;
     mostrarPerfil(u);
     restauracaoPendente=lerEstado();
@@ -881,6 +876,7 @@ async function carregar(u,vez=1){
   }catch(e){
     if(vez<4){msg("Carregando, aguarde…");setTimeout(()=>{if(auth.currentUser===u)carregar(u,vez+1)},2000*vez);return}
     if($("#entrar"))$("#entrar").disabled=false;
+    $("#cadastro").hidden=true;$("#login").hidden=false;
     msg("Não consegui carregar ("+(e.code||e.message)+").",true);
   }
 }
@@ -1008,30 +1004,23 @@ $("#entrar").onclick=async()=>{
     }
   }
 };
-$("#esqueci").onclick=()=>{const email=$("#email").value.trim();if(!email)return msg("Digite seu e-mail.",true);sendPasswordResetEmail(auth,email).then(()=>msg("Link enviado (veja o spam)."))};
+const authErro=e=>({"auth/invalid-email":"E-mail inválido.","auth/email-already-in-use":"Este e-mail já possui conta. Entre ou recupere sua senha.","auth/weak-password":"Escolha uma senha mais forte.","auth/too-many-requests":"Muitas tentativas. Aguarde e tente novamente.","auth/network-request-failed":"Sem conexão. Tente novamente.","auth/popup-closed-by-user":"Login cancelado.","auth/popup-blocked":"Permita pop-ups no navegador e tente novamente.","auth/account-exists-with-different-credential":"Entre com sua senha original e vincule o Google no menu da conta.","auth/credential-already-in-use":"Este Google já pertence a outra conta. Procure o suporte.","auth/unauthorized-domain":"Domínio não autorizado no Firebase."}[e.code]||"Não foi possível concluir ("+(e.code||"erro")+").");
+$("#googleLogin").onclick=async()=>{const b=$("#googleLogin");b.disabled=true;try{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,p)}catch(e){msg(authErro(e),true)}finally{b.disabled=false}};
+$("#esqueci").onclick=async()=>{const email=$("#email").value.trim();if(!email)return msg("Digite seu e-mail para recuperar a senha.",true);const b=$("#esqueci");b.disabled=true;try{await sendPasswordResetEmail(auth,email);msg("Se a conta existir, você receberá um link. Confira também o spam.")}catch(e){msg(authErro(e),true)}finally{b.disabled=false}};
 $("#abrirCadastro").onclick=()=>{$("#login").hidden=true;$("#cadastro").hidden=false};
 $("#voltarLogin").onclick=()=>{$("#cadastro").hidden=true;$("#login").hidden=false};
 $("#cadastrar").onclick=async()=>{
-  const contato=$("#cadContato").value.trim(),senha=$("#cadSenha").value;
-  if(!contato.includes("@")||senha.length<6)return $("#msgCad").textContent="Use um e-mail válido e senha com 6+ caracteres.";
-  try{
-    const cred=await createUserWithEmailAndPassword(auth,contato,senha);
-    try{
-      await setDoc(doc(db,"acessos",cred.user.uid),{
-        email:cred.user.email,
-        validade:Timestamp.fromMillis(0),
-        ativo:false,
-        pendente:false,
-        bloqueado:false
-      },{merge:true});
-    }catch(_){}
-    try{await sendEmailVerification(cred.user)}catch(_){}
-    $("#msgCad").textContent="Conta criada! Entrando no AgoCine…";
-    $("#cadastro").hidden=true;
-    await carregar(cred.user);
-  }catch(e){$("#msgCad").textContent=e.message}
+ const contato=$("#cadContato").value.trim(),senha=$("#cadSenha").value,b=$("#cadastrar"),m=$("#msgCad");
+ if(!$("#cadContato").checkValidity()||!contato||senha.length<6){m.textContent="Informe um e-mail válido e senha de pelo menos 6 caracteres.";return}
+ if(senha!==$("#cadConfirm").value){m.textContent="As senhas não coincidem.";return}
+ b.disabled=true;m.textContent="Criando conta…";
+ try{const cred=await createUserWithEmailAndPassword(auth,contato,senha);try{await sendEmailVerification(cred.user);alert("Enviamos um link de confirmação ao seu e-mail. Confira também o spam.")}catch(e){alert("Conta criada. Você pode reenviar a confirmação pelo menu da conta.")}}
+ catch(e){m.textContent=authErro(e)}finally{b.disabled=false}
 };
-
+$("#confirmarEmail").onclick=async()=>{const u=auth.currentUser;if(!u)return;try{await reload(u);if(u.emailVerified){alert("Seu e-mail já está confirmado.");return}await sendEmailVerification(u);alert("Link de confirmação enviado. Confira o spam.")}catch(e){alert(authErro(e))}};
+$("#vincularGoogle").onclick=async()=>{const u=auth.currentUser;if(!u)return;if(u.providerData.some(p=>p.providerId==="google.com")){alert("Google já vinculado.");return}try{await linkWithPopup(u,new GoogleAuthProvider());alert("Google vinculado à sua conta atual.")}catch(e){alert(authErro(e))}};
+$("#senha").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("#entrar").disabled)$("#entrar").click()});
+$("#cadConfirm").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("#cadastrar").disabled)$("#cadastrar").click()});
 async function verMural(){
   try{
     const q=await getDocs(collection(db,"mural")),eu=auth.currentUser.uid;
