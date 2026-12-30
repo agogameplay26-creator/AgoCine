@@ -521,7 +521,18 @@ window.restaurarEstadoAgoCine=function(){
   desenhar();
   if(st.telaAberta&&st.itemId){
     const alvo=filmes.find(x=>x.id===st.itemId);
-    if(alvo)abrir(alvo,{push:false,ignorarAd:true,tempoSalvo:st.vidId===alvo.id?(st.vidTempo||0):0});
+    if(alvo){
+      const precisaAd=(()=>{
+        if(window.__agocineVipAtivo)return false;
+        try{
+          const adSt=JSON.parse(localStorage.getItem(AD_STATE_KEY)||"null");
+          if(adSt?.pendingUntil&&adSt.pendingUntil>Date.now())return true;
+          if(!adSt?.lastCompletedAt)return true;
+          return (Date.now()-adSt.lastCompletedAt)>=10*60*1000;
+        }catch(_){return true}
+      })();
+      abrir(alvo,{push:false,ignorarAd:!precisaAd,tempoSalvo:st.vidId===alvo.id?(st.vidTempo||0):0});
+    }
   }
   if(!isMural&&$("#tela").hidden&&(Number(st.scrollY)||0)>0){
     setTimeout(()=>window.scrollTo({top:Number(st.scrollY)||0,behavior:"instant"}),250);
@@ -545,7 +556,7 @@ const msg=(t,erro)=>{$("#msg").textContent=t;$("#msg").style.color=erro?"#e08a8a
 auth.languageCode="pt-BR";
 
 const VIDEO_AD_SECONDS=30, AD_INTERVAL_MS=10*60*1000;
-let sessaoVipAtiva=false, playerAdTimer=null, countdownTimer=null, ultimoCliqueAnuncio=0, adLockActive=false, pixPollTimer=null, relogio=null, chavePerfil="", perfil={};
+let sessaoVipAtiva=false, playerAdTimer=null, countdownTimer=null, ultimoCliqueAnuncio=0, adLockActive=false, pixPollTimer=null, relogio=null, chavePerfil="", perfil={}; window.__agocineAdLockActive=false;
 
 const toDateSafe=v=>{if(!v)return null;if(typeof v.toDate==="function")return v.toDate();const d=new Date(v);return Number.isNaN(d.getTime())?null:d};
 const pararTimersFilme=()=>{clearInterval(playerAdTimer);playerAdTimer=null};
@@ -556,12 +567,37 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
   if(sessaoVipAtiva){onDone?.();return}
   const modal=$("#adVideoModal"), timerEl=$("#adVideoTimer"), btnFechar=$("#adVideoFechar");
   const player=$("#adVideoPlayer"), fallback=$("#adVideoFallback");
-  adLockActive=true; btnFechar.disabled=true; btnFechar.textContent="Aguarde o tempo acabar…";
+  adLockActive=true; window.__agocineAdLockActive=true;
+  try{
+    const cur=JSON.parse(localStorage.getItem(AD_STATE_KEY)||"null")||{};
+    if(!cur.pendingUntil||cur.pendingUntil<=Date.now()){
+      localStorage.setItem(AD_STATE_KEY,JSON.stringify({pendingUntil:Date.now()+segundos*1000,lastCompletedAt:cur.lastCompletedAt||0}));
+    }
+  }catch(_){}
+  btnFechar.disabled=true; btnFechar.textContent="Aguarde o tempo acabar…";
   modal.hidden=false;
   if(player&&CUSTOM_AD_VIDEO_SRC){
     fallback.hidden=true;
     player.hidden=false;
-    document.querySelectorAll("#midia video").forEach(v=>{try{v.pause()}catch(_){}});
+    const pausarMidiaFilme=()=>{
+      document.querySelectorAll("#midia video").forEach(v=>{try{v.pause()}catch(_){}});
+      document.querySelectorAll("#midia iframe").forEach(fr=>{
+        try{
+          if(!fr.dataset.origSrc)fr.dataset.origSrc=fr.src;
+          fr.dataset.pausedByAd="1";
+          fr.src="about:blank";
+        }catch(_){}
+      });
+    };
+    pausarMidiaFilme();
+    if(!window.__agocineAdPlayGuard){
+      window.__agocineAdPlayGuard=true;
+      document.addEventListener("play",ev=>{
+        if(window.__agocineAdLockActive&&ev.target&&ev.target.id!=="adVideoPlayer"){
+          try{ev.target.pause()}catch(_){}
+        }
+      },true);
+    }
     player.loop=false;
     player.muted=false;
     player.volume=1;
@@ -592,9 +628,13 @@ function abrirVideoAdObrigatorio(onDone,{segundos=VIDEO_AD_SECONDS}={}){
   $("#adVipBtn").onclick=()=>{$("#planos").hidden=false};
   btnFechar.onclick=()=>{
     if(btnFechar.disabled)return;
-    adLockActive=false; limparCountdown();
+    adLockActive=false; window.__agocineAdLockActive=false; limparCountdown();
+    try{localStorage.setItem(AD_STATE_KEY,JSON.stringify({pendingUntil:0,lastCompletedAt:Date.now()}))}catch(_){}
     if(player){player.pause?.();player.removeAttribute("src");player.load?.()}
     modal.hidden=true;
+    document.querySelectorAll("#midia iframe[data-paused-by-ad='1']").forEach(fr=>{
+      try{if(fr.dataset.origSrc)fr.src=fr.dataset.origSrc;delete fr.dataset.pausedByAd}catch(_){}
+    });
     document.querySelectorAll("#midia video").forEach(v=>{try{v.play?.().catch(()=>{})}catch(_){}});
     window.carregarBannerDireto?.("slotPublicidade");
     onDone?.();
@@ -664,6 +704,9 @@ async function carregar(u,vez=1){
       $("#avisoInicial").hidden=true;
       salvarEstado({avisoVisto:true});
       if(restauracaoPendente)window.restaurarEstadoAgoCine?.();
+      if(window.__agocineAdLockActive){
+        document.querySelectorAll("#midia video").forEach(v=>{try{v.pause()}catch(_){}});
+      }
       if(!perfil.nome)abrirPerfil();
     };
     $("#continuarAviso").onclick=fecharAviso;
