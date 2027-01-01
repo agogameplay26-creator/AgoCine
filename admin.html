@@ -105,7 +105,7 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
   <button id="entrar" type="button">Entrar</button>
 </section>
 
-<main id="painel" hidden>
+<main id="painel" hidden><details class="card-box" id="agoControl"><summary>⚙ Controle do aplicativo</summary><p>Configurações públicas — não inclua dados privados.</p><label><input type="checkbox" id="ctlMaint"> Modo manutenção</label><textarea id="ctlMsg" maxlength="1000" placeholder="Mensagem de manutenção"></textarea><label>Comunicado geral (vazio = desativado)</label><textarea id="ctlNotice" maxlength="1000"></textarea><label>Aviso de atualização (vazio = desativado)</label><textarea id="ctlUpdate" maxlength="1000"></textarea><label>Link HTTPS da atualização (opcional)</label><input id="ctlLink" type="url" maxlength="1000"><button id="ctlLoad" type="button">Carregar configurações</button><button id="ctlSave" type="button" disabled>Salvar configurações</button><p id="ctlStatus" role="status"></p></details>
   <div class="card-box">
     <div class="topo">
       <p id="quem"></p>
@@ -194,7 +194,7 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDocsFromServer,onSnapshot,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDocFromServer,getDocsFromServer,onSnapshot,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const ADMIN_UID = "5Q5xhZebzIgNOQ5THXXB4Pu6lMK2";
 const ADMIN_EMAIL = "rendaextra2021iago@gmail.com";
@@ -494,6 +494,14 @@ $("#entrar").onclick = () => {
   signInWithEmailAndPassword(auth,$("#email").value.trim(),$("#senha").value).catch(falha);
 };
 $("#sair").onclick = () => signOut(auth).then(()=>location.reload());
+
+
+const ctlRef=doc(db,"configuracoes","app");
+const ctlStatus=t=>$("#ctlStatus").textContent=t;
+async function ctlLoad(){ $("#ctlSave").disabled=true; try {const s=await getDocFromServer(ctlRef),d=s.data()||{}; $("#ctlMaint").checked=d.manutencao===true; $("#ctlMsg").value=d.mensagem||""; $("#ctlNotice").value=d.comunicado||""; $("#ctlUpdate").value=d.atualizacao||""; $("#ctlLink").value=d.link||""; $("#ctlSave").disabled=false;ctlStatus("Configurações carregadas.");}catch(e){ctlStatus("Falha ao carregar: "+e.message);}}
+$("#ctlLoad").onclick=ctlLoad;
+$("#agoControl").addEventListener("toggle",()=>{if($("#agoControl").open&&$("#ctlSave").disabled)ctlLoad();});
+$("#ctlSave").onclick=async()=>{const d={manutencao:$("#ctlMaint").checked,mensagem:$("#ctlMsg").value.trim(),comunicado:$("#ctlNotice").value.trim(),atualizacao:$("#ctlUpdate").value.trim(),link:$("#ctlLink").value.trim()};if(d.link){try{if(new URL(d.link).protocol!=="https:")throw Error();}catch{ctlStatus("Use um link HTTPS válido.");return;}}if(!confirm("Publicar configurações para todos os clientes?"))return;$("#ctlSave").disabled=true;try{await setDoc(ctlRef,d);ctlStatus("Configurações publicadas.");}catch(e){ctlStatus("Falha: "+e.message);}finally{$("#ctlSave").disabled=false;}};
 
 let pararAcessos=null;
 onAuthStateChanged(auth, async u => {
