@@ -194,7 +194,7 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDocs,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDocsFromServer,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const ADMIN_UID = "5Q5xhZebzIgNOQ5THXXB4Pu6lMK2";
 const ADMIN_EMAIL = "rendaextra2021iago@gmail.com";
@@ -238,7 +238,7 @@ async function renovar(ref,email,fim,n){
     vipAte:Timestamp.fromDate(d),
     expiraEm:Timestamp.fromDate(d),
     ativo:true,
-    bloqueado:false,
+    bloqueado:false,desativado:false,
     pendente:false
   },{merge:true});
   await listar();
@@ -275,7 +275,7 @@ async function excluirCliente(docSnap){
   const x = docSnap.data() || {};
   const rotulo = x.email || ("ID " + docSnap.id);
   if (!confirm("Desativar a conta de " + rotulo + "? O login será bloqueado, mas o cadastro no Authentication será preservado. Você poderá reativar em Bloqueados.")) return;
-  await setDoc(docSnap.ref,{bloqueado:true,pendente:false,antes:x.bloqueado?(x.antes||Timestamp.fromMillis(0)):Timestamp.fromDate(vipFim(x)||new Date(0)),validade:Timestamp.fromMillis(0),vipAte:Timestamp.fromMillis(0),expiraEm:Timestamp.fromMillis(0),ativo:false},{merge:true});
+  await setDoc(docSnap.ref,{bloqueado:true,pendente:false,desativado:true,antes:Timestamp.fromMillis(0),validade:Timestamp.fromMillis(0),vipAte:Timestamp.fromMillis(0),expiraEm:Timestamp.fromMillis(0),ativo:false},{merge:true});
   await listar();
   aviso("Conta desativada: " + rotulo + ". Para exclusão definitiva, use também o Firebase Authentication.");
 }
@@ -362,8 +362,9 @@ function renderAcessos(){
   $("#bloq").replaceChildren(...parados.map(d=>{
     const x = d.data() || {};
     const btns = [
-      ["Desbloquear",async()=>{
-        await setDoc(d.ref,{bloqueado:false,pendente:false,validade:x.antes||Timestamp.fromMillis(0),vipAte:x.antes||Timestamp.fromMillis(0),expiraEm:x.antes||Timestamp.fromMillis(0),ativo:!!(x.antes?.toMillis?.()>Date.now())},{merge:true});
+      ["Desbloquear / reativar",async()=>{
+        const restaurar=x.desativado?Timestamp.fromMillis(0):(x.antes||Timestamp.fromMillis(0));
+        await setDoc(d.ref,{bloqueado:false,desativado:false,pendente:false,validade:restaurar,vipAte:restaurar,expiraEm:restaurar,ativo:restaurar.toMillis()>Date.now()},{merge:true});
         await listar();abrirAba("clientes");
         aviso((x.email||d.id)+" desbloqueado.");
       }]
@@ -461,11 +462,11 @@ function renderFilmes(){
 }
 
 async function listar(){
-  const am = await getDocs(collection(db,"acessos"));
+  const am = await getDocsFromServer(collection(db,"acessos"));
   cacheAcessos = am.docs;
   renderAcessos();
 
-  const mu = await getDocs(collection(db,"mural"));
+  const mu = await getDocsFromServer(collection(db,"mural"));
   $("#ideias").replaceChildren(...mu.docs.sort((a,b)=>(b.data().votos?.length||0)-(a.data().votos?.length||0)).map(d=>{
     const x = d.data() || {};
     return linha(x.texto||"(sem texto)", (x.nome||"Anônimo")+" · "+(x.votos?.length||0)+" voto(s)", null, [
@@ -473,7 +474,7 @@ async function listar(){
     ]);
   }));
 
-  const fs = await getDocs(collection(db,"filmes"));
+  const fs = await getDocsFromServer(collection(db,"filmes"));
   cacheFilmes = fs.docs;
   renderFilmes();
   renderDashboard();
