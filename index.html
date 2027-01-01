@@ -551,7 +551,7 @@ Novos títulos adicionados com frequência para maratonar à vontade.
     <p class="authSep">Crie sua conta gratuita. Seu VIP fica vinculado à sua conta.</p><input id="cadContato" type="email" autocomplete="email" placeholder="Seu e-mail">
     <input id="cadSenha" type="password" placeholder="Senha (mínimo 6 caracteres)">
     <input id="cadConfirm" type="password" autocomplete="new-password" placeholder="Confirme sua senha"><button id="cadastrar" type="button">Criar conta</button>
-    <p id="msgCad" role="status" style="color:var(--muted);font-size:13px"></p>
+    <button id="verCad" type="button">Mostrar senhas</button><p id="msgCad" role="status" style="color:var(--muted);font-size:13px"></p>
   </div>
 </div>
 
@@ -1093,7 +1093,18 @@ function calcularVip(dados,agora=new Date()){
   return {ativo:!!(refData&&refData>agora),refData,teveAntes:!!(expiraEm||vipAte||(fim&&fim.getTime()>0))};
 }
 
+let sessaoGeracao=0;
+async function encerrarBloqueado(){
+  clearInterval(relogio); pararTimersFilme();
+  if(!$("#tela").hidden) fechar();
+  if(!$("#detalhes").hidden) fecharDetalhes();
+  for(const id of ["avisoInicial","edperfil","planos","menu","cadastro"]) if($("#"+id)) $("#"+id).hidden=true;
+  await signOut(auth);
+  $("#login").hidden=false; $("#entrar").disabled=false;
+  msg("Conta bloqueada. Procure o administrador. Após desbloqueio, entre com o mesmo e-mail e senha.",true);
+}
 async function carregar(u,vez=1){
+  const geracao=++sessaoGeracao;
   clearInterval(relogio);
   if(!u){pararTimersFilme();limparCountdown();window.__agocineVipAtivo=undefined;limparBanner();$("#login").hidden=false;return}
   try{
@@ -1104,11 +1115,14 @@ async function carregar(u,vez=1){
       catch(e){ac=await getDoc(acRef);if(!ac.exists())throw e;}
       ac=await getDoc(acRef);
     }
+    if(geracao!==sessaoGeracao||auth.currentUser?.uid!==u.uid)return;
     const dados=ac.data()||{};
+    if(dados.bloqueado){await encerrarBloqueado();return;}
     const vip=calcularVip(dados);
     window.AgoCineAds?.setVip(vip.ativo);
 
     const q=await getDocs(collection(db,"filmes"));
+    if(geracao!==sessaoGeracao||auth.currentUser?.uid!==u.uid)return;
     $("#perfil").textContent=u.email[0].toUpperCase();
     $("#conta").textContent=u.email;
     if(vip.ativo){
@@ -1150,11 +1164,14 @@ async function carregar(u,vez=1){
     relogio=setInterval(async()=>{
       try{
         const snap=await getDoc(acRef);
+        if(geracao!==sessaoGeracao||auth.currentUser?.uid!==u.uid)return;
+        if(!snap.exists()||snap.data()?.bloqueado){await encerrarBloqueado();return;}
         const cur=calcularVip(snap.data()||{});
         window.AgoCineAds?.setVip(cur.ativo);
       }catch(_){}
-    },60000);
+    },15000);
   }catch(e){
+    if(geracao!==sessaoGeracao||auth.currentUser?.uid!==u.uid)return;
     if(vez<4){msg("Carregando, aguarde…");setTimeout(()=>{if(auth.currentUser===u)carregar(u,vez+1)},2000*vez);return}
     if($("#entrar"))$("#entrar").disabled=false;
     $("#cadastro").hidden=true;$("#login").hidden=false;
@@ -1291,13 +1308,14 @@ $("#googleLogin").onclick=async()=>{const b=$("#googleLogin");b.disabled=true;tr
 $("#esqueci").onclick=async()=>{const email=$("#email").value.trim();if(!email)return msg("Digite seu e-mail para recuperar a senha.",true);const b=$("#esqueci");b.disabled=true;try{await sendPasswordResetEmail(auth,email);msg("Se a conta existir, você receberá um link. Confira também o spam.")}catch(e){msg(authErro(e),true)}finally{b.disabled=false}};
 $("#abrirCadastro").onclick=()=>{$("#login").hidden=true;$("#cadastro").hidden=false};
 $("#voltarLogin").onclick=()=>{$("#cadastro").hidden=true;$("#login").hidden=false};
+$("#verCad").onclick=()=>{const mostrar=$("#cadSenha").type==="password";for(const id of ["cadSenha","cadConfirm"]) $("#"+id).type=mostrar?"text":"password";$("#verCad").textContent=mostrar?"Ocultar senhas":"Mostrar senhas";};
 $("#cadastrar").onclick=async()=>{
  const contato=$("#cadContato").value.trim(),senha=$("#cadSenha").value,b=$("#cadastrar"),m=$("#msgCad");
  if(!$("#cadContato").checkValidity()||!contato||senha.length<6){m.textContent="Informe um e-mail válido e senha de pelo menos 6 caracteres.";return}
  if(senha!==$("#cadConfirm").value){m.textContent="As senhas não coincidem.";return}
  b.disabled=true;m.textContent="Criando conta…";
  try{const cred=await createUserWithEmailAndPassword(auth,contato,senha);try{await sendEmailVerification(cred.user);alert("Enviamos um link de confirmação ao seu e-mail. Confira também o spam.")}catch(e){alert("Conta criada. Você pode reenviar a confirmação pelo menu da conta.")}}
- catch(e){m.textContent=authErro(e)}finally{b.disabled=false}
+ catch(e){if(e.code==="auth/email-already-in-use"){$("#email").value=contato;$("#senha").value="";$("#cadastro").hidden=true;$("#login").hidden=false;msg("Este e-mail já tem conta. Entre com sua senha ou toque em Esqueci minha senha.",true);}else m.textContent=authErro(e)}finally{b.disabled=false}
 };
 $("#confirmarEmail").onclick=async()=>{const u=auth.currentUser;if(!u)return;try{await reload(u);if(u.emailVerified){alert("Seu e-mail já está confirmado.");return}await sendEmailVerification(u);alert("Link de confirmação enviado. Confira o spam.")}catch(e){alert(authErro(e))}};
 $("#vincularGoogle").onclick=async()=>{const u=auth.currentUser;if(!u)return;if(u.providerData.some(p=>p.providerId==="google.com")){alert("Google já vinculado.");return}try{await linkWithPopup(u,new GoogleAuthProvider());alert("Google vinculado à sua conta atual.")}catch(e){alert(authErro(e))}};

@@ -274,10 +274,10 @@ async function excluirCliente(docSnap){
   }
   const x = docSnap.data() || {};
   const rotulo = x.email || ("ID " + docSnap.id);
-  if (!confirm("Excluir permanentemente o registro de " + rotulo + " em acessos?")) return;
-  await deleteDoc(docSnap.ref);
+  if (!confirm("Desativar a conta de " + rotulo + "? O login será bloqueado, mas o cadastro no Authentication será preservado. Você poderá reativar em Bloqueados.")) return;
+  await setDoc(docSnap.ref,{bloqueado:true,pendente:false,antes:x.bloqueado?(x.antes||Timestamp.fromMillis(0)):Timestamp.fromDate(vipFim(x)||new Date(0)),validade:Timestamp.fromMillis(0),vipAte:Timestamp.fromMillis(0),expiraEm:Timestamp.fromMillis(0),ativo:false},{merge:true});
   await listar();
-  aviso("Registro removido de acessos: " + rotulo + ".");
+  aviso("Conta desativada: " + rotulo + ". Para exclusão definitiva, use também o Firebase Authentication.");
 }
 
 function linha(titulo, sub, status, botoes){
@@ -324,7 +324,7 @@ function renderAcessos(){
   const docs = cacheAcessos;
 
   const ativos = docs.filter(d=>!d.data().bloqueado && !d.data().pendente);
-  const pendentes = docs.filter(d=>d.data().pendente);
+  const pendentes = docs.filter(d=>d.data().pendente&&!d.data().bloqueado);
   const parados = docs.filter(d=>d.data().bloqueado);
   const bugados = docs.filter(d=>{
     if (isAdminDoc(d)) return false;
@@ -355,7 +355,7 @@ function renderAcessos(){
       ["Liberar 30 dias",()=>renovar(d.ref,x.email,new Date(),30)],
       ["Liberar 90 dias",()=>renovar(d.ref,x.email,new Date(),90)]
     ];
-    if (!isAdminDoc(d)) btns.push(["Excluir",()=>excluirCliente(d),"danger"]);
+    if (!isAdminDoc(d)) btns.push(["Desativar",()=>excluirCliente(d),"danger"]);
     return linha(x.email || "(sem e-mail)", "ID: " + d.id, {cls:"warn",text:"Pendente"}, btns);
   }));
 
@@ -363,12 +363,12 @@ function renderAcessos(){
     const x = d.data() || {};
     const btns = [
       ["Desbloquear",async()=>{
-        await setDoc(d.ref,{bloqueado:false,validade:x.antes||Timestamp.fromMillis(0),vipAte:x.antes||Timestamp.fromMillis(0),expiraEm:x.antes||Timestamp.fromMillis(0),ativo:!!(x.antes?.toMillis?.()>Date.now())},{merge:true});
+        await setDoc(d.ref,{bloqueado:false,pendente:false,validade:x.antes||Timestamp.fromMillis(0),vipAte:x.antes||Timestamp.fromMillis(0),expiraEm:x.antes||Timestamp.fromMillis(0),ativo:!!(x.antes?.toMillis?.()>Date.now())},{merge:true});
         await listar();abrirAba("clientes");
         aviso((x.email||d.id)+" desbloqueado.");
       }]
     ];
-    if (!isAdminDoc(d)) btns.push(["Excluir",()=>excluirCliente(d),"danger"]);
+    if (!isAdminDoc(d)) btns.push(["Desativar",()=>excluirCliente(d),"danger"]);
     return linha(x.email || "(sem e-mail)", "ID: " + d.id, {cls:"bad",text:"Bloqueado"}, btns);
   }));
 
@@ -409,7 +409,7 @@ function renderAcessos(){
         await setDoc(d.ref,{bloqueado:true,antes:Timestamp.fromDate(fim||new Date(0)),validade:Timestamp.fromMillis(0),vipAte:Timestamp.fromMillis(0),expiraEm:Timestamp.fromMillis(0),ativo:false},{merge:true});
         await listar();aviso((x.email||d.id)+" bloqueado.");
       }]);
-      btns.push(["Excluir",()=>excluirCliente(d),"danger"]);
+      btns.push(["Desativar",()=>excluirCliente(d),"danger"]);
     }
 
     return linha(
