@@ -455,7 +455,7 @@ nav button.on{background:transparent!important;border-color:transparent!importan
 <style>
 header{grid-template-columns:minmax(0,1fr) 44px 44px 44px!important}#perfil{grid-column:4!important}#agoNotBell{grid-column:3;grid-row:1;position:relative;width:44px;height:44px;border:1px solid #ffffff20;border-radius:14px;background:#13263b;color:#e8cc91;display:grid;place-items:center}#agoNotBell[hidden],#agoNotPanel[hidden],#agoNotCount[hidden]{display:none!important}#agoNotCount{position:absolute;right:0;top:0;background:#e8cc91;color:#081422;border-radius:12px;padding:2px 5px;font-size:10px;font-weight:bold}#agoNotPanel{position:fixed;top:calc(76px + env(safe-area-inset-top));right:12px;width:min(360px,calc(100vw - 24px));max-height:65vh;overflow:auto;z-index:100;background:#102238;color:#fff;border:1px solid #b99a60;border-radius:18px;padding:16px;box-shadow:0 12px 40px #0009}#agoNotPanel button{background:#20364d;color:#e8cc91;border:1px solid #ffffff20;border-radius:9px;padding:8px}#agoNotList article{padding:12px 0;border-bottom:1px solid #ffffff18}#agoNotList p{font-size:13px;color:#c5cfdb;margin:5px 0}#agoNotList small{color:#e8cc91}
 </style>
-</head>
+<style>#menu{width:min(320px,calc(100vw - 28px));max-height:75vh;overflow:auto;box-sizing:border-box}#menu #conta{font-size:17px;overflow-wrap:anywhere}#agoProfileEmail{color:var(--muted);overflow-wrap:anywhere;font-size:12px}#agoProfileTier{justify-self:start;border:1px solid var(--line-gold);border-radius:20px;padding:4px 10px;color:var(--gold);font-weight:800}#agoProfileStatus{font-size:12px;color:var(--muted);overflow-wrap:anywhere}#menu #agoProfileClose{text-align:right}</style></head>
 <body>
 
 <div id="avisoInicial" class="modal" hidden>
@@ -565,11 +565,11 @@ Novos títulos adicionados com frequência para maratonar à vontade.
   <button id="perfil" type="button" aria-label="Minha conta">A</button>
   <div id="buscaArea" hidden><input id="busca" type="search" placeholder="Buscar filmes, séries e novelas" aria-label="Pesquisar no catálogo"></div>
   <div id="menu" hidden>
-    <b id="conta"></b>
+    <button id="agoProfileClose" type="button" aria-label="Fechar perfil">✕</button><b id="conta"></b><span id="agoProfileEmail"></span><span id="agoProfileTier"></span>
     <span id="vale"></span>
     <button type="button" data-planos>Planos</button>
     <button id="vincularGoogle" type="button">Vincular Google</button><button id="confirmarEmail" type="button">Confirmar e-mail</button><button id="editar" type="button">Editar perfil</button>
-    <button id="sair" type="button">Sair da conta</button>
+    <button id="agoProfileList" type="button">Minha lista</button><button id="agoProfileReset" type="button">Redefinir senha por e-mail</button><span id="agoProfileStatus" role="status"></span><button id="sair" type="button">Sair da conta</button>
   </div>
 </header>
 <section id="agoNotPanel" hidden aria-label="Central de notificações"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b>Notificações</b><button id="agoNotClose" type="button" aria-label="Fechar">✕</button></div><button id="agoNotRead" type="button" style="margin:12px 0">Marcar todas como lidas</button><div id="agoNotList" aria-live="polite"></div></section>
@@ -1166,6 +1166,9 @@ async function carregar(u,vez=1){
     if($("#entrar"))$("#entrar").disabled=false;
     $("#login").hidden=true;$("#cadastro").hidden=true;
     notUpdate(u.uid,vip);
+    $("#agoProfileTier").textContent=vip.ativo?"★ VIP":"GRATUITO";
+    $("#agoProfileEmail").textContent=u.email||"";
+    $("#agoProfileStatus").textContent="";
     window.carregarBannerDireto?.("slotPublicidade");
     chavePerfil="perfil-"+u.uid;
     mostrarPerfil(u);
@@ -1300,7 +1303,10 @@ document.querySelectorAll("[data-assinar-pix]").forEach(btn=>{
 
 $("#ver").onclick=()=>{const i=$("#senha"),m=i.type==="password";i.type=m?"text":"password";$("#ver").textContent=m?"Ocultar senha":"Mostrar senha"};
 $("#perfil").onclick=()=>$("#menu").hidden=!$("#menu").hidden;
-$("#sair").onclick=()=>{pararTimersFilme();localStorage.removeItem(STATE_KEY);localStorage.removeItem(AD_STATE_KEY);sairDaConta(auth).then(()=>location.reload())};
+$("#agoProfileClose").onclick=()=>{$("#menu").hidden=true};
+$("#agoProfileList").onclick=()=>{$("#menu").hidden=true;document.querySelector('[data-a="lista"]')?.click()};
+$("#agoProfileReset").onclick=async()=>{const u=auth.currentUser,b=$("#agoProfileReset"),status=$("#agoProfileStatus");if(!u?.email)return;if(!u.providerData.some(p=>p.providerId==="password")){status.textContent="Sua conta usa um provedor externo. Gerencie a senha nesse provedor.";return}if(!confirm("Enviar link de redefinição para seu e-mail?"))return;b.disabled=true;try{await sendPasswordResetEmail(auth,u.email);if(auth.currentUser?.uid===u.uid)status.textContent="Link enviado. Confira sua caixa de entrada e spam."}catch(e){if(auth.currentUser?.uid===u.uid)status.textContent="Não foi possível enviar o link. Tente novamente."}finally{b.disabled=false}};
+$("#sair").onclick=()=>{if(!confirm("Deseja sair da sua conta?"))return;pararTimersFilme();localStorage.removeItem(STATE_KEY);localStorage.removeItem(AD_STATE_KEY);sairDaConta(auth).then(()=>location.reload())};
 $("#entrar").onclick=async()=>{
   const email=$("#email").value.trim(),senha=$("#senha").value;
   if(!email||!senha)return msg("Preencha e-mail e senha.",true);
