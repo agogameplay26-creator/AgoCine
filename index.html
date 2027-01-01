@@ -452,6 +452,9 @@ nav button i svg{width:23px;height:23px}
 nav button.on{background:transparent!important;border-color:transparent!important;position:relative}nav button.on::before{content:"";position:absolute;top:0;width:25px;height:3px;border-radius:4px;background:#e8cc91}
 @media(min-width:700px){#hero:not([hidden]){margin:18px 24px!important}.slide,.slide.meio{min-height:500px!important;padding:40px 48px 48px!important}.slide::before{background:linear-gradient(90deg,#071321ed,#07132166 55%,#07132115),linear-gradient(0deg,#071321c9,transparent 50%)!important}.slide .hero-art{background-position:center 35%!important}.grade{grid-template-columns:repeat(5,minmax(0,1fr))!important}.shelf-track .card{flex-basis:180px!important}}
 </style>
+<style>
+header{grid-template-columns:minmax(0,1fr) 44px 44px 44px!important}#perfil{grid-column:4!important}#agoNotBell{grid-column:3;grid-row:1;position:relative;width:44px;height:44px;border:1px solid #ffffff20;border-radius:14px;background:#13263b;color:#e8cc91;display:grid;place-items:center}#agoNotBell[hidden],#agoNotPanel[hidden],#agoNotCount[hidden]{display:none!important}#agoNotCount{position:absolute;right:0;top:0;background:#e8cc91;color:#081422;border-radius:12px;padding:2px 5px;font-size:10px;font-weight:bold}#agoNotPanel{position:fixed;top:calc(76px + env(safe-area-inset-top));right:12px;width:min(360px,calc(100vw - 24px));max-height:65vh;overflow:auto;z-index:100;background:#102238;color:#fff;border:1px solid #b99a60;border-radius:18px;padding:16px;box-shadow:0 12px 40px #0009}#agoNotPanel button{background:#20364d;color:#e8cc91;border:1px solid #ffffff20;border-radius:9px;padding:8px}#agoNotList article{padding:12px 0;border-bottom:1px solid #ffffff18}#agoNotList p{font-size:13px;color:#c5cfdb;margin:5px 0}#agoNotList small{color:#e8cc91}
+</style>
 </head>
 <body>
 
@@ -558,6 +561,7 @@ Novos títulos adicionados com frequência para maratonar à vontade.
 <header>
   <h1 class="ago-brand"><span class="ago-mark" aria-hidden="true"></span>Ago<span>Cine</span></h1>
   <button id="abrirBusca" type="button" aria-label="Abrir pesquisa" aria-expanded="false"><span class="search-icon" aria-hidden="true"></span></button>
+  <button id="agoNotBell" type="button" hidden aria-label="Notificações" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="agoNotCount" hidden></span></button>
   <button id="perfil" type="button" aria-label="Minha conta">A</button>
   <div id="buscaArea" hidden><input id="busca" type="search" placeholder="Buscar filmes, séries e novelas" aria-label="Pesquisar no catálogo"></div>
   <div id="menu" hidden>
@@ -568,6 +572,7 @@ Novos títulos adicionados com frequência para maratonar à vontade.
     <button id="sair" type="button">Sair da conta</button>
   </div>
 </header>
+<section id="agoNotPanel" hidden aria-label="Central de notificações"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b>Notificações</b><button id="agoNotClose" type="button" aria-label="Fechar">✕</button></div><button id="agoNotRead" type="button" style="margin:12px 0">Marcar todas como lidas</button><div id="agoNotList" aria-live="polite"></div></section>
 
 <main>
   <section id="hero" aria-label="Destaques do catálogo"></section>
@@ -1093,6 +1098,23 @@ function calcularVip(dados,agora=new Date()){
   return {ativo:!!(refData&&refData>agora),refData,teveAntes:!!(expiraEm||vipAte||(fim&&fim.getTime()>0))};
 }
 
+
+let notUid=null, notState=null;
+function notReset(){notUid=null;notState=null;$("#agoNotBell").hidden=true;$("#agoNotPanel").hidden=true;$("#agoNotBell").setAttribute("aria-expanded","false");$("#agoNotList").replaceChildren();}
+function notSave(){try{localStorage.setItem("ago-not-v1-"+notUid,JSON.stringify(notState))}catch(_){} }
+function notRender(){if(!notState)return;const n=notState.items.filter(x=>!x.read).length;$("#agoNotCount").hidden=!n;$("#agoNotCount").textContent=n>99?"99+":String(n);$("#agoNotList").replaceChildren(...(notState.items.length?notState.items.map(x=>el("article",{},el("b",{textContent:x.title}),el("p",{textContent:x.body}),el("small",{textContent:(x.read?"Lida • ":"Nova • ")+new Date(x.at).toLocaleDateString("pt-BR")}))):[el("p",{textContent:"Nenhuma notificação por enquanto."})]));}
+function notUpdate(uid,vip){if(auth.currentUser?.uid!==uid)return;if(notUid!==uid){notReset();notUid=uid;try{notState=JSON.parse(localStorage.getItem("ago-not-v1-"+uid))}catch(_){}if(!notState||!Array.isArray(notState.items))notState={items:[],expiry:null};}
+const add=(id,title,body)=>{if(!notState.items.some(x=>x.id===id))notState.items.unshift({id,title,body,at:Date.now(),read:false});};
+const expiry=vip.refData?.getTime()||0;const days=Math.ceil((expiry-Date.now())/864e5);
+if(vip.ativo&&notState.expiry&&expiry>notState.expiry)add("renew-"+expiry,"VIP renovado","Seu acesso VIP está ativo até "+vip.refData.toLocaleDateString("pt-BR")+".");
+if(vip.ativo&&days<=7)add("due-"+expiry,"Seu VIP está perto de vencer","Validade: "+vip.refData.toLocaleDateString("pt-BR")+".");
+if(!vip.ativo&&vip.teveAntes&&expiry>0)add("expired-"+expiry,"VIP vencido","Confira a validade do seu acesso no menu da conta.");
+notState.expiry=expiry;notState.items=notState.items.slice(0,60);notSave();notRender();$("#agoNotBell").hidden=false;}
+$("#agoNotBell").onclick=()=>{const p=$("#agoNotPanel");p.hidden=!p.hidden;$("#agoNotBell").setAttribute("aria-expanded",String(!p.hidden));};
+$("#agoNotClose").onclick=()=>{$("#agoNotPanel").hidden=true;$("#agoNotBell").setAttribute("aria-expanded","false");};
+$("#agoNotRead").onclick=()=>{if(!notState)return;notState.items.forEach(x=>x.read=true);notSave();notRender();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#agoNotPanel").hidden)$("#agoNotClose").click()});
+
 let sessaoGeracao=0;
 async function encerrarBloqueado(){
   clearInterval(relogio); pararTimersFilme();
@@ -1106,7 +1128,7 @@ async function encerrarBloqueado(){
 async function carregar(u,vez=1){
   const geracao=++sessaoGeracao;
   clearInterval(relogio);
-  if(!u){pararTimersFilme();limparCountdown();window.__agocineVipAtivo=undefined;limparBanner();$("#login").hidden=false;return}
+  if(!u){notReset();pararTimersFilme();limparCountdown();window.__agocineVipAtivo=undefined;limparBanner();$("#login").hidden=false;return}
   try{
     const acRef=doc(db,"acessos",u.uid);
     let ac=await getDoc(acRef);
@@ -1143,6 +1165,7 @@ async function carregar(u,vez=1){
     msg("");
     if($("#entrar"))$("#entrar").disabled=false;
     $("#login").hidden=true;$("#cadastro").hidden=true;
+    notUpdate(u.uid,vip);
     window.carregarBannerDireto?.("slotPublicidade");
     chavePerfil="perfil-"+u.uid;
     mostrarPerfil(u);
@@ -1168,6 +1191,7 @@ async function carregar(u,vez=1){
         if(!snap.exists()||snap.data()?.bloqueado){await encerrarBloqueado();return;}
         const cur=calcularVip(snap.data()||{});
         window.AgoCineAds?.setVip(cur.ativo);
+        notUpdate(u.uid,cur);
       }catch(_){}
     },15000);
   }catch(e){
