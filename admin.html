@@ -144,7 +144,7 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
       <div class="stat"><b id="stBloq">0</b><small>Bloqueados</small></div>
       <div class="stat"><b id="stBug">0</b><small>Com falha / sem e-mail</small></div>
     </div>
-    <select id="filtroVip"><option value="">Todos os clientes não bloqueados</option><option value="vip">VIP ativo</option><option value="free">Gratuito / vencido</option><option value="admin">Conta administrativa</option></select><input id="filtroClientes" type="search" placeholder="Buscar cliente por e-mail ou ID do documento…">
+    <select id="filtroVip"><option value="">Todos os cadastrados</option><option value="pending">Pendentes</option><option value="blocked">Bloqueados</option><option value="disabled">Desativados</option><option value="vip">VIP ativo</option><option value="free">Gratuito / vencido</option><option value="admin">Conta administrativa</option></select><input id="filtroClientes" type="search" placeholder="Buscar cliente por e-mail ou ID do documento…">
     <button id="adminFree" class="warn" type="button">Remover VIP da minha conta administrativa</button><p class="nota">Não remove sua autorização de administrador.</p><p id="total" class="nota"></p>
     <ul id="amigos"></ul>
   </section>
@@ -194,7 +194,7 @@ body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{backgr
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDocsFromServer,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDocsFromServer,onSnapshot,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const ADMIN_UID = "5Q5xhZebzIgNOQ5THXXB4Pu6lMK2";
 const ADMIN_EMAIL = "rendaextra2021iago@gmail.com";
@@ -338,16 +338,17 @@ function renderAcessos(){
   $("#stBloq").textContent = parados.length;
   $("#stBug").textContent = bugados.length;
 
-  const filtrados = ativos.filter(d=>{
-    const mode=$("#filtroVip").value, vip=vipFim(d.data())>new Date(); if(mode==="vip"&&!vip||mode==="free"&&vip||mode==="admin"&&!isAdminDoc(d))return false;
+  const filtrados = docs.filter(d=>{
+    const mode=$("#filtroVip").value, x=d.data(), active=!x.bloqueado&&!x.desativado&&!x.pendente, vip=active&&vipFim(x)>new Date();
+    if(mode==="vip"&&!vip||mode==="free"&&(!active||vip)||mode==="admin"&&!isAdminDoc(d)||mode==="pending"&&(!x.pendente||x.bloqueado||x.desativado)||mode==="blocked"&&(!x.bloqueado||x.desativado)||mode==="disabled"&&!x.desativado)return false;
     if (!q) return true;
     const email = (d.data().email || "").toLowerCase();
     return email.includes(q) || d.id.toLowerCase().includes(q);
   });
 
   $("#total").textContent = filtrados.length
-    ? filtrados.length + " registro(s) exibido(s) de " + ativos.length + " ativo(s)."
-    : "Nenhum cliente ativo encontrado.";
+    ? filtrados.length + " registro(s) exibido(s) de " + docs.length + " cadastrado(s)."
+    : "Nenhum cliente encontrado neste filtro.";
 
   $("#pend").replaceChildren(...pendentes.map(d=>{
     const x = d.data() || {};
@@ -376,6 +377,8 @@ function renderAcessos(){
   $("#amigos").replaceChildren(...filtrados.map(d=>{
     const x = d.data() || {};
     const adminDoc = isAdminDoc(d);
+    if(!adminDoc&&(x.bloqueado||x.desativado)) return linha(x.email||"(sem e-mail)","ID: "+d.id,{cls:"bad",text:x.desativado?"Desativado":"Bloqueado"},[["Desbloquear / reativar",async()=>{const v=x.desativado?Timestamp.fromMillis(0):(x.antes||Timestamp.fromMillis(0));await setDoc(d.ref,{bloqueado:false,desativado:false,pendente:false,validade:v,vipAte:v,expiraEm:v,ativo:v.toMillis()>Date.now()},{merge:true});await listar();}], ["Desativar",()=>excluirCliente(d),"danger"]]);
+    if(!adminDoc&&x.pendente) return linha(x.email||"(sem e-mail)","ID: "+d.id,{cls:"warn",text:"Pendente"},[["Liberar 30 dias",()=>renovar(d.ref,x.email,new Date(),30)],["Liberar 90 dias",()=>renovar(d.ref,x.email,new Date(),90)],["Desativar",()=>excluirCliente(d),"danger"]]);
     const fim = vipFim(x);
     const valido = fim && !Number.isNaN(fim.getTime()) && fim.getTime() > 0;
     const vencido = valido && fim < new Date();
@@ -492,13 +495,16 @@ $("#entrar").onclick = () => {
 };
 $("#sair").onclick = () => signOut(auth).then(()=>location.reload());
 
+let pararAcessos=null;
 onAuthStateChanged(auth, async u => {
+  if(pararAcessos){pararAcessos();pararAcessos=null;}
   if(!u) return;
   const isAdmin = u.uid === ADMIN_UID;
   if(!isAdmin){await signOut(auth);return aviso("Conta sem autorização administrativa.");}
   $("#quem").textContent = "Conectado: " + u.email + (isAdmin ? " (ADMIN OK)" : " (UID: " + u.uid + ")");
   try{
     await listar();
+    pararAcessos=onSnapshot(collection(db,"acessos"),{includeMetadataChanges:true},snap=>{if(snap.metadata.fromCache)return;cacheAcessos=snap.docs;renderAcessos();renderDashboard();},falha);
     $("#login").hidden = true;
     $("#painel").hidden = false;
     aviso(isAdmin ? "" : "Entrou na leitura, mas o UID não bate com ADMIN_UID.");
