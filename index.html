@@ -1232,7 +1232,8 @@ function montarCarrossel(){
     [...trilho.children].forEach((c,k)=>c.classList.toggle("meio",k===atual));
     [...pontos.children].forEach((p,k)=>p.classList.toggle("on",k===atual));
   };
-  trilho.onscroll=marcar;
+  let marcarFrame=0;
+  trilho.onscroll=()=>{if(!marcarFrame)marcarFrame=requestAnimationFrame(()=>{marcarFrame=0;marcar()})};
   requestAnimationFrame(marcar);
   clearInterval(giro);
   giro=setInterval(()=>{
