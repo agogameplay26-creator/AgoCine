@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgoCine Admin Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d0f14;
+  --panel:#141821;
+  --panel-2:#1b202c;
+  --line:rgba(255,255,255,.1);
+  --gold:#e3b566;
+  --red:#e50914;
+  --text:#f4f1ea;
+  --muted:#9aa3b2;
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --bad:#f87171;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  font-family:Manrope,system-ui,sans-serif;
+  background:radial-gradient(circle at 50% -15%,rgba(227,181,102,.08),transparent 45%),var(--bg);
+  color:var(--text);
+  max-width:860px;
+  margin:auto;
+  padding:16px 16px 48px;
+  font-size:14.5px;
+  line-height:1.45;
+}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:rgba(13,15,20,.9);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px;
+}
+h1{font-size:20px;margin:0;display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(227,181,102,.14);color:var(--gold);border:1px solid rgba(227,181,102,.35)}
+#aviso{margin:0;font-size:13px;color:var(--gold);font-weight:600;word-break:break-word}
+.card-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+h2{font-size:16px;margin:0 0 12px;letter-spacing:.01em}
+input,select,textarea,button{
+  font:inherit;width:100%;padding:11px 13px;margin:5px 0;
+  border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(227,181,102,.65)}
+button{cursor:pointer;background:var(--red);border:0;font-weight:700;border-radius:999px;color:#fff;transition:.15s}
+button:hover{filter:brightness(1.08)}
+button.sec{background:var(--panel-2);border:1px solid var(--line)}
+button.danger{background:rgba(248,113,113,.16);color:#fecaca;border:1px solid rgba(248,113,113,.45)}
+button.warn{background:rgba(251,191,36,.16);color:#fde68a;border:1px solid rgba(251,191,36,.45)}
+button.sm{width:auto;padding:7px 12px;font-size:12.5px;margin:0}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topo p{margin:0;color:var(--muted);font-size:13px}
+.abas{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:12px}
+.abas button{margin:0;padding:10px 12px;font-size:13px}
+.abas button.on{background:var(--gold);color:#141008;border-color:transparent}
+.prazos{display:flex;gap:8px;flex-wrap:wrap}
+.prazos > *{flex:1 1 120px;margin:5px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 14px}
+.stat{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:20px;color:var(--gold)}
+.stat small{color:var(--muted);font-size:12px}
+ul{padding:0;margin:10px 0 0;display:grid;gap:10px}
+li{
+  list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+}
+.meta{flex:1 1 320px;min-width:0}
+.meta strong{display:block;font-size:14px;word-break:break-word}
+.meta small{display:block;color:var(--muted);font-size:12px;word-break:break-all}
+.tag-status{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.ok{background:rgba(52,211,153,.14);color:var(--ok)}
+.warn{background:rgba(251,191,36,.15);color:var(--warn)}
+.bad{background:rgba(248,113,113,.16);color:var(--bad)}
+.acoes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#login{max-width:420px;margin:28px auto}
+.nota{color:var(--muted);font-size:12.5px;margin:6px 0}
+</style>
+
+<style>
+:root{--bg:#07111e;--panel:#101d2c;--panel-2:#172638;--line:#26374b;--gold:#8dbbff;--red:#2563eb;--text:#f1f5fb;--muted:#9eafc4}
+body{max-width:1280px;padding:20px 24px 64px;background:var(--bg)}.topbar{background:#0c1826;border-radius:12px;padding:18px 20px}h1{font-size:23px;letter-spacing:-.7px}.badge{background:#1c3554;border-color:#34547b;color:#b9d6ff}.card-box{border-radius:16px;padding:24px;box-shadow:0 8px 30px #0002}h2{font-size:20px}button{border-radius:9px;min-height:42px}button.sm{min-height:36px}input,select,textarea{border-radius:9px;min-height:44px}input:focus,select:focus,textarea:focus{border-color:#83b4ff;outline:2px solid #83b4ff33}button:focus-visible{outline:2px solid #a8ceff;outline-offset:2px}.abas{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.abas button{border-radius:9px;padding:12px 6px}.abas button.on{background:#2563eb;color:white}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{padding:18px;background:#142438}.stat b{font-size:28px}.stat small{font-size:12px}.meta{flex:1 1 220px}.acoes{gap:7px}.acoes button{border-radius:8px}li{padding:15px;background:#142235}.dash-title{font-size:28px;margin:0 0 5px;letter-spacing:-.7px}.eyebrow{font-size:11px;letter-spacing:2px;color:#8dbbff;font-weight:800;margin:0 0 10px}.dash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.dash-grid .stat b{color:#fff}.dash-grid .stat small{display:block}.dash-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dash-actions button{text-align:left;padding:14px}.poster-mini{width:54px;height:78px;object-fit:cover;border-radius:7px;background:#24364b;flex:none}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar>*{flex:1 1 140px}.empty{color:var(--muted);padding:20px;text-align:center;display:block}.field-label{display:block;font-size:12px;color:var(--muted);margin-top:10px}.catalog-count{color:var(--muted);font-size:12px}#login{margin:9vh auto;max-width:440px}#login h2{font-size:24px}#aviso:not(:empty){padding:8px 12px;background:#1b3048;border-radius:8px}#aviso{color:#c5dcff} .stat:nth-child(2) b{color:#65d6a2}.stat:nth-child(3) b{color:#f8c66a}
+@media(max-width:700px){body{padding:10px 12px 36px}.topbar{padding:12px;position:static}.card-box{padding:15px}.abas{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}.abas button{flex:0 0 auto;padding:10px 14px}.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px}.dash-actions{grid-template-columns:1fr}.acoes{width:100%}.acoes button{flex:1 1 auto}.dash-title{font-size:24px}.meta{flex-basis:180px}h1{font-size:20px}}
+</style>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel-2:#172338;--line:#29384f;--gold:#a5b4fc;--red:#635bdf}body{max-width:1440px}.topbar{border:0;background:#111a2b;border-bottom:2px solid #7770ed}.card-box{box-shadow:none}.abas button.on{background:#635bdf}.dash-grid .stat{border-top:3px solid #7770ed;background:linear-gradient(135deg,#1d2942,#141e30)}.dash-grid .stat b{font-size:34px}.dash-grid .stat small{font-size:13px}.acoes button.warn{color:#fcd68b}.acoes button:disabled{opacity:.45;cursor:wait}#aviso:not(:empty){position:fixed;bottom:12px;left:12px;right:12px;z-index:100;background:#243454;border:1px solid #6575a2;box-shadow:0 8px 24px #0008;max-height:25vh;overflow:auto}.tag-status{font-size:12px}.dash-title{font-size:32px}.meta small{word-break:break-word} @media(min-width:900px){#painel{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}#painel>.card-box:first-child{position:sticky;top:95px}.abas{display:flex;flex-direction:column}.abas button{text-align:left;padding:13px}.card-box{margin-top:0}.dash-grid{grid-template-columns:repeat(3,minmax(0,1fr))}} @media(max-width:700px){.abas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.abas button{white-space:normal}.dash-grid .stat b{font-size:27px}.dash-title{font-size:26px}body{padding-bottom:100px}}
+</style><style>[hidden]{display:none!important}body{max-width:780px;padding:12px 12px 100px}.topbar{position:static;padding:12px}.card-box{padding:14px;margin-top:10px}#painel{display:block!important}#painel[hidden]{display:none!important}.abas{position:fixed;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:#111a2b;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px;margin:0}.abas button{font-size:22px;text-align:center;padding:4px;line-height:1.2}.abas small{display:block;font-size:11px;margin-top:4px}#maisMenu{position:fixed;bottom:80px;right:12px;width:200px;background:#172338;padding:10px;border-radius:12px;z-index:45}.dash-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;gap:7px}.dash-grid .stat{padding:10px;text-align:center}.dash-grid .stat b{font-size:25px}.dash-grid .stat small{font-size:11px}.dash-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dash-actions button{text-align:center;min-height:85px;margin:0}.dash-actions span{display:block;font-size:25px;margin-bottom:5px}.primary-add{background:#2563eb;min-height:48px;margin:5px 0 14px}#aviso:not(:empty){bottom:90px}.acoes button{min-height:42px}.dash-title{font-size:24px}#catalogForm{padding:8px 0}#itens .meta{flex:1 1 120px}#itens .acoes{width:100%}</style></head>
+<body>
+
+<header class="topbar">
+  <h1>AgoCine Admin Pro <span class="badge">v18</span></h1>
+  <p id="aviso" role="status"></p>
+</header>
+
+<section id="login" class="card-box">
+  <p class="eyebrow">CENTRAL DE GESTÃO</p><h2>Acesso administrativo</h2><p class="nota">Entre com sua conta autorizada para gerenciar o AgoCine.</p>
+  <input id="email" type="email" placeholder="Seu e-mail" value="rendaextra2021iago@gmail.com">
+  <input id="senha" type="password" placeholder="Sua senha">
+  <button id="entrar" type="button">Entrar</button>
+</section>
+
+<main id="painel" hidden>
+  <div class="card-box">
+    <div class="topo">
+      <p id="quem"></p>
+      <button id="sair" class="sec sm" type="button">Sair</button>
+    </div>
+
+<nav class="abas"><button class="sec on" data-aba="dashboard">⌂<small>Início</small></button><button class="sec" data-aba="clientes">♙<small>Clientes</small></button><button class="sec" data-aba="filmes">▣<small>Catálogo</small></button><button class="sec" id="maisBtn">☰<small>Mais</small></button></nav><div id="maisMenu" hidden><button class="sec" data-aba="novo">Liberar VIP</button><button class="sec" data-aba="pendentes">Pagamentos</button><button class="sec" data-aba="bloqueados">Bloqueados</button><button class="sec" data-aba="mural">Sugestões</button></div>
+  </div>
+
+  <section id="aba-dashboard" class="card-box">
+<h2 class="dash-title">Visão geral</h2>
+<div class="dash-grid" id="dashStats"></div><button type="button" id="novoConteudo" class="primary-add">＋ Adicionar conteúdo</button><div class="dash-actions"><button type="button" class="sec" data-go="clientes"><span>👥</span>Clientes</button><button type="button" class="sec" data-go="novo"><span>👑</span>Liberar VIP</button><button type="button" class="sec" data-go="filmes"><span>🎬</span>Catálogo</button><button type="button" class="sec" data-go="pendentes"><span>💳</span>Pagamentos</button><button type="button" class="sec" data-go="bloqueados"><span>⛔</span>Bloqueados</button><button type="button" class="sec" data-go="mural"><span>💬</span>Sugestões</button></div>
+<button type="button" class="sec" id="ctlShortcut" style="width:100%;margin-top:12px;border:1px solid #7770ed">⚙ Controle do aplicativo</button><details class="card-box" id="agoControl"><summary>⚙ Controle do aplicativo</summary><p>Configurações públicas — não inclua dados privados.</p><label><input type="checkbox" id="ctlMaint"> Modo manutenção</label><textarea id="ctlMsg" maxlength="1000" placeholder="Mensagem de manutenção"></textarea><label>Comunicado geral (vazio = desativado)</label><textarea id="ctlNotice" maxlength="1000"></textarea><label>Aviso de atualização (vazio = desativado)</label><textarea id="ctlUpdate" maxlength="1000"></textarea><label>Link HTTPS da atualização (opcional)</label><input id="ctlLink" type="url" maxlength="1000"><button id="ctlLoad" type="button">Carregar configurações</button><button id="ctlSave" type="button" disabled>Salvar configurações</button><p id="ctlStatus" role="status"></p></details><p class="nota" id="dashUpdated" role="status"></p><button type="button" class="sec" id="dashRefresh">Atualizar dados</button>
+</section>
+<section id="aba-novo" class="card-box" hidden>
+    <h2>Novo cliente</h2>
+    <input id="aemail" type="email" placeholder="E-mail do amigo">
+    <input id="asenha" type="text" placeholder="Senha inicial (6 ou mais)">
+    <label>Vale até <input id="data" type="date"></label>
+    <div class="prazos">
+      <button type="button" class="sec" data-d="-1">Ontem (vencido)</button>
+      <button type="button" class="sec" data-d="30">30 dias</button>
+      <button type="button" class="sec" data-d="90">90 dias</button>
+    </div>
+    <button id="criar" type="button">Liberar acesso</button>
+  </section>
+
+  <section id="aba-clientes" class="card-box" hidden>
+    <div class="topo">
+      <h2>Clientes</h2>
+      <button id="atualizarLista" class="sec sm" type="button">Atualizar</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stAtivos">0</b><small>Não bloqueados / não pendentes</small></div>
+      <div class="stat"><b id="stPend">0</b><small>Pendentes</small></div>
+      <div class="stat"><b id="stBloq">0</b><small>Bloqueados</small></div>
+      <div class="stat"><b id="stBug">0</b><small>Com falha / sem e-mail</small></div>
+    </div>
+    <select id="filtroVip"><option value="">Todos os cadastrados</option><option value="pending">Pendentes</option><option value="blocked">Bloqueados</option><option value="disabled">Desativados</option><option value="vip">VIP ativo</option><option value="free">Gratuito / vencido</option><option value="admin">Conta administrativa</option></select><input id="filtroClientes" type="search" placeholder="Buscar cliente por e-mail ou ID do documento…">
+    <button id="adminFree" class="warn" type="button">Remover VIP da minha conta administrativa</button><p class="nota">Não remove sua autorização de administrador.</p><p id="total" class="nota"></p>
+    <ul id="amigos"></ul>
+  </section>
+
+  <section id="aba-pendentes" class="card-box" hidden>
+    <h2>Aguardando pagamento</h2>
+    <ul id="pend"></ul>
+  </section>
+
+  <section id="aba-bloqueados" class="card-box" hidden>
+    <h2>Bloqueados</h2>
+    <ul id="bloq"></ul>
+  </section>
+
+  <section id="aba-mural" class="card-box" hidden>
+    <h2>Sugestões dos clientes</h2>
+    <ul id="ideias"></ul>
+  </section>
+
+  <section id="aba-filmes" class="card-box" hidden>
+    <h2>Filmes, Séries e Novelas</h2>
+    <button id="toggleForm" type="button">＋ Adicionar conteúdo</button><div id="catalogForm" hidden><input id="link" type="url" placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4">
+    <input id="capa" type="url" placeholder="Link da capa (opcional)">
+    <input id="nome" placeholder="Nome">
+    <select id="tipo">
+      <option>Filmes</option>
+      <option>Séries</option>
+      <option>Novelas</option>
+    </select>
+    <select id="gen"><option>Em Alta</option><option>Ficção Científica</option><option>Ação</option><option>Aventura</option><option>Comédia</option><option>Terror</option><option>Drama</option><option>Romance</option><option>Animação</option></select>
+    <div class="prazos">
+      <input id="temp" type="number" min="1" placeholder="Temporada / Fase">
+      <input id="ep" type="number" min="1" placeholder="Episódio / Capítulo">
+    </div>
+    <p class="nota">Temporada e episódio: para séries e novelas. Use o mesmo Nome em todos os episódios/capítulos.</p>
+    <label class="field-label" for="classificacao">Classificação indicativa</label><select id="classificacao"><option value="">Não informada</option><option>L</option><option>10</option><option>12</option><option>14</option><option>16</option><option>18</option></select><input id="ano" type="number" min="1888" max="2100" placeholder="Ano de lançamento"><input id="duracao" type="number" min="1" placeholder="Duração em minutos"><label class="field-label" for="avisosConteudo">Avisos de conteúdo</label><input id="avisosConteudo" placeholder="Ex.: Violência, drogas, nudez"><textarea id="sinopse" rows="4" placeholder="Sinopse (opcional)"></textarea>
+    <input id="trecho" type="url" placeholder="Link do trecho (opcional)">
+    <div class="prazos">
+      <button id="add" type="button">Adicionar filme</button>
+      <button id="cancelEdit" class="sec" type="button" hidden>Cancelar edição</button><button id="importar" class="sec" type="button">Importar filmes.json</button>
+    </div>
+    </div><div class="toolbar"><select id="tipoFiltro" aria-label="Tipo de conteúdo"><option value="">Todos os tipos</option><option>Filmes</option><option>Séries</option><option>Novelas</option></select><select id="ordemFiltro" aria-label="Ordenação"><option value="original">Ordem original</option><option value="az">Nome A–Z</option><option value="recentes">Mais recentes</option><option value="destaques">Destaques primeiro</option></select></div><p id="catalogCount" class="catalog-count"></p><input id="filtroFilmes" type="search" placeholder="Filtrar filmes, séries, novelas ou capítulos…">
+    <ul id="itens"></ul>
+  </section>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDocFromServer,getDocsFromServer,onSnapshot,setDoc,deleteDoc,collection,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const ADMIN_UID = "5Q5xhZebzIgNOQ5THXXB4Pu6lMK2";
+const ADMIN_EMAIL = "rendaextra2021iago@gmail.com";
+const cfg = {
+  apiKey:"AIzaSyCdQVb7Yk59PPx1k38OOsHXvt_mJIpFHf4",
+  authDomain:"agocine.firebaseapp.com",
+  projectId:"agocine",
+  storageBucket:"agocine.firebasestorage.app",
+  messagingSenderId:"904504528393",
+  appId:"1:904504528393:web:7c08b0a9c6754b20e5f2d8"
+};
+
+const app = initializeApp(cfg,"painel_v15");
+const auth = getAuth(app);
+const db = getFirestore(app);
+const segundo = getAuth(initializeApp(cfg,"criar_v15"));
+
+const $ = s => document.querySelector(s);
+const aviso = t => $("#aviso").textContent = t;
+const falha = e => aviso("Erro: " + (e?.code || "") + " " + (e?.message || e));
+
+const validade = () => $("#data").value ? Timestamp.fromDate(new Date($("#data").value + "T23:59:59")) : null;
+const dia = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+function somar(base,n){const d=new Date(base);d.setDate(d.getDate()+n);d.setHours(23,59,59,0);return d}
+
+document.querySelectorAll("[data-d]").forEach(b=>{
+  b.onclick=()=>{const d=somar(new Date(),+b.dataset.d);$("#data").value=dia(d);aviso("Vale até "+d.toLocaleDateString("pt-BR")+".")};
+});
+
+function abrirAba(n){ $("#maisMenu").hidden=true; window.scrollTo(0,0);
+  for(const x of ["dashboard","novo","clientes","pendentes","bloqueados","mural","filmes"]) $("#aba-"+x).hidden = x!==n;
+  document.querySelectorAll("[data-aba]").forEach(b=>b.classList.toggle("on", b.dataset.aba===n));
+}
+document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>abrirAba(b.dataset.aba));
+
+async function renovar(ref,email,fim,n){
+  const d=somar(fim>new Date()?fim:new Date(),n);
+  await setDoc(ref,{
+    ...(email?{email}:{}),
+    validade:Timestamp.fromDate(d),
+    vipAte:Timestamp.fromDate(d),
+    expiraEm:Timestamp.fromDate(d),
+    ativo:true,
+    bloqueado:false,desativado:false,
+    pendente:false
+  },{merge:true});
+  await listar();
+  aviso((email||ADMIN_EMAIL)+" liberado até "+d.toLocaleDateString("pt-BR")+".");
+}
+
+async function tirarVip(docSnap){
+  if (!confirm("Remover VIP de "+(docSnap.data().email||docSnap.id)+"? A conta e a permissão administrativa serão preservadas.")) return;
+  const x = docSnap.data() || {};
+  const ontem = new Date();
+  ontem.setDate(ontem.getDate()-1);
+  ontem.setHours(23,59,59,0);
+  await setDoc(docSnap.ref,{
+    ativo:false,
+    pendente:false,
+    validade:Timestamp.fromMillis(0),
+    vipAte:Timestamp.fromDate(ontem),
+    expiraEm:Timestamp.fromDate(ontem)
+  },{merge:true});
+  await listar();
+  aviso("VIP removido de "+(x.email||docSnap.id)+" (acesso gratuito).");
+}
+
+function isAdminDoc(docSnap){
+  const x = docSnap.data() || {};
+  const email = (x.email || "").toLowerCase();
+  return docSnap.id === ADMIN_UID;
+}
+
+async function excluirCliente(docSnap){
+  if (isAdminDoc(docSnap)) {
+    return aviso("Bloqueado: não é permitido excluir a conta principal do administrador.");
+  }
+  const x = docSnap.data() || {};
+  const rotulo = x.email || ("ID " + docSnap.id);
+  if (!confirm("Desativar a conta de " + rotulo + "? O login será bloqueado, mas o cadastro no Authentication será preservado. Você poderá reativar em Bloqueados.")) return;
+  await setDoc(docSnap.ref,{bloqueado:true,pendente:false,desativado:true,antes:Timestamp.fromMillis(0),validade:Timestamp.fromMillis(0),vipAte:Timestamp.fromMillis(0),expiraEm:Timestamp.fromMillis(0),ativo:false},{merge:true});
+  await listar();
+  aviso("Conta desativada: " + rotulo + ". Para exclusão definitiva, use também o Firebase Authentication.");
+}
+
+function linha(titulo, sub, status, botoes){
+  const li = document.createElement("li");
+  const meta = document.createElement("div");
+  meta.className = "meta";
+
+  const strong = document.createElement("strong");
+  strong.textContent = titulo;
+  meta.append(strong);
+
+  if (sub) {
+    const small = document.createElement("small");
+    small.textContent = sub;
+    meta.append(small);
+  }
+  if (status) {
+    const tag = document.createElement("span");
+    tag.className = "tag-status " + status.cls;
+    tag.textContent = status.text;
+    meta.append(tag);
+  }
+
+  const acoes = document.createElement("div");
+  acoes.className = "acoes";
+  for(const [t,fn,cls] of botoes){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sm " + (cls || "sec");
+    b.textContent = t;
+    b.onclick = async () => { const buttons=[...acoes.querySelectorAll("button")]; buttons.forEach(v=>v.disabled=true); try{await fn()}catch(e){falha(e)}finally{buttons.forEach(v=>v.disabled=false)} };
+    acoes.append(b);
+  }
+  li.append(meta, acoes);
+  return li;
+}
+
+let cacheAcessos = [];
+let cacheFilmes = [];
+
+function vipFim(x){const dates=[x.validade,x.vipAte,x.ativo!==false?x.expiraEm:null].map(v=>{try{const d=v?.toDate?v.toDate():v?new Date(v):null;return d&&!isNaN(d.getTime())?d:null}catch{return null}}).filter(Boolean);return dates.sort((a,b)=>b-a)[0]||null;}
+function renderAcessos(){
+  const q = ($("#filtroClientes").value || "").trim().toLowerCase();
+  const docs = cacheAcessos;
+
+  const ativos = docs.filter(d=>!d.data().bloqueado && !d.data().pendente);
+  const pendentes = docs.filter(d=>d.data().pendente&&!d.data().bloqueado);
+  const parados = docs.filter(d=>d.data().bloqueado);
+  const bugados = docs.filter(d=>{
+    if (isAdminDoc(d)) return false;
+    const x = d.data() || {};
+    const fim = vipFim(x);
+    return !x.email;
+  });
+
+  $("#stAtivos").textContent = ativos.length;
+  $("#stPend").textContent = pendentes.length;
+  $("#stBloq").textContent = parados.length;
+  $("#stBug").textContent = bugados.length;
+
+  const filtrados = docs.filter(d=>{
+    const mode=$("#filtroVip").value, x=d.data(), active=!x.bloqueado&&!x.desativado&&!x.pendente, vip=active&&vipFim(x)>new Date();
+    if(mode==="vip"&&!vip||mode==="free"&&(!active||vip)||mode==="admin"&&!isAdminDoc(d)||mode==="pending"&&(!x.pendente||x.bloqueado||x.desativado)||mode==="blocked"&&(!x.bloqueado||x.desativado)||mode==="disabled"&&!x.desativado)return false;
+    if (!q) return true;
+    const email = (d.data().email || "").toLowerCase();
+    return email.includes(q) || d.id.toLowerCase().includes(q);
+  });
+
+  $("#total").textContent = filtrados.length
+    ? filtrados.length + " registro(s) exibido(s) de " + docs.length + " cadastrado(s)."
+    : "Nenhum cliente encontrado neste filtro.";
+
+  $("#pend").replaceChildren(...pendentes.map(d=>{
+    const x = d.data() || {};
+    const btns = [
+      ["Liberar 30 dias",()=>renovar(d.ref,x.email,new Date(),30)],
+      ["Liberar 90 dias",()=>renovar(d.ref,x.email,new Date(),90)]
+    ];
+    if (!isAdminDoc(d)) btns.push(["Desativar",()=>excluirCliente(d),"danger"]);
+    return linha(x.email || "(sem e-mail)", "ID: " + d.id, {cls:"warn",text:"Pendente"}, btns);
+  }));
+
+  $("#bloq").replaceChildren(...parados.map(d=>{
+    const x = d.data() || {};
+    const btns = [
+      ["Desbloquear / reativar",async()=>{
+        const restaurar=x.desativado?Timestamp.fromMillis(0):(x.antes||Timestamp.fromMillis(0));
+        await setDoc(d.ref,{bloqueado:false,desativado:false,pendente:false,validade:restaurar,vipAte:restaurar,expiraEm:restaurar,ativo:restaurar.toMillis()>Date.now()},{merge:true});
+        await listar();abrirAba("clientes");
+        aviso((x.email||d.id)+" desbloqueado.");
+      }]
+    ];
+    if (!isAdminDoc(d)) btns.push(["Desativar",()=>excluirCliente(d),"danger"]);
+    return linha(x.email || "(sem e-mail)", "ID: " + d.id, {cls:"bad",text:"Bloqueado"}, btns);
+  }));
+
+  $("#amigos").replaceChildren(...filtrados.map(d=>{
+    const x = d.data() || {};
+    const adminDoc = isAdminDoc(d);
+    if(!adminDoc&&(x.bloqueado||x.desativado)) return linha(x.email||"(sem e-mail)","ID: "+d.id,{cls:"bad",text:x.desativado?"Desativado":"Bloqueado"},[["Desbloquear / reativar",async()=>{const v=x.desativado?Timestamp.fromMillis(0):(x.antes||Timestamp.fromMillis(0));await setDoc(d.ref,{bloqueado:false,desativado:false,pendente:false,validade:v,vipAte:v,expiraEm:v,ativo:v.toMillis()>Date.now()},{merge:true});await listar();}], ["Desativar",()=>excluirCliente(d),"danger"]]);
+    if(!adminDoc&&x.pendente) return linha(x.email||"(sem e-mail)","ID: "+d.id,{cls:"warn",text:"Pendente"},[["Liberar 30 dias",()=>renovar(d.ref,x.email,new Date(),30)],["Liberar 90 dias",()=>renovar(d.ref,x.email,new Date(),90)],["Desativar",()=>excluirCliente(d),"danger"]]);
+    const fim = vipFim(x);
+    const valido = fim && !Number.isNaN(fim.getTime()) && fim.getTime() > 0;
+    const vencido = valido && fim < new Date();
+    const status = {cls:valido&&!vencido?"ok":"warn",text:(adminDoc?"Admin · ":"")+(valido&&!vencido?"VIP ativo":"Gratuito / vencido")};
+
+    const btns = [
+      ["+30 dias",()=>renovar(d.ref,x.email,valido?fim:new Date(),30)],
+      ["+90 dias",()=>renovar(d.ref,x.email,valido?fim:new Date(),90)],
+      ["Usar nova data",async()=>{
+        const v=validade();
+        if(!v)return aviso("Escolha a data em Vale até (aba Novo).");
+        await setDoc(d.ref,{validade:v,vipAte:v,expiraEm:v,ativo:v.toMillis()>Date.now(),pendente:false},{merge:true});
+        await listar();
+        const dataEscolhida=v.toDate();
+        aviso((x.email||d.id)+" atualizado para "+dataEscolhida.toLocaleDateString("pt-BR")+(dataEscolhida<new Date()?" (vencido).":"."));
+      }]
+    ];
+    {
+      btns.push(["Remover VIP",()=>tirarVip(d),"warn"]);
+      btns.push(["Vencer agora (teste)",async()=>{
+        const ontem=new Date();
+        ontem.setDate(ontem.getDate()-1);
+        ontem.setHours(23,59,59,0);
+        await setDoc(d.ref,{ativo:false,validade:Timestamp.fromDate(ontem),vipAte:Timestamp.fromDate(ontem),expiraEm:Timestamp.fromDate(ontem)},{merge:true});
+        await listar();
+        aviso((x.email||d.id)+" definido como vencido ("+ontem.toLocaleDateString("pt-BR")+") para teste.");
+      },"warn"]);
+    }
+    if (!adminDoc) {
+      btns.push(["Bloquear",async()=>{
+        if(!confirm("Bloquear "+(x.email||d.id)+"?"))return;
+        await setDoc(d.ref,{bloqueado:true,antes:Timestamp.fromDate(fim||new Date(0)),validade:Timestamp.fromMillis(0),vipAte:Timestamp.fromMillis(0),expiraEm:Timestamp.fromMillis(0),ativo:false},{merge:true});
+        await listar();aviso((x.email||d.id)+" bloqueado.");
+      }]);
+      btns.push(["Desativar",()=>excluirCliente(d),"danger"]);
+    }
+
+    return linha(
+      x.email || (adminDoc ? ADMIN_EMAIL : "(sem e-mail)"),
+      "ID: " + d.id + (valido ? " · até " + fim.toLocaleDateString("pt-BR") : " · validade ausente"),
+      status,
+      btns
+    );
+  }));
+}
+
+function renderFilmes(){
+  const q = ($("#filtroFilmes").value || "").trim().toLowerCase();
+  const lista = cacheFilmes.filter(d=>{
+    const x = d.data() || {};
+    if ($("#tipoFiltro").value && x.tipo !== $("#tipoFiltro").value) return false;
+    if (!q) return true;
+    return (x.nome||"").toLowerCase().includes(q) || (x.tipo||"").toLowerCase().includes(q) || (x.cat||"").toLowerCase().includes(q);
+  });
+
+  const ordem = $("#ordemFiltro").value;
+  if(ordem === "az") lista.sort((a,b)=>(a.data().nome||"").localeCompare(b.data().nome||"","pt-BR"));
+  if(ordem === "recentes") lista.sort((a,b)=>(Number(b.data().ordem)||0)-(Number(a.data().ordem)||0));
+  if(ordem === "destaques") lista.sort((a,b)=>Number(!!b.data().destaque)-Number(!!a.data().destaque));
+  $("#catalogCount").textContent = `${lista.length} de ${cacheFilmes.length} registros`;
+  $("#itens").replaceChildren(...lista.map(d=>{
+    const x = d.data() || {};
+    const item = linha(
+      (x.destaque?"⭐ ":"")+(x.nome||"")+(x.ep?" · T"+(x.temp||1)+" E"+x.ep:""),
+      (x.tipo||"")+" · "+(x.cat||"")+" · "+(x.classificacao||"Sem classificação"),
+      null,
+      [
+        [x.destaque?"Tirar destaque":"Destacar",async()=>{await setDoc(d.ref,{destaque:!x.destaque},{merge:true});await listar();}],
+        ["Editar",()=>editar(d)],
+        ["Trocar capa",async()=>{
+          const u=(prompt("Cole o link da nova capa (https://…)")||"").trim();
+          if(!u)return;
+          if(!u.startsWith("https://"))return aviso("O link precisa começar com https://");
+          await setDoc(d.ref,{...x,capa:u});
+          await listar();aviso("Capa trocada.");
+        }],
+        ["Remover",async()=>{if(!confirm("Remover?"))return;await deleteDoc(d.ref);await listar();},"danger"]
+      ]
+    );
+    if(typeof x.capa === "string" && /^https:\/\//i.test(x.capa)){const img=document.createElement("img");img.className="poster-mini";img.loading="lazy";img.referrerPolicy="no-referrer";img.alt="";img.src=x.capa;img.onerror=()=>img.remove();item.prepend(img);}
+    return item;
+  }));
+  if(!lista.length){const li=document.createElement("li");li.className="empty";li.textContent="Nenhum conteúdo encontrado.";$("#itens").append(li);}
+}
+
+async function listar(){
+  const am = await getDocsFromServer(collection(db,"acessos"));
+  cacheAcessos = am.docs;
+  renderAcessos();
+
+  const mu = await getDocsFromServer(collection(db,"mural"));
+  $("#ideias").replaceChildren(...mu.docs.sort((a,b)=>(b.data().votos?.length||0)-(a.data().votos?.length||0)).map(d=>{
+    const x = d.data() || {};
+    return linha(x.texto||"(sem texto)", (x.nome||"Anônimo")+" · "+(x.votos?.length||0)+" voto(s)", null, [
+      ["Apagar",async()=>{if(!confirm("Apagar sugestão?"))return;await deleteDoc(d.ref);await listar();},"danger"]
+    ]);
+  }));
+
+  const fs = await getDocsFromServer(collection(db,"filmes"));
+  cacheFilmes = fs.docs;
+  renderFilmes();
+  renderDashboard();
+}
+
+$("#filtroClientes").oninput = renderAcessos;
+$("#filtroVip").onchange = renderAcessos;
+$("#adminFree").onclick=async()=>{if(auth.currentUser?.uid!==ADMIN_UID||!confirm("Remover somente o VIP da sua conta administrativa?"))return;const b=$("#adminFree");b.disabled=true;try{const zero=Timestamp.fromMillis(0);await setDoc(doc(db,"acessos",ADMIN_UID),{email:auth.currentUser.email,validade:zero,vipAte:zero,expiraEm:zero,ativo:false,pendente:false},{merge:true});await listar();aviso("VIP da conta administrativa removido. Reabra o aplicativo principal.")}catch(e){falha(e)}finally{b.disabled=false}};
+$("#filtroFilmes").oninput = renderFilmes;
+$("#atualizarLista").onclick = () => listar().then(()=>aviso("Lista atualizada.")).catch(falha);
+
+$("#entrar").onclick = () => {
+  aviso("Entrando…");
+  signInWithEmailAndPassword(auth,$("#email").value.trim(),$("#senha").value).catch(falha);
+};
+$("#sair").onclick = () => signOut(auth).then(()=>location.reload());
+
+
+const ctlRef=doc(db,"configuracoes","app");
+const ctlStatus=t=>$("#ctlStatus").textContent=t;
+async function ctlLoad(){ $("#ctlSave").disabled=true; try {const s=await getDocFromServer(ctlRef),d=s.data()||{}; $("#ctlMaint").checked=d.manutencao===true; $("#ctlMsg").value=d.mensagem||""; $("#ctlNotice").value=d.comunicado||""; $("#ctlUpdate").value=d.atualizacao||""; $("#ctlLink").value=d.link||""; $("#ctlSave").disabled=false;ctlStatus("Configurações carregadas.");}catch(e){ctlStatus("Falha ao carregar: "+e.message);}}
+$("#ctlLoad").onclick=ctlLoad;
+$("#ctlShortcut").addEventListener("click",()=>{const p=$("#agoControl");p.open=true;p.scrollIntoView({behavior:"smooth",block:"center"});});
+$("#agoControl").addEventListener("toggle",()=>{if($("#agoControl").open&&$("#ctlSave").disabled)ctlLoad();});
+$("#ctlSave").onclick=async()=>{const d={manutencao:$("#ctlMaint").checked,mensagem:$("#ctlMsg").value.trim(),comunicado:$("#ctlNotice").value.trim(),atualizacao:$("#ctlUpdate").value.trim(),link:$("#ctlLink").value.trim()};if(d.link){try{if(new URL(d.link).protocol!=="https:")throw Error();}catch{ctlStatus("Use um link HTTPS válido.");return;}}if(!confirm("Publicar configurações para todos os clientes?"))return;$("#ctlSave").disabled=true;try{await setDoc(ctlRef,d);ctlStatus("Configurações publicadas.");}catch(e){ctlStatus("Falha: "+e.message);}finally{$("#ctlSave").disabled=false;}};
+
+let pararAcessos=null;
+onAuthStateChanged(auth, async u => {
+  if(pararAcessos){pararAcessos();pararAcessos=null;}
+  if(!u) return;
+  const isAdmin = u.uid === ADMIN_UID;
+  if(!isAdmin){await signOut(auth);return aviso("Conta sem autorização administrativa.");}
+  $("#quem").textContent = "Conectado: " + u.email + (isAdmin ? " (ADMIN OK)" : " (UID: " + u.uid + ")");
+  try{
+    await listar();
+    pararAcessos=onSnapshot(collection(db,"acessos"),{includeMetadataChanges:true},snap=>{if(snap.metadata.fromCache)return;cacheAcessos=snap.docs;renderAcessos();renderDashboard();},falha);
+    $("#login").hidden = true;
+    $("#painel").hidden = false;
+    aviso(isAdmin ? "" : "Entrou na leitura, mas o UID não bate com ADMIN_UID.");
+  }catch(e){
+    $("#login").hidden = false;
+    $("#painel").hidden = true;
+    falha(e);
+  }
+});
+
+$("#criar").onclick = async () => {
+  const email=$("#aemail").value.trim().toLowerCase(), senha=$("#asenha").value, v=validade();
+  if(!email||senha.length<6||!v) return aviso("Preencha e-mail, senha (6+) e data.");
+  aviso("Liberando…");
+  try{
+    let c;
+    try{ c = await createUserWithEmailAndPassword(segundo,email,senha); }
+    catch(e){
+      if(e.code!=="auth/email-already-in-use") throw e;
+      c = await signInWithEmailAndPassword(segundo,email,senha);
+    }
+    await setDoc(doc(db,"acessos",c.user.uid),{email,validade:v,vipAte:v,expiraEm:v,ativo:v.toMillis()>Date.now(),pendente:false,bloqueado:false},{merge:true});
+    await signOut(segundo);
+    await listar();
+    aviso("Acesso liberado para "+email+".");
+    abrirAba("clientes");
+  }catch(e){ falha(e); }
+};
+
+function ler(u){
+  let m;
+  if(m=u.match(/archive\.org\/(?:details|embed)\/([^\/?#\s]+)/)) return {id:m[1]};
+  if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)) return {id:"yt_"+m[1],embed:"https://www.youtube.com/embed/"+m[1],capa:"https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"};
+  if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)) return {id:"dr_"+m[1],embed:"https://drive.google.com/file/d/"+m[1]+"/preview"};
+  if(m=u.match(/(iframe|player)\.mediadelivery\.net\/(?:embed|play)\/(\d+)\/([\w-]+)/)) return {id:"bn_"+m[3],embed:"https://"+m[1]+".mediadelivery.net/embed/"+m[2]+"/"+m[3]};
+  if(/^https:\/\/\S+\.(mp4|webm)(\?\S*)?$/i.test(u)) return {id:"v_"+Date.now(),video:u};
+  return null;
+}
+
+const semCapa="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="#2a1013"/><path d="M80 115l55 35-55 35z" fill="#e50914"/></svg>');
+let editando=null;
+
+function editar(d){
+  const f=d.data(); editando=d; $("#catalogForm").hidden=false; for(const k of ["classificacao","ano","duracao","avisosConteudo"]) $("#"+k).value=f[k]||"";
+  $("#link").value=""; $("#link").disabled=true; $("#link").placeholder="O vídeo continua o mesmo";
+  $("#capa").value=(f.capa||"").startsWith("https")?f.capa:"";
+  $("#nome").value=f.nome||""; $("#sinopse").value=f.desc||"";
+  $("#temp").value=f.temp||""; $("#ep").value=f.ep||""; $("#trecho").value=f.trechoLink||"";
+  $("#tipo").value=f.tipo||"Filmes"; $("#gen").value=f.gen?.[0]||"Em Alta";
+  $("#add").textContent="Salvar edição"; $("#cancelEdit").hidden=false;
+  aviso("Editando: "+(f.nome||"")); scrollTo(0,0);
+}
+
+function extras(){
+  const link=$("#trecho").value.trim(), t=link?ler(link):null;
+  if(link && !t) return null;
+  return {
+    temp:+$("#temp").value||0, ep:+$("#ep").value||0,
+    desc:$("#sinopse").value.trim(), trechoLink:link,
+    classificacao:$("#classificacao").value, ano:$("#ano").value.trim(), duracao:$("#duracao").value.trim(), avisosConteudo:$("#avisosConteudo").value.trim(),
+    trecho:t?{video:t.video||"",embed:t.embed||(t.video?"":"https://archive.org/embed/"+t.id)}:null
+  };
+}
+
+$("#add").onclick = async () => {
+  const x = extras();
+  if(!x) return aviso("Link do trecho inválido.");
+  try{
+    if(editando){
+      const f=editando.data(), nome=$("#nome").value.trim(), g=$("#gen").value;
+      if(!nome) return aviso("Preencha o nome.");
+      await setDoc(editando.ref,{...f,...x,nome,tipo:$("#tipo").value,gen:[g],cat:g,info:g,capa:$("#capa").value.trim()||f.capa||""});
+      editando=null; $("#cancelEdit").hidden=true; $("#link").disabled=false; $("#link").placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4";
+      $("#add").textContent="Adicionar filme";
+      ["temp","ep","link","capa","nome","sinopse","trecho","classificacao","ano","duracao","avisosConteudo"].forEach(i=>$("#"+i).value="");
+      await listar(); return aviso("Alterações salvas.");
+    }
+    const f=ler($("#link").value.trim()), nome=$("#nome").value.trim();
+    if(!nome||!f) return aviso("Preencha o nome e um link válido.");
+    const tipo=$("#tipo").value, g=$("#gen").value, capa=$("#capa").value.trim()||f.capa||(f.embed||f.video?semCapa:"");
+    await setDoc(doc(db,"filmes",f.id),{...f,...x,capa,nome,tipo,gen:[g],cat:g,info:g,ordem:Date.now()});
+    ["temp","ep","link","capa","nome","sinopse","trecho","classificacao","ano","duracao","avisosConteudo"].forEach(i=>$("#"+i).value="");
+    await listar(); aviso("Filme adicionado.");
+  }catch(e){ falha(e); }
+};
+
+$("#importar").onclick = async () => {
+  try{
+    const j = await (await fetch("filmes.json",{cache:"no-store"})).json();
+    for(const [i,f] of j.entries()) await setDoc(doc(db,"filmes",f.id),{...f,ordem:i});
+    await listar(); aviso("Filmes importados.");
+  }catch(e){ falha(e); }
+};
+
+function renderDashboard(){
+ const a=cacheAcessos.filter(d=>d.id!==ADMIN_UID).map(d=>d.data()), f=cacheFilmes.map(d=>d.data()), now=Date.now();
+ const eligible=a.filter(x=>!x.bloqueado&&!x.pendente);
+ const valid=eligible.filter(x=>vipFim(x)?.getTime()>now).length;
+ const expired=eligible.filter(x=>{const t=vipFim(x)?.getTime();return Number.isFinite(t)&&t>0&&t<=now;}).length;
+ const noVip=eligible.length-valid-expired;
+ const cards=[["Clientes",a.length],["VIP ativos",valid],["Pendentes",a.filter(x=>x.pendente).length]];
+ $("#dashStats").replaceChildren(...cards.map(([label,n])=>{const el=document.createElement("div");el.className="stat";const b=document.createElement("b"), t=document.createElement("small");b.textContent=n;t.textContent=label;el.append(b,t);return el;}));
+ $("#dashUpdated").textContent="Atualizado em "+new Date().toLocaleString("pt-BR");
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>abrirAba(b.dataset.go));
+$("#dashRefresh").onclick=()=>listar().then(()=>aviso("Dados atualizados.")).catch(falha);
+$("#tipoFiltro").onchange=renderFilmes;$("#ordemFiltro").onchange=renderFilmes;
+$("#cancelEdit").onclick=()=>{editando=null;$("#link").disabled=false;$("#link").placeholder="Link: Bunny, archive.org, YouTube, Drive ou .mp4";$("#add").textContent="Adicionar filme";$("#cancelEdit").hidden=true;["temp","ep","link","capa","nome","sinopse","trecho","classificacao","ano","duracao","avisosConteudo"].forEach(i=>$("#"+i).value="");aviso("Edição cancelada.");};
+$("#senha").addEventListener("keydown",e=>{if(e.key==="Enter")$("#entrar").click();});
+
+$("#maisBtn").onclick=()=>{$("#maisMenu").hidden=!$("#maisMenu").hidden};
+$("#toggleForm").onclick=()=>{$("#catalogForm").hidden=!$("#catalogForm").hidden};
+$("#novoConteudo").onclick=()=>{abrirAba("filmes");$("#catalogForm").hidden=false;};
+</script>
+</body>
+</html>
