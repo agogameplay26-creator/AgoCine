@@ -238,7 +238,7 @@ async function renovar(ref,email,fim,n){
     vipAte:Timestamp.fromDate(d),
     expiraEm:Timestamp.fromDate(d),
     ativo:true,
-    bloqueado:false,desativado:false,
+    bloqueado:false,desativado:false,antes:Timestamp.fromMillis(0),
     pendente:false
   },{merge:true});
   await listar();
@@ -254,6 +254,7 @@ async function tirarVip(docSnap){
   await setDoc(docSnap.ref,{
     ativo:false,
     pendente:false,
+    antes:Timestamp.fromMillis(0),
     validade:Timestamp.fromMillis(0),
     vipAte:Timestamp.fromDate(ontem),
     expiraEm:Timestamp.fromDate(ontem)
@@ -275,9 +276,22 @@ async function excluirCliente(docSnap){
   const x = docSnap.data() || {};
   const rotulo = x.email || ("ID " + docSnap.id);
   if (!confirm("Desativar a conta de " + rotulo + "? O login será bloqueado, mas o cadastro no Authentication será preservado. Você poderá reativar em Bloqueados.")) return;
-  await setDoc(docSnap.ref,{bloqueado:true,pendente:false,desativado:true,antes:Timestamp.fromMillis(0),validade:Timestamp.fromMillis(0),vipAte:Timestamp.fromMillis(0),expiraEm:Timestamp.fromMillis(0),ativo:false},{merge:true});
+  const fim = validadePreservada(x);
+  await setDoc(docSnap.ref,{bloqueado:true,desativado:true,antes:fim,ativo:false},{merge:true});
   await listar();
   aviso("Conta desativada: " + rotulo + ". Para exclusão definitiva, use também o Firebase Authentication.");
+}
+
+function validadePreservada(x){
+  const datas=[vipFim(x), x.antes?.toDate?.(), x.expiraEm?.toDate?.()].filter(d=>d instanceof Date && Number.isFinite(d.getTime()));
+  return Timestamp.fromMillis(Math.max(0,...datas.map(d=>d.getTime())));
+}
+async function reativarCliente(d){
+  const x=d.data();
+  const v=validadePreservada(x);
+  await setDoc(d.ref,{bloqueado:false,desativado:false,validade:v,vipAte:v,expiraEm:v,ativo:!x.pendente&&v.toMillis()>Date.now(),antes:Timestamp.fromMillis(0)},{merge:true});
+  await listar(); abrirAba("clientes");
+  aviso("Acesso no Firestore reativado: "+(x.email||d.id)+". Se o login falhar, confira a conta no Authentication.");
 }
 
 function linha(titulo, sub, status, botoes){
@@ -325,7 +339,7 @@ function renderAcessos(){
 
   const ativos = docs.filter(d=>!d.data().bloqueado && !d.data().pendente);
   const pendentes = docs.filter(d=>d.data().pendente&&!d.data().bloqueado);
-  const parados = docs.filter(d=>d.data().bloqueado);
+  const parados = docs.filter(d=>d.data().bloqueado||d.data().desativado);
   const bugados = docs.filter(d=>{
     if (isAdminDoc(d)) return false;
     const x = d.data() || {};
@@ -363,12 +377,7 @@ function renderAcessos(){
   $("#bloq").replaceChildren(...parados.map(d=>{
     const x = d.data() || {};
     const btns = [
-      ["Desbloquear / reativar",async()=>{
-        const restaurar=x.desativado?Timestamp.fromMillis(0):(x.antes||Timestamp.fromMillis(0));
-        await setDoc(d.ref,{bloqueado:false,desativado:false,pendente:false,validade:restaurar,vipAte:restaurar,expiraEm:restaurar,ativo:restaurar.toMillis()>Date.now()},{merge:true});
-        await listar();abrirAba("clientes");
-        aviso((x.email||d.id)+" desbloqueado.");
-      }]
+      ["Desbloquear / reativar",()=>reativarCliente(d)]
     ];
     if (!isAdminDoc(d)) btns.push(["Desativar",()=>excluirCliente(d),"danger"]);
     return linha(x.email || "(sem e-mail)", "ID: " + d.id, {cls:"bad",text:"Bloqueado"}, btns);
@@ -377,7 +386,7 @@ function renderAcessos(){
   $("#amigos").replaceChildren(...filtrados.map(d=>{
     const x = d.data() || {};
     const adminDoc = isAdminDoc(d);
-    if(!adminDoc&&(x.bloqueado||x.desativado)) return linha(x.email||"(sem e-mail)","ID: "+d.id,{cls:"bad",text:x.desativado?"Desativado":"Bloqueado"},[["Desbloquear / reativar",async()=>{const v=x.desativado?Timestamp.fromMillis(0):(x.antes||Timestamp.fromMillis(0));await setDoc(d.ref,{bloqueado:false,desativado:false,pendente:false,validade:v,vipAte:v,expiraEm:v,ativo:v.toMillis()>Date.now()},{merge:true});await listar();}], ["Desativar",()=>excluirCliente(d),"danger"]]);
+    if(!adminDoc&&(x.bloqueado||x.desativado)) return linha(x.email||"(sem e-mail)","ID: "+d.id,{cls:"bad",text:x.desativado?"Desativado":"Bloqueado"},[["Desbloquear / reativar",()=>reativarCliente(d)], ["Desativar",()=>excluirCliente(d),"danger"]]);
     if(!adminDoc&&x.pendente) return linha(x.email||"(sem e-mail)","ID: "+d.id,{cls:"warn",text:"Pendente"},[["Liberar 30 dias",()=>renovar(d.ref,x.email,new Date(),30)],["Liberar 90 dias",()=>renovar(d.ref,x.email,new Date(),90)],["Desativar",()=>excluirCliente(d),"danger"]]);
     const fim = vipFim(x);
     const valido = fim && !Number.isNaN(fim.getTime()) && fim.getTime() > 0;
@@ -410,7 +419,7 @@ function renderAcessos(){
     if (!adminDoc) {
       btns.push(["Bloquear",async()=>{
         if(!confirm("Bloquear "+(x.email||d.id)+"?"))return;
-        await setDoc(d.ref,{bloqueado:true,antes:Timestamp.fromDate(fim||new Date(0)),validade:Timestamp.fromMillis(0),vipAte:Timestamp.fromMillis(0),expiraEm:Timestamp.fromMillis(0),ativo:false},{merge:true});
+        await setDoc(d.ref,{bloqueado:true,antes:validadePreservada(x),ativo:false},{merge:true});
         await listar();aviso((x.email||d.id)+" bloqueado.");
       }]);
       btns.push(["Desativar",()=>excluirCliente(d),"danger"]);
@@ -535,7 +544,7 @@ $("#criar").onclick = async () => {
       if(e.code!=="auth/email-already-in-use") throw e;
       c = await signInWithEmailAndPassword(segundo,email,senha);
     }
-    await setDoc(doc(db,"acessos",c.user.uid),{email,validade:v,vipAte:v,expiraEm:v,ativo:v.toMillis()>Date.now(),pendente:false,bloqueado:false},{merge:true});
+    await setDoc(doc(db,"acessos",c.user.uid),{email,validade:v,vipAte:v,expiraEm:v,ativo:v.toMillis()>Date.now(),pendente:false,bloqueado:false,desativado:false,antes:Timestamp.fromMillis(0)},{merge:true});
     await signOut(segundo);
     await listar();
     aviso("Acesso liberado para "+email+".");
